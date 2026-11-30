@@ -56,6 +56,19 @@ jobs:
           hugo \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Checkout OBI Tutor preview source
+        uses: actions/checkout@v4
+        with:
+          repository: MariaCarolinass/obi-tutor
+          ref: 3b7f93f98d826a160566bdda128fe5471420caf3
+          path: .obi-tutor-preview-source
+          persist-credentials: false
+      - name: Set up Node.js for OBI Tutor
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build temporary OBI Tutor preview
+        run: bash tools/obi-tutor-preview/build.sh .obi-tutor-preview-source public/obi-tutor
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
