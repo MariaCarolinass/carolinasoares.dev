@@ -1,0 +1,16 @@
+<ul class="portfolio-grid">
+    {{ range . }}
+    {{ $external := strings.HasPrefix .url "https://" }}
+    <li>
+        <a class="portfolio-project" href="{{ .url | relURL }}">
+            <h3>{{ .title }} <span aria-hidden="true">{{ cond $external "↗" "→" }}</span></h3>
+            <p>{{ .description }}</p>
+            {{ with .tags }}
+            <ul class="project-tags" aria-label="Tecnologias e temas">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            {{ end }}
+        </a>
+    </li>
+    {{ end }}
+</ul>

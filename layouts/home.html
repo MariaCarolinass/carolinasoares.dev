@@ -1,32 +1,90 @@
 {{ define "main" }}
-<section class="first-entry home-info site-intro">
-    <img src="{{ site.Params.avatarURL | relURL }}" alt="{{ site.Params.avatarAltText }}" width="120" height="120">
-    <header class="entry-header">
-        <h1>{{ site.Title }}</h1>
-    </header>
-    <div class="entry-content">{{ site.Params.description }}</div>
-    <footer class="entry-footer">
-        {{ partial "social_icons.html" (dict) }}
-    </footer>
-</section>
+<div class="portfolio-home">
+    <section class="home-hero" aria-labelledby="olá-sou-a-carol-">
+        <div>
+            <h1 id="olá-sou-a-carol-">{{ site.Params.home.title }}<span class="brand-accent">.</span></h1>
+            <p class="home-role">{{ site.Params.home.role }}</p>
+            <p class="home-intro">{{ site.Params.home.introduction }}</p>
+            <div class="home-actions">
+                {{ with index (where site.Params.socialIcons "name" "github") 0 }}
+                <a href="{{ .url }}">{{ partial "svg.html" . }} GitHub</a>
+                {{ end }}
+                {{ with site.GetPage "/index-about" }}
+                <a href="{{ .RelPermalink }}">Sobre mim</a>
+                {{ end }}
+                {{ with index (where site.Params.socialIcons "name" "email") 0 }}
+                <a href="{{ .url }}">{{ partial "svg.html" . }} Contato</a>
+                {{ end }}
+            </div>
+        </div>
+        {{ with resources.Get "portrait.jpg" }}
+        {{ $photo := .Resize "360x webp q83" }}
+        <div class="home-portrait">
+            <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ site.Params.avatarAltText }}" fetchpriority="high">
+        </div>
+        {{ end }}
+    </section>
 
-{{ with site.GetPage "/index-about" }}
-<div class="post-content md-content">{{ .Content }}</div>
-{{ end }}
-
-<section aria-labelledby="recent-posts">
-    <h2 id="recent-posts">{{ i18n "Recent" }}</h2>
-    {{ $posts := where site.RegularPages "Type" "post" }}
-    {{ range first site.Params.numberPostsOnHomePage $posts.ByDate.Reverse }}
-    <article class="post-entry">
-        <header class="entry-header">
-            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with where hugo.Data.portfolio.projects "featured" true }}
+    <section class="home-section" id="projetos" aria-labelledby="featured-projects">
+        <header class="home-section-head">
+            <h2 id="featured-projects">Projetos em destaque</h2>
+            {{ with site.GetPage "/projects" }}
+            <a href="{{ .RelPermalink }}">Ver todos os projetos <span aria-hidden="true">→</span></a>
+            {{ end }}
         </header>
-        <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
-    </article>
+        {{ partial "project-cards.html" . }}
+    </section>
     {{ end }}
+
     {{ with site.GetPage "/posts" }}
-    <a href="{{ .RelPermalink }}">Ver todos os posts →</a>
+    {{ $posts := first site.Params.home.recentPosts .RegularPages.ByDate.Reverse }}
+    {{ if $posts }}
+    <section class="home-section" id="blog" aria-labelledby="recent-posts">
+        <header class="home-section-head">
+            <h2 id="recent-posts">Últimas publicações</h2>
+            <a href="{{ .RelPermalink }}">Ver todos os posts <span aria-hidden="true">→</span></a>
+        </header>
+        <ul class="home-posts">
+            {{ range $posts }}
+            <li>
+                <a class="home-post" href="{{ .RelPermalink }}">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2 Jan 2006" }}</time>
+                    <div>
+                        <h3>{{ .Title }}</h3>
+                        {{ with or .Description .Summary }}
+                        <p>{{ . | plainify | htmlUnescape | truncate 155 }}</p>
+                        {{ end }}
+                    </div>
+                    <span class="home-arrow" aria-hidden="true">→</span>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
     {{ end }}
-</section>
+    {{ end }}
+
+    {{ with hugo.Data.portfolio.research }}
+    <section class="home-section" id="pesquisa" aria-labelledby="research">
+        <header class="home-section-head">
+            <h2 id="research">Pesquisa e comunidade</h2>
+            {{ with site.GetPage "/talks" }}
+            <a href="{{ .RelPermalink }}">Ver palestras <span aria-hidden="true">→</span></a>
+            {{ end }}
+        </header>
+        <ul class="portfolio-grid home-research">
+            {{ range . }}
+            <li>
+                <a href="{{ .url | relURL }}">
+                    <p class="research-category">{{ .category }}</p>
+                    <h3>{{ .title }}</h3>
+                    <p>{{ .description }}</p>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}
+</div>
 {{ end }}

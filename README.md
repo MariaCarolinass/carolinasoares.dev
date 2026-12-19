@@ -18,6 +18,7 @@ O site reúne postagens, tutoriais, projetos e palestras, com conteúdo em portu
 
 - `config.toml`: configuração principal do site
 - `content/`: páginas, posts, tutoriais, projetos e palestras
+- `data/portfolio.toml`: projetos e itens de pesquisa exibidos no portfólio
 - `layouts/`: layouts personalizados
 - `assets/css/extended/`: estilos dos componentes do site integrados ao PaperMod
 - `static/`: imagens, ícones e outros arquivos estáticos
@@ -63,3 +64,5 @@ O conteúdo principal fica em `content/` e segue a organização do site:
 - `tutorials/`
 - `projects/`
 - `talks/`
+
+Em `data/portfolio.toml`, marque um projeto com `featured = true` para exibi-lo na home. A página Projetos lista todas as entradas do arquivo e os artigos de `content/projects/`. A seção de publicações recentes usa os posts publicados em `content/posts/`, em ordem de data. A quantidade fica em `params.home.recentPosts` no `config.toml`.

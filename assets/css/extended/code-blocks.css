@@ -27,16 +27,16 @@
 .code-copy-button:hover,
 .code-copy-button:focus-visible {
   background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(248, 113, 113, 0.42);
+  border-color: rgba(232, 121, 249, 0.42);
   opacity: 1;
   outline: none;
   transform: translateY(-1px);
 }
 
 .code-copy-button[data-copied="true"] {
-  background: rgba(248, 113, 113, 0.14);
-  border-color: rgba(248, 113, 113, 0.5);
-  color: #fecaca;
+  background: rgba(232, 121, 249, 0.14);
+  border-color: rgba(232, 121, 249, 0.5);
+  color: #f5d0fe;
   opacity: 1;
 }
 

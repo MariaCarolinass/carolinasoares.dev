@@ -1,6 +1,7 @@
 ---
 title: "Palestras"
 type: page
+layout: talks
 ---
 
 ![Palestrando](/images/capa.jpg)

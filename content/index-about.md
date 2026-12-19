@@ -1,3 +1,7 @@
+---
+title: Sobre mim
+---
+
 ## Olá, sou a Carol! 👋
 
 Sou desenvolvedora de software, apaixonada por tecnologia, pesquisa e por entender como as coisas funcionam. Tenho cerca de quatro anos de experiência profissional e atualmente trabalho na **Alura**, desenvolvendo soluções e explorando diferentes desafios do desenvolvimento de software.

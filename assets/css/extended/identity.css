@@ -1,0 +1,216 @@
+:root {
+    --portfolio-width: 1000px;
+    --main-width: 736px;
+    --header-height: 76px;
+    --radius: 12px;
+    --theme: #fbfafb;
+    --entry: #fff;
+    --primary: #242129;
+    --secondary: #68616e;
+    --tertiary: #eee7ef;
+    --content: #302b35;
+    --border: #e9e1eb;
+    --code-bg: #f3eef4;
+    --accent: #a21caf;
+    --accent-bg: #f8edf9;
+    --card-shadow: 0 4px 20px #3b174908;
+}
+
+:root[data-theme="dark"] {
+    --theme: #141217;
+    --entry: #1d1a21;
+    --primary: #f4f0f5;
+    --secondary: #b9b0be;
+    --tertiary: #352e3a;
+    --content: #e5dfe8;
+    --border: #3b3240;
+    --code-bg: #27212b;
+    --code-block-bg: #211b25;
+    --accent: #e879f9;
+    --accent-bg: #312037;
+    --card-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-theme="auto"] {
+        --accent: #e879f9;
+        --accent-bg: #312037;
+    }
+}
+
+body.list {
+    background: var(--theme);
+}
+
+:where(a, button, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.brand-accent {
+    color: var(--accent);
+}
+
+.site-header {
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner,
+.footer {
+    max-width: calc(var(--portfolio-width) + 2 * var(--gap));
+    margin-inline: auto;
+    padding-inline: var(--gap);
+}
+
+.site-header-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px clamp(12px, 3vw, 28px);
+    min-height: var(--header-height);
+}
+
+.site-skip-link {
+    position: absolute;
+    z-index: 10;
+    inset: 8px auto auto var(--gap);
+    translate: 0 calc(-100% - 16px);
+    border-radius: var(--radius);
+    padding: 8px 14px;
+    color: var(--accent);
+    background: var(--entry);
+}
+
+.site-skip-link:focus {
+    translate: none;
+}
+
+.site-brand {
+    font-size: 20px;
+    font-weight: 770;
+    letter-spacing: -.045em;
+    white-space: nowrap;
+}
+
+.site-nav ul {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 2px clamp(10px, 2vw, 22px);
+    list-style: none;
+}
+
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"],
+.site-nav-current {
+    color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: .32em;
+}
+
+.site-theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--entry);
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.site-theme-toggle:hover {
+    color: var(--accent);
+    background: var(--accent-bg);
+}
+
+.site-theme-toggle .sun,
+[data-theme="dark"] .site-theme-toggle .moon {
+    display: none;
+}
+
+[data-theme="dark"] .site-theme-toggle .sun {
+    display: block;
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+}
+
+.footer a,
+.md-content a:not(.anchor) {
+    color: var(--accent);
+}
+
+.md-content a:not(.anchor) {
+    box-shadow: none;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.post-entry,
+.toc {
+    box-shadow: var(--card-shadow);
+}
+
+.entry-header a:hover,
+.entry-link:focus-visible,
+.post-tags a:hover,
+.terms-tags a:hover,
+.breadcrumbs a:hover {
+    color: var(--accent);
+}
+
+.post-entry:focus-within {
+    border-color: var(--accent);
+}
+
+.post-content blockquote {
+    border-inline-start-color: var(--accent);
+}
+
+@media (max-width: 820px) {
+    .site-header-inner {
+        grid-template-columns: 1fr auto;
+        gap: 6px 16px;
+        padding-block: 12px;
+    }
+
+    .site-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .site-nav ul {
+        justify-content: flex-start;
+        column-gap: 18px;
+    }
+
+    .site-theme-toggle {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --gap: 16px;
+    }
+
+    .site-nav a {
+        font-size: 13px;
+    }
+}

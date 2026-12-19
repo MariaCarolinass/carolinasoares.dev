@@ -11,66 +11,40 @@ title = "Carolina Soares"
 [menu]
   [[menu.main]]
     name = "Início"
-    url = "/"
+    pageRef = "/"
     weight = 1
 
   [[menu.main]]
-    name = "Postagens"
-    url = "/posts/"
+    name = "Blog"
+    pageRef = "/posts"
     weight = 2
 
   [[menu.main]]
-    name = "Tutoriais"
-    url = "/tutorials/"
+    name = "Projetos"
+    pageRef = "/projects"
     weight = 3
 
   [[menu.main]]
-    name = "Projetos"
-    url = "/projects/"
+    name = "Pesquisa"
+    url = "/#pesquisa"
     weight = 4
 
   [[menu.main]]
     name = "Palestras"
-    url = "/talks/"
+    pageRef = "/talks"
     weight = 5
 
   [[menu.main]]
-    name = "Marcadores"
-    url = "/tags/"
+    name = "Tutoriais"
+    pageRef = "/tutorials"
     weight = 6
 
   [[menu.main]]
-    identifier = "github"
-    name = "GitHub"
-    url = "https://github.com/mariacarolinass"
+    name = "Marcadores"
+    pageRef = "/tags"
     weight = 7
 
-  [[menu.main]]
-    identifier = "linkedin"
-    name = "LinkedIn"
-    url = "https://www.linkedin.com/in/carolinasoaresm/"
-    weight = 8
-
-  [[menu.main]]
-    identifier = "email"
-    name = "E-mail"
-    url = "mailto:mcarolinasoares0@gmail.com"
-    weight = 9
-
-  [[menu.main]]
-    identifier = "buymeacoffee"
-    name = "Apoie"
-    url = "https://www.buymeacoffee.com/mcarolinasz"
-    weight = 10
-
-  [[menu.main]]
-    identifier = "rss"
-    name = "RSS"
-    url = "/index.xml"
-    weight = 11
-
 [params]
-  avatarURL = "/images/avatar.jpg"
   avatarAltText = "Foto de Carolina Soares"
   images = ["/images/avatar.jpg"]
   showPostNavLinks = true
@@ -88,16 +62,31 @@ title = "Carolina Soares"
     {name = "email", url = "mailto:mcarolinasoares0@gmail.com"}
   ]
 
-  dateFormat = "January 2, 2006"
+  dateFormat = ":date_long"
 
   description = "Desenvolvedora de Software @Alura"
 
   keywords = ["blog", "tecnologia", "portfólio", "Carolina Soares", "carolinasoares.dev", "desenvolvimento de software", "backend", "dados", "automação", "ia", "inteligência artificial", "python", "java", "docker", "dados abertos", "software livre", "apis", "programação", "Alura"]
 
-  numberPostsOnHomePage = 10
+[params.home]
+  title = "Olá, sou a Carol"
+  role = "Desenvolvedora de software na Alura"
+  introduction = "Gosto de explorar tecnologia, investigar problemas e construir soluções. Por aqui, compartilho projetos, experiências e aprendizados sobre desenvolvimento de software, inteligência artificial, dados e pesquisa."
+  recentPosts = 3
+
+[params.footer]
+  text = "[Sobre mim](/index-about/) · [RSS](/index.xml) · [Apoie](https://www.buymeacoffee.com/mcarolinasz)"
 
 [params.assets]
   favicon = "favicon-light.ico"
   favicon16x16 = "favicon-light-16x16.png"
   favicon32x32 = "favicon-light-32x32.png"
   apple_touch_icon = "apple-touch-icon-light.png"
+
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+
+[[module.mounts]]
+  source = "static/images/avatar.jpg"
+  target = "assets/portrait.jpg"

@@ -1,0 +1,25 @@
+[[projects]]
+title = "Laboratório NETCONF e OpenDaylight"
+description = "Experimentos de gerenciamento de redes com NETCONF e um controlador SDN."
+url = "https://github.com/MariaCarolinass/netconf-odl-lab"
+tags = ["NETCONF", "SDN", "Redes"]
+featured = true
+
+[[projects]]
+title = "Aprendendo circ"
+description = "Experimentos com circuitos lógicos digitais, dos fundamentos aos circuitos sequenciais."
+url = "https://github.com/MariaCarolinass/aprendendo-circ-lang"
+tags = ["circ", "Lógica digital", "Código aberto"]
+featured = true
+
+[[research]]
+category = "Pesquisa · UFRN"
+title = "Visão computacional aplicada a desastres"
+description = "Trabalho de conclusão de curso · 2026"
+url = "https://repositorio.ufrn.br/items/a342e355-b662-4e1c-92dd-4b35ad4742d2"
+
+[[research]]
+category = "Palestra · Python Brasil"
+title = "IA no Caos: Pipelines Multimodais em Desastres Urbanos"
+description = "Florianópolis · 2026"
+url = "/talks/"

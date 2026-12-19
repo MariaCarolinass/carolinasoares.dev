@@ -53,10 +53,10 @@
 }
 
 .talks-page .talk-tags span {
-  background: rgba(248, 113, 113, 0.08);
-  border: 1px solid rgba(248, 113, 113, 0.22);
+  background: rgba(232, 121, 249, 0.08);
+  border: 1px solid rgba(232, 121, 249, 0.22);
   border-radius: 999px;
-  color: #7f1d1d;
+  color: #701a75;
   display: inline-flex;
   font-size: 0.78rem;
   line-height: 1;
@@ -80,19 +80,19 @@
 }
 
 .talks-page .talk-link:hover {
-  color: #9f1239;
+  color: #86198f;
   text-decoration: underline;
 }
 
 .talks-page .talk-video-link {
-  color: #9f1239;
+  color: #86198f;
   font-size: inherit;
   font-weight: 600;
   text-decoration: none;
 }
 
 .talks-page .talk-video-link:hover {
-  color: #7f1d1d;
+  color: #701a75;
   text-decoration: none;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .talks-page .talk-presentation summary {
-  color: #9f1239;
+  color: #86198f;
   cursor: pointer;
   font-weight: 600;
   width: fit-content;
@@ -153,9 +153,9 @@ html[data-theme="dark"] .talks-page .talk-card {
 }
 
 html[data-theme="dark"] .talks-page .talk-tags span {
-  background: rgba(248, 113, 113, 0.12);
-  border-color: rgba(248, 113, 113, 0.2);
-  color: #fecaca;
+  background: rgba(232, 121, 249, 0.12);
+  border-color: rgba(232, 121, 249, 0.2);
+  color: #f5d0fe;
 }
 
 html[data-theme="dark"] .talks-page .talk-link {
@@ -163,20 +163,20 @@ html[data-theme="dark"] .talks-page .talk-link {
 }
 
 html[data-theme="dark"] .talks-page .talk-link:hover {
-  color: #ff4d4d;
+  color: #e879f9;
 }
 
 html[data-theme="dark"] .talks-page .talk-video-link {
-  color: #ff8a8a;
+  color: #e879f9;
 }
 
 html[data-theme="dark"] .talks-page .talk-video-link:hover {
-  color: #ffb3b3;
+  color: #f0abfc;
   text-decoration: none;
 }
 
 html[data-theme="dark"] .talks-page .talk-presentation summary {
-  color: #ff8a8a;
+  color: #e879f9;
 }
 
 @media (max-width: 640px) {

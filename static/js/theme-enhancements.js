@@ -4,7 +4,7 @@
       return {
         background: "#1f2937",
         primaryColor: "#111827",
-        primaryBorderColor: "rgba(248, 113, 113, 0.72)",
+        primaryBorderColor: "rgba(232, 121, 249, 0.72)",
         primaryTextColor: "#e5e7eb",
         secondaryColor: "#475569",
         secondaryBorderColor: "#94a3b8",
@@ -150,6 +150,7 @@
 
   function syncTheme() {
     var theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(theme === 'dark'));
     syncFavicons(theme);
     if (!window.mermaid || !diagrams.length) {
       return;
