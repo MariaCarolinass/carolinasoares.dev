@@ -2,7 +2,7 @@
 
 date: 2024-04-26
 lastmod: 2024-04-26
-showTableOfContents: true
+showToc: true
 tags: ["Python", "programação", "jogos", "lógica", "tutorial"]
 title: "Criando um jogo da adivinhação em Python: aprendendo lógica de programação"
 description: "Aprenda conceitos fundamentais de programação criando um jogo da adivinhação utilizando Python."

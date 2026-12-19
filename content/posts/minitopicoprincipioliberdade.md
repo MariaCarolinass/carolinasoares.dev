@@ -1,7 +1,7 @@
 ---
 date: 2022-03-28T00:53:15-03:00
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["internet", "liberdade de expressão", "governança da internet", "desinformação"]
 title: "Os limites da liberdade de expressão na internet"
 type: "post"

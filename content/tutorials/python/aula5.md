@@ -1,7 +1,7 @@
 ---
 title: "Aula 5 - Estruturas de Dados"
 type: page
-showTableOfContents: true
+showToc: true
 ---
 
 ## Características das Estruturas

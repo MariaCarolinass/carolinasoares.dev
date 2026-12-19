@@ -2,7 +2,7 @@
 
 date: 2024-09-30
 lastmod: 2024-09-30
-showTableOfContents: true
+showToc: true
 tags: ["Python", "Pandas", "dados", "análise de dados", "tutorial"]
 title: "Introdução à análise de dados com Python e Pandas"
 description: "Aprenda conceitos fundamentais de análise de dados utilizando Python, Pandas e visualização de informações."

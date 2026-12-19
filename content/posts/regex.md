@@ -1,7 +1,7 @@
 ---
 date: 2024-08-26T00:04:19-03:00
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["Python", "Expressões Regulares", "RegEx"]
 title: "Expressões Regulares no Python (RegEx)"
 description: "Como utilizar expressões regulares no Python para buscar, validar e manipular textos."

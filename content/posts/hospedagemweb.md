@@ -2,7 +2,7 @@
 
 date: 2024-07-11T00:15:06-03:00
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["web", "servidores", "hospedagem", "deploy", "cloud"]
 title: "Como funciona a hospedagem de aplicações web"
 type: "post"

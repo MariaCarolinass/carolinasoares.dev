@@ -1,7 +1,7 @@
 ---
 date: 2024-07-20T00:22:39-03:00
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["docker", "containers", "devops", "servidores"]
 title: "Aprenda Docker na prática: containers, imagens, volumes e deploy de aplicações"
 type: "post"

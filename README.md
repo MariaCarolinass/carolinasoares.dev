@@ -5,13 +5,13 @@
 
 # carolinasoares.dev
 
-Blog e portfólio pessoal, construído com [Hugo](https://gohugo.io/) e o tema [Gokarna](https://github.com/gokarna-theme/gokarna-hugo).
+Blog e portfólio pessoal, construído com [Hugo](https://gohugo.io/) e o tema [PaperMod](https://github.com/adityatelange/hugo-PaperMod).
 
 O site reúne postagens, tutoriais, projetos e palestras, com conteúdo em português e suporte a componentes como KaTeX e Mermaid.
 
 ## Requisitos
 
-- [Hugo](https://gohugo.io/) instalado localmente
+- [Hugo Extended 0.158.0](https://github.com/gohugoio/hugo/releases/tag/v0.158.0), mesma versão usada no GitHub Actions
 - `git`
 
 ## Estrutura
@@ -19,8 +19,9 @@ O site reúne postagens, tutoriais, projetos e palestras, com conteúdo em portu
 - `config.toml`: configuração principal do site
 - `content/`: páginas, posts, tutoriais, projetos e palestras
 - `layouts/`: layouts personalizados
+- `assets/css/extended/`: estilos dos componentes do site integrados ao PaperMod
 - `static/`: imagens, ícones e outros arquivos estáticos
-- `themes/gokarna`: tema usado pelo site
+- `themes/PaperMod`: submódulo com a revisão do tema usada pelo site
 
 ## Instalação
 
@@ -30,13 +31,9 @@ Clone o repositório e inicialize o submódulo do tema:
 git submodule update --init --recursive
 ```
 
-Se o tema ainda não estiver presente, você também pode adicioná-lo com:
-
-```bash
-git submodule add https://github.com/gokarna-theme/gokarna-hugo.git themes/gokarna
-```
-
 ## Desenvolvimento local
+
+Confira a versão que o terminal está usando com `hugo version`. Se aparecer uma versão anterior à 0.158.0, instale a edição Extended da versão indicada acima e verifique se seu diretório vem antes do Hugo antigo no `PATH`. Em uma sessão Bash que já executou o Hugo antigo, rode `hash -r` para atualizar a resolução do comando.
 
 Inicie o servidor de desenvolvimento:
 
@@ -51,10 +48,12 @@ O site ficará disponível em `http://localhost:1313/`.
 Gere a versão final do site com:
 
 ```bash
-hugo
+hugo --environment production --minify
 ```
 
 Os arquivos compilados serão enviados para a pasta `public/`.
+
+O GitHub Actions valida o build em pull requests para `main`. Pushes em `main` e execuções manuais publicam o artefato no GitHub Pages.
 
 ## Conteúdo
 

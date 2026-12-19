@@ -1,7 +1,7 @@
 ---
 date: 2026-02-06
 lastmod: 2026-02-06
-showTableOfContents: true
+showToc: true
 tags: ["Python", "random", "programação", "bibliotecas"]
 title: "Trabalhando com números aleatórios em Python usando a biblioteca random"
 description: "Aprenda como funciona a biblioteca random do Python e explore funções úteis para jogos, simulações e automação."

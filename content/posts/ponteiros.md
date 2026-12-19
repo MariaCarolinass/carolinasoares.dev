@@ -1,7 +1,7 @@
 ---
 date: 2025-03-16
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["C", "ponteiros", "memória", "programação"]
 title: "Entendendo ponteiros em C"
 type: "post"

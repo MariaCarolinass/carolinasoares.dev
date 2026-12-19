@@ -1,7 +1,7 @@
 ---
 title: "Aula 4 - Laços de Repetição"
 type: page
-showTableOfContents: true
+showToc: true
 ---
 
 ## Estrutura de repetição `for`

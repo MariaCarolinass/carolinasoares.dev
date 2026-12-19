@@ -1,0 +1,16 @@
+{{ if and (eq .Type "post") (or .PrevInSection .NextInSection) }}
+<nav class="paginav" aria-label="Navegação entre publicações">
+    {{ with .PrevInSection }}
+    <a class="prev" href="{{ .RelPermalink }}">
+        <span class="title">« {{ i18n "previous" }}</span>
+        <span>{{ .Title }}</span>
+    </a>
+    {{ end }}
+    {{ with .NextInSection }}
+    <a class="next" href="{{ .RelPermalink }}">
+        <span class="title">{{ i18n "next" }} »</span>
+        <span>{{ .Title }}</span>
+    </a>
+    {{ end }}
+</nav>
+{{ end }}

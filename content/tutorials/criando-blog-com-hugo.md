@@ -2,7 +2,7 @@
 date: 2025-04-10T00:06:26-03:00
 description: "Criando e publicando um site estático com Hugo Framework"
 lastmod: 2025-04-10
-showTableOfContents: true
+showToc: true
 tags: ["hugo", "web", "blog", "markdown", "portfolio"]
 title: "Como criar seu blog com Hugo"
 type: "post"

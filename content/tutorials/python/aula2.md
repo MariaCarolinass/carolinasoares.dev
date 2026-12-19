@@ -1,7 +1,7 @@
 ---
 title: "Aula 2 - Operadores e Expressões"
 type: page
-showTableOfContents: true
+showToc: true
 ---
 
 ## Operadores Aritméticos

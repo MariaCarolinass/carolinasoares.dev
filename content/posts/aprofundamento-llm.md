@@ -1,7 +1,7 @@
 ---
 date: 2026-03-20
 lastmod: 2026-03-20
-showTableOfContents: true
+showToc: true
 tags: ["LLM", "IA", "engenharia de prompt", "tokens", "APIs"]
 title: "Entendendo LLMs: engenharia de prompt, tokens e integração via API"
 description: "Como funcionam prompts, tokens, structured outputs e integração de aplicações com modelos de linguagem."

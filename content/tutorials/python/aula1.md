@@ -1,7 +1,7 @@
 ---
 title: "Aula 1 - Introdução à Linguagem de Programação Python"
 type: page
-showTableOfContents: true
+showToc: true
 ---
 
 ## O que é Python?

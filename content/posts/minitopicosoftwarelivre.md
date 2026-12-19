@@ -1,7 +1,7 @@
 ---
 date: 2022-03-30T00:53:24-03:00
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["software livre", "inclusão digital", "internet", "tecnologia aberta"]
 title: "Como o software livre contribui para uma internet mais inclusiva"
 type: "post"

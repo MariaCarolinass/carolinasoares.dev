@@ -1,7 +1,7 @@
 ---
 date: 2026-02-16
 lastmod: 2026-02-16
-showTableOfContents: true
+showToc: true
 tags: ["documentação", "IA", "APIs", "engenharia de software", "desenvolvimento"]
 title: "Documentação técnica, IA e padronização de APIs"
 description: "Como documentação de regras de negócio, IA generativa e padronização de APIs ajudam na manutenção de aplicações."

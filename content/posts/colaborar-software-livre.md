@@ -1,7 +1,7 @@
 ---
 date: 2024-06-22T00:53:24-03:00
 lastmod: 2024-06-22
-showTableOfContents: true
+showToc: true
 tags: ["software livre", "colaboração", "contribuição", "open source"]
 title: "Como colaborar com software livre"
 type: "post"

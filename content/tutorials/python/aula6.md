@@ -1,7 +1,7 @@
 ---
 title: "Aula 6 - Funções"
 type: page
-showTableOfContents: true
+showToc: true
 ---
 
 ## Funções em Python

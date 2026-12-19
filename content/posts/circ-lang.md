@@ -1,7 +1,7 @@
 ---
 date: 2026-09-17
 lastmod: 2026-09-17
-showTableOfContents: true
+showToc: true
 tags: ["circ", "HDL", "circuitos digitais", "lógica digital", "hardware", "open source"]
 title: "Aprendendo circ: descrevendo circuitos lógicos em texto"
 description: "Uma introdução à linguagem circ, com exemplos práticos de circuitos combinacionais e sequenciais."

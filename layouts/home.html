@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section class="first-entry home-info site-intro">
+    <img src="{{ site.Params.avatarURL | relURL }}" alt="{{ site.Params.avatarAltText }}" width="120" height="120">
+    <header class="entry-header">
+        <h1>{{ site.Title }}</h1>
+    </header>
+    <div class="entry-content">{{ site.Params.description }}</div>
+    <footer class="entry-footer">
+        {{ partial "social_icons.html" (dict) }}
+    </footer>
+</section>
+
+{{ with site.GetPage "/index-about" }}
+<div class="post-content md-content">{{ .Content }}</div>
+{{ end }}
+
+<section aria-labelledby="recent-posts">
+    <h2 id="recent-posts">{{ i18n "Recent" }}</h2>
+    {{ $posts := where site.RegularPages "Type" "post" }}
+    {{ range first site.Params.numberPostsOnHomePage $posts.ByDate.Reverse }}
+    <article class="post-entry">
+        <header class="entry-header">
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        </header>
+        <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+    </article>
+    {{ end }}
+    {{ with site.GetPage "/posts" }}
+    <a href="{{ .RelPermalink }}">Ver todos os posts →</a>
+    {{ end }}
+</section>
+{{ end }}

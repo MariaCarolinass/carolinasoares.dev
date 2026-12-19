@@ -1,7 +1,7 @@
 ---
 date: 2024-06-01T00:53:24-03:00
 lastmod: 2024-06-01
-showTableOfContents: true
+showToc: true
 tags: ["software livre", "modelo colaborativo", "tecnologia aberta", "inovação coletiva"]
 title: "Como o modelo colaborativo do software livre transformou a tecnologia"
 type: "post"

@@ -2,7 +2,7 @@
 
 date: 2025-10-05
 lastmod: 2025-05-12
-showTableOfContents: true
+showToc: true
 tags: ["C++", "OpenGL", "computação gráfica", "3D", "tutorial"]
 title: "Criando um escultor 3D em C++: introdução à computação gráfica"
 description: "Aprenda conceitos fundamentais de computação gráfica criando um escultor 3D utilizando C++."

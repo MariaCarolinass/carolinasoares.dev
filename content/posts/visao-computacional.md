@@ -2,7 +2,7 @@
 
 date: 2025-05-12
 lastmod: 2025-05-12
-showTableOfContents: true
+showToc: true
 tags: ["Python", "YOLO", "visão computacional", "machine learning", "OpenCV"]
 title: "Visão computacional com YOLO: detecção de objetos em tempo real"
 description: "Entenda como funciona visão computacional, detecção de objetos e modelos YOLO utilizando Python."

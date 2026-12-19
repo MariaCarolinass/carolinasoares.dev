@@ -142,40 +142,40 @@
   text-underline-offset: 0.15em;
 }
 
-html.carol-dark-background .talks-page .talks-hero {
+html[data-theme="dark"] .talks-page .talks-hero {
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
 }
 
-html.carol-dark-background .talks-page .talk-card {
+html[data-theme="dark"] .talks-page .talk-card {
   background: transparent;
   border-bottom-color: rgba(148, 163, 184, 0.16);
   box-shadow: none;
 }
 
-html.carol-dark-background .talks-page .talk-tags span {
+html[data-theme="dark"] .talks-page .talk-tags span {
   background: rgba(248, 113, 113, 0.12);
   border-color: rgba(248, 113, 113, 0.2);
   color: #fecaca;
 }
 
-html.carol-dark-background .talks-page .talk-link {
+html[data-theme="dark"] .talks-page .talk-link {
   color: #ffffff;
 }
 
-html.carol-dark-background .talks-page .talk-link:hover {
+html[data-theme="dark"] .talks-page .talk-link:hover {
   color: #ff4d4d;
 }
 
-html.carol-dark-background .talks-page .talk-video-link {
+html[data-theme="dark"] .talks-page .talk-video-link {
   color: #ff8a8a;
 }
 
-html.carol-dark-background .talks-page .talk-video-link:hover {
+html[data-theme="dark"] .talks-page .talk-video-link:hover {
   color: #ffb3b3;
   text-decoration: none;
 }
 
-html.carol-dark-background .talks-page .talk-presentation summary {
+html[data-theme="dark"] .talks-page .talk-presentation summary {
   color: #ff8a8a;
 }
 

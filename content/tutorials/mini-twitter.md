@@ -1,7 +1,7 @@
 ---
 date: 2024-11-09
 lastmod: 2024-11-09
-showTableOfContents: true
+showToc: true
 tags: ["Python", "Flask", "web", "backend", "tutorial"]
 title: "Criando um mini Twitter com Flask: introdução ao desenvolvimento web"
 description: "Aprenda conceitos fundamentais de desenvolvimento web criando uma aplicação estilo Twitter utilizando Flask."

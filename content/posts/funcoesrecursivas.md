@@ -1,7 +1,7 @@
 ---
 date: 2024-07-26
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["Funções", "Pilhas", "Recursão"]
 title: "Entendendo funções recursivas"
 type: "post"

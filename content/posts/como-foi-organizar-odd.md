@@ -2,7 +2,7 @@
 date: 2025-05-06T00:27:18-03:00
 description: "Open Data Day Natal 2025"
 lastmod: 2025-05-06
-showTableOfContents: false
+showToc: false
 tags: ["dados abertos", "Open Data Day", "OKBR"]
 title: "Como foi organizar o Open Data Day em Natal - RN"
 type: "post"

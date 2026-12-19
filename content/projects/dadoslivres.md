@@ -4,7 +4,7 @@ description: "Plataforma livre de dados abertos"
 title: "Dados Livres: um projeto de dados abertos para o mundo"
 type: post
 tags: ["projeto", "dados abertos", "python", "flask", "ifrn"]
-showTableOfContents: true
+showToc: true
 ---
 
 ## Plataforma livre de dados abertos

@@ -2,7 +2,7 @@
 date: 2025-03-16T00:22:39-03:00
 description: "Primeiros passos com Python"
 lastmod: 2025-03-16
-showTableOfContents: false
+showToc: false
 tags: ["python"]
 title: "Introdução a linguagem de programação Python"
 type: "post"

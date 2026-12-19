@@ -2,7 +2,7 @@
 date: 2026-05-11T00:27:18-03:00
 description: "Entendendo os fundamentos do desenvolvimento de software, desde requisitos até metodologias ágeis e qualidade."
 lastmod: 2026-05-11
-showTableOfContents: true
+showToc: true
 tags: ["engenharia de software", "desenvolvimento de software", "requisitos de software", "metodologias ágeis", "qualidade de software"]
 title: "Conceitos da Engenharia de Software"
 type: "post"

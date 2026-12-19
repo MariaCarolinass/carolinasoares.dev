@@ -1,7 +1,7 @@
 ---
 title: "Aula 7 - Strings"
 type: page
-showTableOfContents: true
+showToc: true
 ---
 
 ## Strings em Python

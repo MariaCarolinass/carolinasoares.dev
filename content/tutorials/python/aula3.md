@@ -1,7 +1,7 @@
 ---
 title: "Aula 3 - Estruturas Condicionais"
 type: page
-showTableOfContents: true
+showToc: true
 ---
 
 ## Estrutura Condicional `if`

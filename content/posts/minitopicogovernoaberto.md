@@ -1,7 +1,7 @@
 ---
 date: 2022-03-21T00:52:54-03:00
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["governo aberto", "transparência", "dados públicos", "participação social"]
 title: "Os desafios da implementação dos princípios de governo aberto no Brasil"
 type: "post"

@@ -2,7 +2,7 @@
 
 date: 2025-01-23
 lastmod: 2025-01-23
-showTableOfContents: true
+showToc: true
 tags: ["Python", "métodos numéricos", "computação científica", "matemática", "algoritmos"]
 title: "Métodos numéricos com Python: fundamentos da computação científica"
 description: "Uma introdução aos principais métodos numéricos utilizados em computação científica, engenharia e ciência de dados."

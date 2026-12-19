@@ -1,7 +1,7 @@
 ---
 title: "Praticando configurações de sistema na distribuição Linux Debian"
 type: page
-showTableOfContents: true
+showToc: true
 -------------------------
 
 Neste tutorial vamos praticar diversas configurações administrativas no Linux Debian utilizando uma máquina virtual criada no VirtualBox.

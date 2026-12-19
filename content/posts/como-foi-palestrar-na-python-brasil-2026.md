@@ -2,8 +2,8 @@
 date: 2026-10-21
 description: "Minha terceira Python Brasil: uma palestra sobre visão computacional em desastres urbanos, as conversas com a comunidade e uma passagem por Florianópolis."
 draft: false
-image: "/images/pybr2026/abertura-palestra.jpg"
-showTableOfContents: false
+images: ["/images/pybr2026/abertura-palestra.jpg"]
+showToc: false
 tags: ["Python Brasil", "palestras", "inteligência artificial", "visão computacional"]
 title: "Como foi palestrar na Python Brasil 2026"
 type: "post"

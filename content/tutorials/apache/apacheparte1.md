@@ -1,7 +1,7 @@
 ---
 title: "Configurando um servidor Apache2 em uma máquina virtual"
 type: page
-showTableOfContents: true
+showToc: true
 -------------------------
 
 Neste tutorial vamos configurar um servidor web Apache2 utilizando uma máquina virtual com Debian no VirtualBox.

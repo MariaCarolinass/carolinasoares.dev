@@ -1,0 +1,12 @@
+.site-intro img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.site-intro + .post-content {
+    margin-bottom: var(--gap);
+}
+
+#recent-posts {
+    margin-bottom: var(--content-gap);
+}

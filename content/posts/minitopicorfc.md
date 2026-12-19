@@ -1,7 +1,7 @@
 ---
 date: 2022-03-10T00:52:54-03:00
 lastmod: 2026-05-12
-showTableOfContents: true
+showToc: true
 tags: ["internet", "rfc", "ietf", "protocolos", "documentação técnica"]
 title: "A importância das RFCs para o funcionamento da Internet"
 type: "post"
