@@ -2,6 +2,8 @@
 title: "Projetos"
 type: page
 layout: portfolio
+aliases:
+  - /projects/page/1/
 ---
 
-Confira todos os meus repositórios no GitHub 👉 [@MariaCarolinass](https://github.com/MariaCarolinass?tab=repositories) 😃
+[Ver repositórios no GitHub](https://github.com/MariaCarolinass?tab=repositories)

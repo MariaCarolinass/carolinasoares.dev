@@ -1,0 +1,10 @@
+<details class="archive-topics" open>
+    <summary id="archive-topics-title">Temas</summary>
+    <nav aria-labelledby="archive-topics-title">
+        <ul>
+            {{ range .filters }}
+            <li><a href="{{ .href }}"{{ if .current }} aria-current="page"{{ end }}{{ if $.inline }} data-topic-filter="{{ .topic }}" aria-controls="archive-cards"{{ end }}>{{ .title }}</a></li>
+            {{ end }}
+        </ul>
+    </nav>
+</details>

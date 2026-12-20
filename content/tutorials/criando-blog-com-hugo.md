@@ -1,4 +1,5 @@
 ---
+temas: ["desenvolvimento-web"]
 date: 2025-04-10T00:06:26-03:00
 description: "Criando e publicando um site estático com Hugo Framework"
 lastmod: 2025-04-10
@@ -66,7 +67,7 @@ Crie um site com Hugo em minutos.
 
 #### Pré-requisitos
 
-- [Instalação do Hugo](#instalação-do-hugo)
+- [Instalação do Hugo](#instalando-o-hugo)
 - [Instalação do Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 
 #### Tema do site

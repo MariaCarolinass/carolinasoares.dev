@@ -18,7 +18,7 @@ O site reúne postagens, tutoriais, projetos e palestras, com conteúdo em portu
 
 - `config.toml`: configuração principal do site
 - `content/`: páginas, posts, tutoriais, projetos e palestras
-- `data/portfolio.toml`: projetos e itens de pesquisa exibidos no portfólio
+- `data/portfolio.toml`: projetos exibidos no portfólio
 - `layouts/`: layouts personalizados
 - `assets/css/extended/`: estilos dos componentes do site integrados ao PaperMod
 - `static/`: imagens, ícones e outros arquivos estáticos
@@ -54,7 +54,9 @@ hugo --environment production --minify
 
 Os arquivos compilados serão enviados para a pasta `public/`.
 
-O GitHub Actions valida o build em pull requests para `main`. Pushes em `main` e execuções manuais publicam o artefato no GitHub Pages.
+O GitHub Actions valida o build em pull requests para `main`. Pushes e execuções manuais em `main` publicam o artefato no GitHub Pages. Execuções manuais em outras branches geram apenas o artefato.
+
+A [revisão do redesign](docs/revisao-redesign.md) registra as correções e as verificações do build.
 
 ## Conteúdo
 
@@ -66,3 +68,9 @@ O conteúdo principal fica em `content/` e segue a organização do site:
 - `talks/`
 
 Em `data/portfolio.toml`, marque um projeto com `featured = true` para exibi-lo na home. A página Projetos lista todas as entradas do arquivo e os artigos de `content/projects/`. A seção de publicações recentes usa os posts publicados em `content/posts/`, em ordem de data. A quantidade fica em `params.home.recentPosts` no `config.toml`.
+
+A opção Busca do menu abre uma janela na página atual e carrega o índice `/index.json` do PaperMod sob demanda. O endereço `/busca/` continua disponível para acesso direto.
+
+Os cards usam a primeira imagem do conteúdo como miniatura. Use `hidePreviewImage: true` no front matter para ocultá-la.
+
+Blog e Tutoriais têm filtros por tema na própria página. A ordem dos filtros fica em `topicGroups` no `_index.md` de cada seção. Para classificar uma publicação, use os mesmos identificadores no campo `temas`. Os títulos dos filtros e as páginas alternativas sem JavaScript ficam em `content/temas/`.

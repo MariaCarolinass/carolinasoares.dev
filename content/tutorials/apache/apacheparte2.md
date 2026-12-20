@@ -1,4 +1,5 @@
 ---
+temas: ["docker-e-servidores"]
 title: "Praticando configurações de sistema na distribuição Linux Debian"
 type: page
 showToc: true

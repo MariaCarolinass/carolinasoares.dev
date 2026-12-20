@@ -3,24 +3,27 @@
     <section class="home-hero" aria-labelledby="olá-sou-a-carol-">
         <div>
             <h1 id="olá-sou-a-carol-">{{ site.Params.home.title }}<span class="brand-accent">.</span></h1>
-            <p class="home-role">{{ site.Params.home.role }}</p>
-            <p class="home-intro">{{ site.Params.home.introduction }}</p>
-            <div class="home-actions">
-                {{ with index (where site.Params.socialIcons "name" "github") 0 }}
-                <a href="{{ .url }}">{{ partial "svg.html" . }} GitHub</a>
+            <div class="home-intro">{{ site.Params.home.introduction | markdownify }}</div>
+            {{ with site.GetPage "/cv" }}
+            <a class="home-cv-link" href="{{ .RelPermalink }}">Ver currículo</a>
+            {{ end }}
+            <nav class="home-socials" aria-label="Redes sociais e contato">
+                {{ range site.Params.socialIcons }}
+                {{ $label := .title | default (.name | title) }}
+                <a href="{{ .url }}" aria-label="{{ $label }}" title="{{ $label }}">
+                    <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+                </a>
                 {{ end }}
-                {{ with site.GetPage "/index-about" }}
-                <a href="{{ .RelPermalink }}">Sobre mim</a>
-                {{ end }}
-                {{ with index (where site.Params.socialIcons "name" "email") 0 }}
-                <a href="{{ .url }}">{{ partial "svg.html" . }} Contato</a>
-                {{ end }}
-            </div>
+            </nav>
         </div>
         {{ with resources.Get "portrait.jpg" }}
-        {{ $photo := .Resize "360x webp q83" }}
+        {{ $small := .Resize "400x webp q83" }}
+        {{ $photo := .Resize "600x webp q83" }}
         <div class="home-portrait">
-            <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ site.Params.avatarAltText }}" fetchpriority="high">
+            <img src="{{ $photo.RelPermalink }}"
+                srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $photo.RelPermalink }} {{ $photo.Width }}w"
+                sizes="(max-width: 480px) 180px, (max-width: 700px) 196px, 284px"
+                width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ site.Params.avatarAltText }}" fetchpriority="high">
         </div>
         {{ end }}
     </section>
@@ -33,7 +36,7 @@
             <a href="{{ .RelPermalink }}">Ver todos os projetos <span aria-hidden="true">→</span></a>
             {{ end }}
         </header>
-        {{ partial "project-cards.html" . }}
+        {{ partial "project-cards.html" (dict "projects" . "home" true) }}
     </section>
     {{ end }}
 
@@ -56,6 +59,7 @@
                         <p>{{ . | plainify | htmlUnescape | truncate 155 }}</p>
                         {{ end }}
                     </div>
+                    {{ partialCached "content-preview.html" . .RelPermalink }}
                     <span class="home-arrow" aria-hidden="true">→</span>
                 </a>
             </li>
@@ -65,26 +69,5 @@
     {{ end }}
     {{ end }}
 
-    {{ with hugo.Data.portfolio.research }}
-    <section class="home-section" id="pesquisa" aria-labelledby="research">
-        <header class="home-section-head">
-            <h2 id="research">Pesquisa e comunidade</h2>
-            {{ with site.GetPage "/talks" }}
-            <a href="{{ .RelPermalink }}">Ver palestras <span aria-hidden="true">→</span></a>
-            {{ end }}
-        </header>
-        <ul class="portfolio-grid home-research">
-            {{ range . }}
-            <li>
-                <a href="{{ .url | relURL }}">
-                    <p class="research-category">{{ .category }}</p>
-                    <h3>{{ .title }}</h3>
-                    <p>{{ .description }}</p>
-                </a>
-            </li>
-            {{ end }}
-        </ul>
-    </section>
-    {{ end }}
 </div>
 {{ end }}

@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 title: "Aula 6 - Funções"
 type: page
 showToc: true

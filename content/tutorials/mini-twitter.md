@@ -1,4 +1,5 @@
 ---
+temas: ["python", "desenvolvimento-web"]
 date: 2024-11-09
 lastmod: 2024-11-09
 showToc: true
@@ -6,9 +7,9 @@ tags: ["Python", "Flask", "web", "backend", "tutorial"]
 title: "Criando um mini Twitter com Flask: introdução ao desenvolvimento web"
 description: "Aprenda conceitos fundamentais de desenvolvimento web criando uma aplicação estilo Twitter utilizando Flask."
 type: "post"
-------------
+---
 
-## Criando um mini Twitter com Flask: introdução ao desenvolvimento web
+{{< anchor "criando-um-mini-twitter-com-flask-introdução-ao-desenvolvimento-web" >}}
 
 Criar pequenas redes sociais é uma ótima forma de aprender desenvolvimento web.
 

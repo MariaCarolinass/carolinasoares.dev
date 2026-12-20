@@ -1,41 +1,39 @@
-<article class="talk-card">
-  <h3>{{ .Get "title" }}</h3>
-
-  <div class="talk-tags">
-    {{ $tags := split (.Get "tags") "|" }}
-    {{ range $tags }}
-      <span>{{ . }}</span>
-    {{ end }}
-  </div>
-
-  <div class="talk-body">
-    {{ .Inner | markdownify }}
-  </div>
-
-  {{ with .Get "video_url" }}
-    <p class="talk-actions">
-      <a class="talk-link talk-video-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">Assistir vídeo</a>
-    </p>
-  {{ end }}
-
-  {{ $pdf := .Get "pdf_url" }}
-  {{ $slides := .Get "slide_url" }}
-  {{ if or $pdf $slides }}
-    <details class="talk-presentation">
-      <summary>Ver apresentação</summary>
-      <div class="talk-presentation-viewer">
-        {{ if $pdf }}
-          <iframe src="{{ $pdf | relURL }}" title="Apresentação em PDF: {{ .Get "title" }}" loading="lazy" allowfullscreen></iframe>
-        {{ else }}
-          {{ $preview := replaceRE "/edit.*$" "/preview" $slides }}
-          <iframe src="{{ $preview }}" title="Slides: {{ .Get "title" }}" loading="lazy" allowfullscreen></iframe>
-        {{ end }}
-      </div>
-      {{ if $pdf }}
-        <p class="talk-presentation-fallback">Se a apresentação não aparecer no seu navegador, <a href="{{ $pdf | relURL }}">acesse o PDF neste site</a>.</p>
-      {{ else }}
-        <p class="talk-presentation-fallback">Se os slides não aparecerem, <a href="{{ $slides }}" target="_blank" rel="noopener noreferrer">abra a apresentação no Google Slides</a>.</p>
+<article class="talk-card"{{ with .Get "anchor" }} id="{{ . }}"{{ end }} data-topics="{{ .Get "topic" }}">
+  <header class="talk-heading">
+    <h2>{{ .Get "title" }}</h2>
+    {{ with .Get "tags" }}
+    <ul class="post-tags talk-tags" role="list" aria-label="Marcadores">
+      {{ range split . "|" }}
+        <li><span class="post-tag-label">{{ . }}</span></li>
       {{ end }}
-    </details>
+    </ul>
+    {{ end }}
+  </header>
+
+  {{ with .Get "image" }}
+    {{ with resources.Get . }}
+      {{ $photo := .Fill "520x390 Center webp q82" }}
+      <img class="talk-photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" loading="lazy" decoding="async" alt="{{ $.Get "image_alt" }}">
+    {{ end }}
   {{ end }}
+
+  <div class="talk-content">
+    <div class="talk-body">
+      {{ .Inner | markdownify }}
+    </div>
+
+    {{ $pdf := strings.TrimPrefix "/" (.Get "pdf_url" | default "") }}
+    {{ $video := .Get "video_url" }}
+    {{ if or $pdf $video }}
+      <p class="talk-actions">
+        {{ if $pdf }}
+          <a class="talk-link" href="{{ printf "%s#view=Fit" ($pdf | relURL) }}" aria-label="Abrir slides de {{ .Get "title" }}" data-slide-title="{{ .Get "title" }}" target="_blank" rel="noopener noreferrer">Slides</a>
+        {{ end }}
+        {{ with $video }}
+          <a class="talk-link" href="{{ . }}" aria-label="Assistir ao vídeo de {{ $.Get "title" }}" target="_blank" rel="noopener noreferrer">Vídeo</a>
+        {{ end }}
+      </p>
+    {{ end }}
+
+  </div>
 </article>

@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 title: "Aula 5 - Estruturas de Dados"
 type: page
 showToc: true

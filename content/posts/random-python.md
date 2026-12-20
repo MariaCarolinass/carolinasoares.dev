@@ -1,4 +1,5 @@
 ---
+temas: ["engenharia-de-software"]
 date: 2026-02-06
 lastmod: 2026-02-06
 showToc: true
@@ -6,9 +7,9 @@ tags: ["Python", "random", "programação", "bibliotecas"]
 title: "Trabalhando com números aleatórios em Python usando a biblioteca random"
 description: "Aprenda como funciona a biblioteca random do Python e explore funções úteis para jogos, simulações e automação."
 type: "post"
-------------
+---
 
-## Trabalhando com números aleatórios em Python usando a biblioteca random
+{{< anchor "trabalhando-com-números-aleatórios-em-python-usando-a-biblioteca-random" >}}
 
 A geração de números aleatórios é extremamente utilizada em programação.
 

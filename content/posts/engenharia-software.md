@@ -1,4 +1,5 @@
 ---
+temas: ["engenharia-de-software"]
 date: 2026-05-11T00:27:18-03:00
 description: "Entendendo os fundamentos do desenvolvimento de software, desde requisitos até metodologias ágeis e qualidade."
 lastmod: 2026-05-11

@@ -1,8 +1,30 @@
 {{ define "main" }}
-<article class="post-single talks-page">
-    <header class="post-header">
+{{ $filters := slice (dict "title" "Todos" "href" .RelPermalink "topic" "" "current" true) }}
+{{ range .Params.topicGroups }}
+    {{ $filters = $filters | append (dict "title" .title "href" (printf "%s#%s" $.RelPermalink .id) "topic" .id) }}
+{{ end }}
+<div class="topic-archive talks-page" data-item-singular="palestra" data-item-plural="palestras">
+    <header class="page-header archive-header">
         <h1 class="post-title">{{ .Title }}</h1>
     </header>
-    <div class="post-content md-content">{{ .Content }}</div>
-</article>
+    {{ partial "archive-topics.html" (dict "filters" $filters "inline" true) }}
+    <div class="archive-entries">
+        <p class="archive-status" role="status"></p>
+        <div id="archive-cards" class="post-content md-content">{{ .Content }}</div>
+    </div>
+</div>
+<dialog class="slides-dialog" aria-labelledby="slides-title">
+    <div class="slides-screen">
+        <header class="slides-controls">
+            <p id="slides-title"></p>
+            <form method="dialog" class="slides-controls-actions">
+                <a class="slides-download" download>Baixar PDF</a>
+                <button type="submit" autofocus>Fechar</button>
+            </form>
+        </header>
+        <div class="slides-stage"></div>
+    </div>
+</dialog>
+<script defer src="{{ "js/talk-slides.js" | relURL }}"></script>
+<script defer src="{{ "js/archive-filters.js" | relURL }}"></script>
 {{ end }}

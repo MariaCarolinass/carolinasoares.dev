@@ -176,6 +176,14 @@
     attributeFilter: ['data-theme']
   });
 
+  const topics = document.querySelector('.archive-topics');
+  if (topics) {
+    const desktop = window.matchMedia('(min-width: 960px)');
+    const syncTopics = ({ matches }) => { topics.open = matches; };
+    syncTopics(desktop);
+    desktop.addEventListener('change', syncTopics);
+  }
+
   if (typeof renderMathInElement === 'function') {
     document.querySelectorAll('.post-content').forEach(function(content) {
       renderMathInElement(content, {
@@ -187,4 +195,22 @@
       });
     });
   }
+
+  // Only add tab stops where an article actually needs sideways scrolling.
+  const scrollObserver = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      const overflow = getComputedStyle(target).overflowX;
+      const scrollable = (overflow === 'auto' || overflow === 'scroll') && target.scrollWidth > target.clientWidth;
+      if (scrollable && !target.hasAttribute('tabindex')) {
+        target.tabIndex = 0;
+        target.dataset.keyboardScroll = '';
+      } else if (!scrollable && target.hasAttribute('data-keyboard-scroll')) {
+        target.removeAttribute('tabindex');
+        delete target.dataset.keyboardScroll;
+      }
+    }
+  });
+  document.querySelectorAll('.post-content :is(pre, pre > code, table, .katex-display)').forEach(
+    region => scrollObserver.observe(region)
+  );
 })();

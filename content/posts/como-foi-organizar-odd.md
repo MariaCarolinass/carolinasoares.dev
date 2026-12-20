@@ -1,6 +1,8 @@
 ---
+temas: ["dados-abertos"]
 date: 2025-05-06T00:27:18-03:00
 description: "Open Data Day Natal 2025"
+hidePreviewImage: true
 lastmod: 2025-05-06
 showToc: false
 tags: ["dados abertos", "Open Data Day", "OKBR"]

@@ -2,24 +2,24 @@
 <header class="page-header">
     <h1>{{ .Title }}</h1>
 </header>
-{{ with .Content }}
-<div class="post-content md-content">{{ . }}</div>
-{{ end }}
 {{ with hugo.Data.portfolio.projects }}
-<section class="project-collection" aria-labelledby="portfolio-projects">
-    <h2 id="portfolio-projects">Portfólio</h2>
-    {{ partial "project-cards.html" . }}
+<section class="project-collection" aria-label="Repositórios no GitHub">
+    {{ partial "project-cards.html" (dict "projects" .) }}
 </section>
 {{ end }}
 {{ with .RegularPages }}
 <section class="project-collection" aria-labelledby="project-posts">
-    <h2 id="project-posts">Artigos sobre projetos</h2>
+    <h2 id="project-posts">Artigos</h2>
     {{ range . }}
     <article class="post-entry">
+        {{ partialCached "content-preview.html" . .RelPermalink }}
         <header class="entry-header"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></header>
         {{ with .Description }}<div class="entry-content"><p>{{ . }}</p></div>{{ end }}
     </article>
     {{ end }}
 </section>
+{{ end }}
+{{ with .Content }}
+<div class="project-repositories">{{ . }}</div>
 {{ end }}
 {{ end }}

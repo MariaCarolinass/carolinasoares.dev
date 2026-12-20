@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 title: "Aula 1 - Introdução à Linguagem de Programação Python"
 type: page
 showToc: true

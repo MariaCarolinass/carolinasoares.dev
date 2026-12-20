@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 title: "Aula 3 - Estruturas Condicionais"
 type: page
 showToc: true

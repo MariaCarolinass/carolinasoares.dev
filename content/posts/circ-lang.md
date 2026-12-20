@@ -1,4 +1,5 @@
 ---
+temas: ["software-livre"]
 date: 2026-09-17
 lastmod: 2026-09-17
 showToc: true

@@ -1,4 +1,5 @@
 ---
+temas: ["engenharia-de-software", "internet-e-sociedade"]
 date: 2022-03-10T00:52:54-03:00
 lastmod: 2026-05-12
 showToc: true

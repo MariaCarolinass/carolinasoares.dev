@@ -1,5 +1,7 @@
 ---
-title: Sobre mim
+description: "Blog e portfólio de Carolina Soares. Desenvolvimento de software, dados abertos, inteligência artificial e pesquisa aplicada."
+aliases:
+  - /index-about/
 ---
 
 ## Olá, sou a Carol! 👋

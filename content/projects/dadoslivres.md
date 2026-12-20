@@ -11,7 +11,7 @@ showToc: true
 
 ![dadoslivres](https://gitlab.com/dados-livres/dados-livres/-/raw/master/dadoslivres-logo.png?ref_type=heads)
 
-#### Plataforma livre para catalogação de fontes de dados abertos e aplicações cívicas por meio de colaboração coletiva
+### Plataforma livre para catalogação de fontes de dados abertos e aplicações cívicas por meio de colaboração coletiva
 
 **Acesse:** [dadoslivres.org](https://dadoslivres.org)
 
@@ -31,7 +31,7 @@ O Dados Livres usa no desenvolvido do sistema a linguagem de programação **Pyt
 
 ## Aonde o Dados Livres esteve
 
-|  | Evento | Lugar | Formato | Ano | Premiação | Site Oficial |
+| Nº | Evento | Lugar | Formato | Ano | Premiação | Site Oficial |
 |----|-----------------------------------------------|---------------------------------------------------------------|----------------------------|------|-------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
 | 1  | Campus Party Natal 2                         | Centro de Convenções de Natal/RN                             | Palestra (presencial)      | 2019 | -                                                                                               | [Link](https://brasil.campus-party.org/)                   |
 | 2  | Mostra de Ciência e Tecnologia da Zona Norte de Natal - MOCITECZN | Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN) - Campus Natal Zona Norte | Exposição (presencial)    | 2019 | 3° lugar na área de ciências sociais e credenciamento para a Mostra Científica de Inovação, Tecnologia e Engenharia - MOCITEPIAL (Arapiraca, Alagoas) | [Link](https://doity.com.br/mociteczn) |
@@ -58,7 +58,7 @@ O Dados Livres usa no desenvolvido do sistema a linguagem de programação **Pyt
 
 O Dados Livres participou do MuvucaHack Festival, foi apresentado como tema da **importância dos dados abertos governamentais e seus aplicativos resultantes**.
 
-{{< youtube id="vDrrC0i0MII" start="10883" loading="lazy" >}}
+{{< youtube id="vDrrC0i0MII" start="10883" loading="lazy" title="Dados Livres no MuvucaHack Festival" >}}
 
 ## Links
 
@@ -67,4 +67,4 @@ O Dados Livres participou do MuvucaHack Festival, foi apresentado como tema da *
 - [GitLab](https://gitlab.com/dados-livres/dados-livres)
 - [Telegram](https://t.me/dadoslivres)
 
-#### Todos juntos pelo conhecimento livre e programação cívica!
+### Todos juntos pelo conhecimento livre e programação cívica!

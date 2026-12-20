@@ -10,72 +10,71 @@ title = "Carolina Soares"
 
 [menu]
   [[menu.main]]
-    name = "Início"
-    pageRef = "/"
-    weight = 1
-
-  [[menu.main]]
     name = "Blog"
     pageRef = "/posts"
     weight = 2
 
   [[menu.main]]
-    name = "Projetos"
-    pageRef = "/projects"
+    name = "Tutoriais"
+    pageRef = "/tutorials"
     weight = 3
-
-  [[menu.main]]
-    name = "Pesquisa"
-    url = "/#pesquisa"
-    weight = 4
 
   [[menu.main]]
     name = "Palestras"
     pageRef = "/talks"
+    weight = 4
+
+  [[menu.main]]
+    name = "Projetos"
+    pageRef = "/projects"
     weight = 5
 
-  [[menu.main]]
-    name = "Tutoriais"
-    pageRef = "/tutorials"
-    weight = 6
+  [[menu.utility]]
+    name = "Busca"
+    pageRef = "/busca"
 
-  [[menu.main]]
-    name = "Marcadores"
-    pageRef = "/tags"
-    weight = 7
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  tema = "temas"
 
 [params]
   avatarAltText = "Foto de Carolina Soares"
   images = ["/images/avatar.jpg"]
   showPostNavLinks = true
   useHugoToc = true
+  tocOpen = true
 
   socialIcons = [
-    {name = "github", url = "https://github.com/mariacarolinass"},
-    {name = "gitlab", url = "https://gitlab.com/mariacarolinass"},
-    {name = "linkedin", url = "https://www.linkedin.com/in/carolinasoaresm/"},
-    {name = "youtube", url = "https://www.youtube.com/@carolinasoaresdev"},
-    {name = "flickr", url = "https://flic.kr/ps/45PSit"},
+    {name = "linkedin", title = "LinkedIn", url = "https://www.linkedin.com/in/carolinasoaresm/"},
+    {name = "github", title = "GitHub", url = "https://github.com/mariacarolinass"},
+    {name = "gitlab", title = "GitLab", url = "https://gitlab.com/mariacarolinass"},
     {name = "instagram", url = "https://www.instagram.com/carolsoares.m"},
-    {name = "bluesky", url = "https://bsky.app/profile/carolinasoaresm.bsky.social"},
-    {name = "mastodon", url = "https://mastodon.social/@carolinasoares"},
-    {name = "email", url = "mailto:mcarolinasoares0@gmail.com"}
+    {name = "email", title = "E-mail", url = "mailto:mcarolinasoares0@gmail.com"},
+    {name = "youtube", title = "YouTube", url = "https://www.youtube.com/@carolinasoaresdev"},
+    {name = "flickr", url = "https://flic.kr/ps/45PSit"}
   ]
 
   dateFormat = ":date_long"
 
-  description = "Desenvolvedora de Software @Alura"
+  description = "Blog e portfólio de Carolina Soares. Desenvolvimento de software, dados abertos, inteligência artificial e pesquisa aplicada."
 
   keywords = ["blog", "tecnologia", "portfólio", "Carolina Soares", "carolinasoares.dev", "desenvolvimento de software", "backend", "dados", "automação", "ia", "inteligência artificial", "python", "java", "docker", "dados abertos", "software livre", "apis", "programação", "Alura"]
 
 [params.home]
   title = "Olá, sou a Carol"
-  role = "Desenvolvedora de software na Alura"
-  introduction = "Gosto de explorar tecnologia, investigar problemas e construir soluções. Por aqui, compartilho projetos, experiências e aprendizados sobre desenvolvimento de software, inteligência artificial, dados e pesquisa."
+  introduction = """
+Sou desenvolvedora de software e gosto de entender como as coisas funcionam. Foi essa curiosidade que me levou a criar o Dados Livres, um projeto que me aproximou do software livre e da tecnologia cívica. Mais tarde, na UFRN, pesquisei como a visão computacional pode ajudar na resposta a desastres urbanos.
+
+Este site é onde guardo e compartilho o que vou aprendendo. Escrevo sobre desenvolvimento de software, dados e inteligência artificial, mas também sobre as experiências que acontecem fora do código, como apresentar uma pesquisa, participar de eventos e trocar ideias com a comunidade.
+"""
   recentPosts = 3
 
 [params.footer]
-  text = "[Sobre mim](/index-about/) · [RSS](/index.xml) · [Apoie](https://www.buymeacoffee.com/mcarolinasz)"
+  text = "[RSS](/index.xml) · [Apoie](https://www.buymeacoffee.com/mcarolinasz)"
 
 [params.assets]
   favicon = "favicon-light.ico"
@@ -90,3 +89,16 @@ title = "Carolina Soares"
 [[module.mounts]]
   source = "static/images/avatar.jpg"
   target = "assets/portrait.jpg"
+
+[[module.mounts]]
+  source = "static/images"
+  target = "assets/images"
+
+[[module.mounts]]
+  source = "layouts"
+  target = "layouts"
+
+# Keep PaperMod's cover renderer available for pages with a configured cover.
+[[module.mounts]]
+  source = "themes/PaperMod/layouts/_partials/cover.html"
+  target = "layouts/_partials/papermod-cover.html"

@@ -1,4 +1,5 @@
 ---
+temas: ["cpp-e-computacao-grafica"]
 
 date: 2025-10-05
 lastmod: 2025-05-12
@@ -7,9 +8,9 @@ tags: ["C++", "OpenGL", "computação gráfica", "3D", "tutorial"]
 title: "Criando um escultor 3D em C++: introdução à computação gráfica"
 description: "Aprenda conceitos fundamentais de computação gráfica criando um escultor 3D utilizando C++."
 type: "post"
-------------
+---
 
-## Criando um escultor 3D em C++: introdução à computação gráfica
+{{< anchor "criando-um-escultor-3d-em-c-introdução-à-computação-gráfica" >}}
 
 Computação gráfica é uma área fascinante da computação responsável pela criação e manipulação de imagens digitais.
 

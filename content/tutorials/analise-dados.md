@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 
 date: 2024-09-30
 lastmod: 2024-09-30

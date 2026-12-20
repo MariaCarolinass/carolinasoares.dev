@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 title: "Aula 4 - Laços de Repetição"
 type: page
 showToc: true

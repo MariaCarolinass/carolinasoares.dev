@@ -1,4 +1,5 @@
 ---
+temas: ["engenharia-de-software", "ia-e-visao-computacional"]
 date: 2026-02-16
 lastmod: 2026-02-16
 showToc: true
@@ -6,9 +7,9 @@ tags: ["documentação", "IA", "APIs", "engenharia de software", "desenvolviment
 title: "Documentação técnica, IA e padronização de APIs"
 description: "Como documentação de regras de negócio, IA generativa e padronização de APIs ajudam na manutenção de aplicações."
 type: "post"
-------------
+---
 
-## Documentação técnica, IA e padronização de APIs
+{{< anchor "documentação-técnica-ia-e-padronização-de-apis" >}}
 
 Aplicações maiores normalmente acumulam uma grande quantidade de regras de negócio, validações, fluxos internos e comportamentos específicos.
 

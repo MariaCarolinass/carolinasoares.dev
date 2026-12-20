@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 date: 2025-03-16T00:22:39-03:00
 description: "Primeiros passos com Python"
 lastmod: 2025-03-16

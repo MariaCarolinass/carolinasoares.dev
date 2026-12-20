@@ -1,30 +1,27 @@
 <header class="site-header">
     <div class="site-header-inner">
         <a class="site-skip-link" href="#site-content">Pular para o conteúdo</a>
-        <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="Carolina Soares, início">carolina<span class="brand-accent">.</span>soares</a>
+        <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}, início">{{ site.Title }}</a>
 
-        <nav class="site-nav" aria-label="Navegação principal">
-            <ul>
-                {{ range site.Menus.main }}
-                {{ $current := $.IsMenuCurrent "main" . }}
-                <li>
-                    <a href="{{ .URL | relLangURL }}"{{ if $current }} aria-current="page"{{ else if $.HasMenuCurrent "main" . }} class="site-nav-current"{{ end }}>{{ .Name }}</a>
-                </li>
-                {{ end }}
-            </ul>
-        </nav>
+        {{ partial "header-menu.html" (dict "page" . "menu" "main" "label" "Navegação principal") }}
 
-        {{ if not site.Params.disableThemeToggle }}
-        <button class="theme-toggle site-theme-toggle" id="theme-toggle" type="button" aria-label="Modo escuro" aria-pressed="false" title="Alternar tema">
-            <svg class="moon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>
-            </svg>
-            <svg class="sun" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                <circle cx="12" cy="12" r="4"/>
-                <path d="M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M2 12h2m16 0h2M5 19l1.5-1.5m11-11L19 5"/>
-            </svg>
-        </button>
-        {{ end }}
+        <div class="site-header-tools">
+            {{ partial "header-menu.html" (dict "page" . "menu" "utility" "label" "Atalhos") }}
+        </div>
     </div>
 </header>
+{{ if not site.Params.disableThemeToggle }}
+<button class="theme-toggle site-theme-toggle" id="theme-toggle" type="button" aria-label="Modo escuro" aria-pressed="false" title="Alternar tema">
+    <svg class="moon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>
+    </svg>
+    <svg class="sun" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M5 5l1.5 1.5m11 11L19 19M2 12h2m16 0h2M5 19l1.5-1.5m11-11L19 5"/>
+    </svg>
+</button>
+{{ end }}
 <div id="site-content" tabindex="-1"></div>
+{{ if ne .Layout "search" }}
+    {{ partialCached "search-dialog.html" . site.Language.Name }}
+{{ end }}

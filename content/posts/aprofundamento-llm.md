@@ -1,4 +1,5 @@
 ---
+temas: ["ia-e-visao-computacional"]
 date: 2026-03-20
 lastmod: 2026-03-20
 showToc: true
@@ -6,9 +7,9 @@ tags: ["LLM", "IA", "engenharia de prompt", "tokens", "APIs"]
 title: "Entendendo LLMs: engenharia de prompt, tokens e integração via API"
 description: "Como funcionam prompts, tokens, structured outputs e integração de aplicações com modelos de linguagem."
 type: "post"
-------------
+---
 
-## Entendendo LLMs: engenharia de prompt, tokens e integração via API
+{{< anchor "entendendo-llms-engenharia-de-prompt-tokens-e-integração-via-api" >}}
 
 Os modelos de linguagem (LLMs — *Large Language Models*) passaram a fazer parte do desenvolvimento moderno de software.
 

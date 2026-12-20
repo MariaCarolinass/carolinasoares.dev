@@ -105,7 +105,6 @@ html:not([data-theme="dark"]) .mermaid-zoom-button {
 .mermaid-zoom-button:focus-visible {
   background: rgba(31, 41, 55, 0.42);
   border-color: rgba(203, 213, 225, 0.42);
-  outline: none;
   opacity: 1;
 }
 

@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 title: "Aula 2 - Operadores e Expressões"
 type: page
 showToc: true

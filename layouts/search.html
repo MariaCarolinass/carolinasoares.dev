@@ -1,0 +1,11 @@
+{{ define "main" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    <p class="post-description">{{ .Description }}</p>
+</header>
+
+{{ partial "search-box.html" . }}
+<noscript>
+    <p>Ative o JavaScript para usar a busca.</p>
+</noscript>
+{{ end }}

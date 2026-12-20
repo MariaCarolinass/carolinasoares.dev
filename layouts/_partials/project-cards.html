@@ -1,9 +1,13 @@
 <ul class="portfolio-grid">
-    {{ range . }}
-    {{ $external := strings.HasPrefix .url "https://" }}
+    {{ range .projects }}
+    {{ $arrow := cond (strings.HasPrefix .url "https://") "↗" "→" }}
     <li>
         <a class="portfolio-project" href="{{ .url | relURL }}">
-            <h3>{{ .title }} <span aria-hidden="true">{{ cond $external "↗" "→" }}</span></h3>
+            {{ if $.home }}
+            <h3 class="project-title">{{ .title }} <span aria-hidden="true">{{ $arrow }}</span></h3>
+            {{ else }}
+            <h2 class="project-title">{{ .title }} <span aria-hidden="true">{{ $arrow }}</span></h2>
+            {{ end }}
             <p>{{ .description }}</p>
             {{ with .tags }}
             <ul class="project-tags" aria-label="Tecnologias e temas">

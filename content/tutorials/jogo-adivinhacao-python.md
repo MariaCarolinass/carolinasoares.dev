@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 
 date: 2024-04-26
 lastmod: 2024-04-26
@@ -7,9 +8,9 @@ tags: ["Python", "programação", "jogos", "lógica", "tutorial"]
 title: "Criando um jogo da adivinhação em Python: aprendendo lógica de programação"
 description: "Aprenda conceitos fundamentais de programação criando um jogo da adivinhação utilizando Python."
 type: "post"
-------------
+---
 
-## Criando um jogo da adivinhação em Python: aprendendo lógica de programação
+{{< anchor "criando-um-jogo-da-adivinhação-em-python-aprendendo-lógica-de-programação" >}}
 
 Projetos simples são uma das melhores formas de aprender programação.
 

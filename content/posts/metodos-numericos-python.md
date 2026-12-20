@@ -1,4 +1,5 @@
 ---
+temas: ["engenharia-de-software"]
 
 date: 2025-01-23
 lastmod: 2025-01-23
@@ -7,9 +8,9 @@ tags: ["Python", "métodos numéricos", "computação científica", "matemática
 title: "Métodos numéricos com Python: fundamentos da computação científica"
 description: "Uma introdução aos principais métodos numéricos utilizados em computação científica, engenharia e ciência de dados."
 type: "post"
-------------
+---
 
-## Métodos numéricos com Python: fundamentos da computação científica
+{{< anchor "métodos-numéricos-com-python-fundamentos-da-computação-científica" >}}
 
 Grande parte dos problemas modernos da computação depende de aproximações matemáticas.
 

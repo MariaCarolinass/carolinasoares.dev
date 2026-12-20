@@ -1,4 +1,5 @@
 ---
+temas: ["docker-e-servidores"]
 title: "Configurando um servidor Apache2 em uma máquina virtual"
 type: page
 showToc: true

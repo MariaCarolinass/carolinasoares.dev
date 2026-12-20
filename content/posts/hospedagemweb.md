@@ -1,4 +1,5 @@
 ---
+temas: ["engenharia-de-software"]
 
 date: 2024-07-11T00:15:06-03:00
 lastmod: 2026-05-12
@@ -6,9 +7,9 @@ showToc: true
 tags: ["web", "servidores", "hospedagem", "deploy", "cloud"]
 title: "Como funciona a hospedagem de aplicações web"
 type: "post"
-------------
+---
 
-## Como funciona a hospedagem de aplicações web
+{{< anchor "como-funciona-a-hospedagem-de-aplicações-web" >}}
 
 Depois que uma aplicação web é desenvolvida, ela precisa ser disponibilizada na internet para que usuários consigam acessá-la.
 

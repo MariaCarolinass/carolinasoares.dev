@@ -1,4 +1,5 @@
 ---
+temas: ["python"]
 title: "Aula 7 - Strings"
 type: page
 showToc: true
