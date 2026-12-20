@@ -1,11 +1,16 @@
+.post-single > details.toc {
+    margin-block-end: 1rem;
+}
+
+.post-single > .toc .inner {
+    max-block-size: min(40dvh, 18rem);
+    overflow-y: auto;
+}
+
 @media (max-width: 767px) {
     .post-single > .toc .inner {
         margin-inline: 2rem 1rem;
         font-size: .9rem;
-    }
-
-    .post-single > .toc #TableOfContents li:has(> a) > ul {
-        display: none;
     }
 }
 
@@ -17,6 +22,7 @@
     .post-single:has(> details.toc) {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 15rem;
+        grid-template-rows: auto auto 1fr auto;
         grid-template-areas:
             "header toc"
             "cover  toc"

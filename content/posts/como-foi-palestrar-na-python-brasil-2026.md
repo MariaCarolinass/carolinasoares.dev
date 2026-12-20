@@ -22,7 +22,7 @@ No credenciamento, recebi o kit do evento, com crachá, camiseta e adesivos. É 
 
 ## Da pesquisa ao palco
 
-Minha palestra se chamou **IA no Caos: Pipelines Multimodais em Desastres Urbanos**. Você pode [ver os slides da palestra](/docs/palestra-ia-no-caos.pdf) e [explorar o código do projeto no GitHub](https://github.com/MariaCarolinass/urban-disaster-monitor).
+Minha palestra se chamou **IA no Caos: Pipelines Multimodais em Desastres Urbanos**. Você pode [ver os slides da palestra](/slides/ia-no-caos/) e [explorar o código do projeto no GitHub](https://github.com/MariaCarolinass/urban-disaster-monitor).
 
 A pesquisa começou na disciplina de Visão Computacional da UFRN, com o professor [Helton Maia](https://heltonmaia.com/). O primeiro protótipo buscava detectar elementos relevantes em imagens. Depois, o trabalho ganhou o contexto de monitoramento urbano no Smart Metropolis e de segurança pública no SPICI. [João Galdino](https://github.com/jagaldino) também colaborou com o projeto. Ao longo desse caminho, a pergunta ficou mais específica: em uma enchente ou em um desabamento, localizar uma pessoa é importante, mas também pode ser necessário distinguir quem precisa de ajuda de quem já integra uma equipe de resgate.
 
@@ -65,7 +65,7 @@ Voltei com a alegria de ter compartilhado uma pesquisa em que acredito e, princi
 ## Links para continuar
 
 - [Programação e informações da Python Brasil 2026](https://2026.pythonbrasil.org.br/)
-- [Slides da palestra](/docs/palestra-ia-no-caos.pdf) e [página de palestras](/talks/)
+- [Slides da palestra](/slides/ia-no-caos/) e [página de palestras](/talks/)
 - [Conjunto de dados no Kaggle](https://www.kaggle.com/datasets/mariacsoares/urban-disaster-object-detection-dataset/data) e [versão anotada no Roboflow Universe](https://universe.roboflow.com/ufrnprojects-xlut9/urban-disaster-monitor)
 - [Código do projeto](https://github.com/MariaCarolinass/urban-disaster-monitor)
 - [Visualização 3D de uma rede convolucional, de Adam Harley](https://adamharley.com/nn_vis/cnn/3d.html)

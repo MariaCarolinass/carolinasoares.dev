@@ -1,28 +1,27 @@
 ---
-title: Currículo
-description: Experiência profissional, formação, projetos e palestras de Carolina Soares.
+title: Carolina Soares - CV
 type: page
 showToc: true
 hideMeta: true
 hiddenInRss: true
 ---
 
-Sou desenvolvedora de software. Minha trajetória reúne desenvolvimento de software, dados abertos e pesquisa aplicada em visão computacional.
+## Visão geral
 
-[LinkedIn](https://www.linkedin.com/in/carolinasoaresm/) · [GitHub](https://github.com/mariacarolinass) · [E-mail](mailto:mcarolinasoares0@gmail.com)
+Sou desenvolvedora de software. Minha trajetória reúne desenvolvimento de software, dados abertos e pesquisa aplicada em visão computacional.
 
 ## Experiência profissional
 
 **Alura** — Desenvolvimento de software.
 
-## Formação e pesquisa
+## Educação
 
 - **Universidade Federal do Rio Grande do Norte (UFRN)** · 2023–2026. Pesquisa em visão computacional aplicada à resposta a desastres urbanos.
 - **Instituto Federal do Rio Grande do Norte (IFRN)** · Curso técnico integrado em Informática. Apresentei o Dados Livres como trabalho de conclusão em 2021.
 
 ## Projetos selecionados
 
-- **[Dados Livres](/projects/dadoslivres/)** — Criação e manutenção de uma plataforma livre para catalogar fontes de dados abertos e aplicações cívicas.
+- **[Dados Livres](/posts/dadoslivres/)** — Criação e manutenção de uma plataforma livre para catalogar fontes de dados abertos e aplicações cívicas.
 - **[Urban Disaster Monitor](https://github.com/MariaCarolinass/urban-disaster-monitor)** — Desenvolvimento voluntário de um sistema de visão computacional para identificar civis, socorristas e animais em imagens de desastres urbanos, em colaboração com o Smart Metropolis (IMD/UFRN) no projeto SPICI.
 
 ## Palestras e comunidade

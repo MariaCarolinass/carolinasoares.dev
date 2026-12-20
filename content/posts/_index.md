@@ -3,6 +3,8 @@ title: Blog
 layout: archive
 cascade:
   - layout: article-with-tags
+    params:
+      showReadingTime: true
     _target:
       kind: page
 topicGroups:

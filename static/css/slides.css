@@ -1,0 +1,137 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #141217;
+  color: #f4f0f5;
+}
+
+body.presentation {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+}
+
+:root:fullscreen .presentation {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+:root:fullscreen .presentation-header {
+  display: none;
+}
+
+.presentation-header,
+.presentation-controls {
+  display: flex;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .5rem clamp(.75rem, 3vw, 1.5rem);
+  background: #1d1a21;
+}
+
+.presentation-header {
+  border-bottom: 1px solid #3b3240;
+}
+
+.presentation-header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: .95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.presentation a {
+  color: #f0a4fa;
+  font-size: .875rem;
+  text-underline-offset: .2em;
+}
+
+.presentation-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  margin: clamp(.375rem, 1.5vw, 1rem);
+}
+
+.presentation-stage p {
+  margin: 0;
+  text-align: center;
+}
+
+#slides-message {
+  position: absolute;
+  padding: .5rem;
+  border-radius: 8px;
+  background: #1d1a21;
+}
+
+.presentation-stage canvas {
+  display: block;
+}
+
+.presentation-controls {
+  justify-content: center;
+  flex-wrap: wrap;
+  border-top: 1px solid #3b3240;
+  font-size: .875rem;
+}
+
+.presentation-controls button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: .25rem .65rem;
+  border: 1px solid #615469;
+  border-radius: 8px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.presentation-controls button:enabled:hover {
+  background: #312037;
+}
+
+.presentation-controls button:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+.presentation :focus-visible {
+  outline: 2px solid #e879f9;
+  outline-offset: 3px;
+}
+
+.presentation [hidden] {
+  display: none;
+}
+
+.presentation-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 550px) {
+  .presentation-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .presentation-header h1 {
+    order: 1;
+    flex: 0 0 100%;
+    text-align: start;
+  }
+}
+
+@media (orientation: portrait) {
+  :root:not(:fullscreen) .presentation-stage {
+    align-items: start;
+  }
+}

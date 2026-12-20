@@ -22,12 +22,16 @@
       {{ .Inner | markdownify }}
     </div>
 
-    {{ $pdf := strings.TrimPrefix "/" (.Get "pdf_url" | default "") }}
+    {{ $slides := .Get "slides" }}
     {{ $video := .Get "video_url" }}
-    {{ if or $pdf $video }}
+    {{ if or $slides $video }}
       <p class="talk-actions">
-        {{ if $pdf }}
-          <a class="talk-link" href="{{ printf "%s#view=Fit" ($pdf | relURL) }}" aria-label="Abrir slides de {{ .Get "title" }}" data-slide-title="{{ .Get "title" }}" target="_blank" rel="noopener noreferrer">Slides</a>
+        {{ with $slides }}
+          {{ with site.GetPage . }}
+          <a class="talk-link" href="{{ .RelPermalink }}" aria-label="Abrir slides de {{ .Title }}">Slides</a>
+          {{ else }}
+          {{ errorf "%s: página de slides %q não encontrada" $.Position . }}
+          {{ end }}
         {{ end }}
         {{ with $video }}
           <a class="talk-link" href="{{ . }}" aria-label="Assistir ao vídeo de {{ $.Get "title" }}" target="_blank" rel="noopener noreferrer">Vídeo</a>

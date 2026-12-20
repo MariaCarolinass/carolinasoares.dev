@@ -13,18 +13,5 @@
         <div id="archive-cards" class="post-content md-content">{{ .Content }}</div>
     </div>
 </div>
-<dialog class="slides-dialog" aria-labelledby="slides-title">
-    <div class="slides-screen">
-        <header class="slides-controls">
-            <p id="slides-title"></p>
-            <form method="dialog" class="slides-controls-actions">
-                <a class="slides-download" download>Baixar PDF</a>
-                <button type="submit" autofocus>Fechar</button>
-            </form>
-        </header>
-        <div class="slides-stage"></div>
-    </div>
-</dialog>
-<script defer src="{{ "js/talk-slides.js" | relURL }}"></script>
 <script defer src="{{ "js/archive-filters.js" | relURL }}"></script>
 {{ end }}

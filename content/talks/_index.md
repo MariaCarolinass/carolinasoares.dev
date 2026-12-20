@@ -20,7 +20,7 @@ anchor="ia-e-visão-computacional"
 tags="Python Brasil 2026|IA|Visão Computacional|Resgate"
 image="images/capa.jpg"
 image_alt="Carolina Soares aponta para uma demonstração projetada durante a palestra IA no Caos"
-pdf_url="/docs/palestra-ia-no-caos.pdf"
+slides="/slides/ia-no-caos"
 >}}
 Em enchentes e desabamentos, baixa visibilidade, reflexos e detritos dificultam o trabalho de modelos de visão computacional treinados com imagens genéricas. Esta palestra mostra como construir, em Python, uma pipeline de IA para detectar civis, socorristas e animais nesses cenários e apoiar equipes de resgate.
 
@@ -34,7 +34,7 @@ anchor="dados-abertos"
 tags="Dados Abertos|Tecnologia|Impacto Social|Plataformas"
 image="images/4988015928150789425.jpg"
 image_alt="Carolina Soares no palco ao lado de um slide sobre dados abertos e Dados Livres"
-pdf_url="/docs/palestra-importancia-dados-abertos.pdf"
+slides="/slides/importancia-dados-abertos"
 video_url="https://www.youtube.com/watch?v=vDrrC0i0MII&t=10883s"
 >}}
 Dados abertos não são apenas conceito teórico. Eles são uma ferramenta poderosa para transformar cidades, democratizar informação e criar oportunidades. Nesta apresentação, exploramos o que são dados abertos, por que importam para a sociedade e economia, e conhecemos tecnologias inovadoras que já os utilizam.
@@ -46,7 +46,7 @@ Também mostramos como a plataforma [dadoslivres.org](https://dadoslivres.org/) 
 title="5 motivos para contribuir com o Dados Livres"
 topic="dados-abertos"
 tags="Contribuição Open Source|Comunidade|Impacto"
-pdf_url="/docs/palestra-cinco-motivos-dados-livres.pdf"
+slides="/slides/cinco-motivos-dados-livres"
 >}}
 Contribuir em projetos open source não é apenas sobre código. É sobre impacto, aprendizado e comunidade. Esta palestra descreve 5 razões fundamentais para colaborar com o [Dados Livres](https://dadoslivres.org/): desde o crescimento técnico pessoal até o impacto social real que você pode gerar.
 
@@ -59,7 +59,7 @@ topic="dados-abertos"
 tags="Comunidade|Dados Abertos|Evento"
 image="images/4988015928150789427.jpg"
 image_alt="Registro da apresentação no Open Data Day"
-pdf_url="/docs/palestra-open-data-day.pdf"
+slides="/slides/open-data-day"
 >}}
 Abertura do evento Open Data Day, um movimento global que reúne desenvolvedores, pesquisadores, jornalistas e ativistas em torno de um objetivo comum: demonstrar o poder e a importância de dados públicos e transparência.
 
@@ -71,7 +71,7 @@ title="Controle de versão de código"
 topic="outros-temas"
 anchor="outros-temas"
 tags="Git|Controle de Versão|Colaboração|Boas Práticas"
-pdf_url="/docs/palestra-controle-versao.pdf"
+slides="/slides/controle-versao"
 >}}
 Git não é apenas ferramenta. É a base do trabalho colaborativo moderno. Nesta palestra, cobrimos desde conceitos fundamentais de controle de versão até estratégias avançadas de branching, fluxos de trabalho em equipe e boas práticas que podem transformar a forma como seu time trabalha.
 

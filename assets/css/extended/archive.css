@@ -8,7 +8,7 @@
 }
 
 .archive-topics {
-    margin-bottom: var(--gap);
+    margin-block-end: 1rem;
     padding: .5rem .8rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -43,6 +43,14 @@
     font-size: .9rem;
 }
 
+.archive-header {
+    margin-block-end: 1rem;
+}
+
+.archive-entries > .post-content {
+    margin-block-start: 0;
+}
+
 #archive-cards > [hidden],
 .archive-entries .page-footer[hidden] {
     display: none;
@@ -56,6 +64,7 @@
     .topic-archive {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 15rem;
+        grid-template-rows: auto 1fr;
         grid-template-areas:
             "header topics"
             "entries topics";

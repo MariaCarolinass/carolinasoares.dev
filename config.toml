@@ -46,7 +46,7 @@ title = "Carolina Soares"
   images = ["/images/avatar.jpg"]
   showPostNavLinks = true
   useHugoToc = true
-  tocOpen = true
+  tocOpen = false
 
   socialIcons = [
     {name = "linkedin", title = "LinkedIn", url = "https://www.linkedin.com/in/carolinasoaresm/"},

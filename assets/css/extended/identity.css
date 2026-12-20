@@ -225,6 +225,18 @@ body:has(.site-theme-toggle) .top-link {
     margin-top: .85rem;
 }
 
+.post-single > .post-header {
+    margin-block-end: 1rem;
+}
+
+.post-single > .post-content {
+    margin-block-start: 0;
+}
+
+.post-single > .post-content > :is(h1, h2, h3, h4, h5, h6, hr):first-child {
+    margin-block-start: 0;
+}
+
 .post-tags :is(a, .post-tag-label) {
     display: block;
     padding-inline: 14px;
@@ -408,5 +420,14 @@ html:has(.search-dialog[open]) {
     .site-nav a:is(.site-search-icon, .site-social-icon) {
         width: 28px;
         min-height: 36px;
+    }
+
+    .post-header > .post-tags {
+        gap: .375rem .5rem;
+    }
+
+    .post-header > .post-tags a {
+        padding-inline: .5rem;
+        line-height: 1.85;
     }
 }
