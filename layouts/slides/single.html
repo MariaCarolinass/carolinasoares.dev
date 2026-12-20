@@ -6,6 +6,8 @@
   <title>{{ .Title }} | {{ site.Title }}</title>
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="stylesheet" href="{{ "css/slides.css" | relURL }}">
+  {{ $typography := resources.Get "css/extended/typography.css" | resources.Copy "assets/css/slides-typography.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $typography.RelPermalink }}" integrity="{{ $typography.Data.Integrity }}">
   <script type="module" src="{{ "js/slides.js" | relURL }}"></script>
 </head>
 <body class="presentation">

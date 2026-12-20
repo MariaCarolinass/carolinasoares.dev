@@ -191,6 +191,28 @@ body:has(.site-theme-toggle) .top-link {
 
 .footer {
     border-top: 1px solid var(--border);
+    padding-block-end: .25rem;
+}
+
+.footer > p:first-of-type {
+    margin-block-end: .5rem;
+}
+
+.footer > p:last-of-type {
+    display: inline;
+}
+
+.footer-signoff {
+    padding: 0 var(--gap) 1rem;
+    color: var(--secondary);
+    font-size: .6875rem;
+    text-align: center;
+    font-style: italic;
+}
+
+.footer-signoff span {
+    color: var(--accent);
+    font-style: normal;
 }
 
 .footer a,

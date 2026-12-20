@@ -74,7 +74,13 @@ Este site é onde guardo e compartilho o que vou aprendendo. Escrevo sobre desen
   recentPosts = 3
 
 [params.footer]
-  text = "[RSS](/index.xml) · [Apoie](https://www.buymeacoffee.com/mcarolinasz)"
+  hideCopyright = true
+  text = '''
+[GitHub](https://github.com/mariacarolinass) · [LinkedIn](https://www.linkedin.com/in/carolinasoaresm/) · [E-mail](mailto:mcarolinasoares0@gmail.com) · [RSS](/index.xml) · [Apoie](https://www.buymeacoffee.com/mcarolinasz)
+
+Conteúdo autoral de Carolina Soares sob [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br)\
+[Ovo](https://fonts.google.com/specimen/Ovo) (Nicole Fally) · [Mulish](https://fonts.google.com/specimen/Mulish) (Vernon Adams, Cyreal e Jacques Le Bailly)
+'''
 
 [params.assets]
   favicon = "favicon-light.ico"
