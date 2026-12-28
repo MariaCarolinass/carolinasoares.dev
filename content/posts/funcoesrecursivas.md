@@ -22,7 +22,7 @@ Podemos entender uma função recursiva como uma função que entra nela mesma a
 
 Para visualizar melhor, imagine caixas dentro de caixas. A primeira função representa a caixa maior. Dentro dela existe uma caixa menor, e dentro dessa caixa existe outra ainda menor. Esse processo continua até chegar na menor caixa possível.
 
-![caixas](https://github.com/user-attachments/assets/2d01e536-e560-4167-8837-6ec8bb7cefa7)
+![Caixas de papelão encaixadas, cada uma menor que a anterior](/images/artigos/funcoesrecursivas/analogia-caixas.webp "Fonte: https://github.com/user-attachments/assets/2d01e536-e560-4167-8837-6ec8bb7cefa7")
 
 Essa analogia representa bem a recursividade: a função continua chamando ela mesma até atingir uma condição que encerra o processo.
 
@@ -203,7 +203,7 @@ De forma visual, podemos lembrar da analogia das caixas e aplicar ao cálculo fa
 
 Cada chamada recursiva abre uma nova caixa menor. Quando a menor caixa é encontrada, começamos a retornar os resultados.
 
-![caixas\_fatorial](https://github.com/user-attachments/assets/d510c224-b798-434c-9d0f-6e828d586160)
+![Caixas encaixadas com as chamadas recursivas de fatorial de 5 até 1](/images/artigos/funcoesrecursivas/caixas-fatorial.webp "Fonte: https://github.com/user-attachments/assets/d510c224-b798-434c-9d0f-6e828d586160")
 
 ---
 

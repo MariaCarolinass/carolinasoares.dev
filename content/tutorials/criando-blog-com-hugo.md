@@ -9,7 +9,7 @@ title: "Como criar seu blog com Hugo"
 type: "post"
 ---
 
-![Banner Hugo](https://gohugo.io/images/hugo-logo-wide.svg)
+![Logotipo do Hugo](/images/artigos/criando-blog-com-hugo/logo-hugo.svg "Fonte: https://gohugo.io/images/hugo-logo-wide.svg")
 
 ## Hugo Framework
 
@@ -76,7 +76,7 @@ O Hugo possuí diversos temas bonitos e prontos para serem usados que foram cria
 
 Vamos usar o tema [devise](https://themes.gohugo.io/themes/devise/) como exemplo.
 
-![Tela inicial do tema](https://themes.gohugo.io/themes/devise/screenshot_hu_2202bd4739427240.webp)
+![Página inicial de demonstração do tema Devise para Hugo](/images/artigos/criando-blog-com-hugo/tema-devise.webp "Fonte: https://raw.githubusercontent.com/austingebauer/devise/master/images/screenshot.png")
 
 Criando o projeto... Use o comando a seguir para criar os arquivos básicos do projeto:
 
@@ -386,7 +386,7 @@ Essa linha vai vai organizar as postagens por categorias na página `categories`
 
 3. O nome do repositório precisa ser: `username.github.io`, onde **username** é o seu nome de usuário no GitHub. Por exemplo:
 
-    ![Exemplo de como criar o repositório](https://pages.github.com/images/user-repo@2x.png)
+    ![Tela de criação de um repositório no GitHub](/images/artigos/criando-blog-com-hugo/criacao-do-repositorio-github.webp "Fonte: https://pages.github.com/images/user-repo@2x.png")
 
     É importante que o nome do repositório seja como no exemplo, para que o deploy do site funcione.
 

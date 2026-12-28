@@ -98,7 +98,7 @@ Finalizar particionamento e escrever mudanças no disco
 
 ## Resultado esperado do particionamento
 
-![Mudanças no disco](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/particaodisco.png?raw=true)
+![Confirmação das mudanças no particionamento do disco](/images/artigos/apacheparte2/particionamento-do-disco.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/particaodisco.png?raw=true")
 
 ---
 
@@ -128,7 +128,7 @@ Na etapa de seleção de softwares, marque:
 
 ## Resultado da seleção de softwares
 
-![Opções marcadas](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/softwares.png?raw=true)
+![Lista de opções de software no instalador do Debian](/images/artigos/apacheparte2/selecao-de-software.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/softwares.png?raw=true")
 
 ---
 
@@ -170,7 +170,7 @@ logo após `defaults`.
 
 ## Resultado esperado do `/etc/fstab`
 
-![Configuração ursquota](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/quota.png?raw=true)
+![Configuração de cotas de disco para usuários](/images/artigos/apacheparte2/configuracao-de-cotas.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/quota.png?raw=true")
 
 ---
 
@@ -221,7 +221,7 @@ edquota -u donald
 
 ## Resultado esperado das cotas
 
-![Restrições adicionas](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/restricoes.png?raw=true)
+![Limites de cota de disco configurados](/images/artigos/apacheparte2/restricoes-de-cota.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/restricoes.png?raw=true")
 
 ---
 
@@ -259,7 +259,7 @@ entre aspas.
 
 ## Resultado esperado da configuração
 
-![Donald adicionado](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/config-usuario.png?raw=true)
+![Configuração do usuário Donald](/images/artigos/apacheparte2/configuracao-de-usuario.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/config-usuario.png?raw=true")
 
 ---
 
@@ -311,7 +311,7 @@ repquota -as
 
 ## Resultado do comando `repquota`
 
-![Resultado do comando repquota](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/usuarios-criados.png?raw=true)
+![Saída do comando repquota com as cotas dos usuários](/images/artigos/apacheparte2/relatorio-de-cotas.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/usuarios-criados.png?raw=true")
 
 ---
 
@@ -329,7 +329,7 @@ nano /etc/passwd
 
 ## Resultado do `/etc/passwd`
 
-![Arquivo /etc/passwd](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/usuarios.png?raw=true)
+![Arquivo /etc/passwd](/images/artigos/apacheparte2/arquivo-passwd.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/usuarios.png?raw=true")
 
 ---
 
@@ -426,7 +426,7 @@ nano /etc/groups
 
 ## Resultado dos grupos criados
 
-![Grupos criados](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/grupos-criados.png?raw=true)
+![Grupos criados](/images/artigos/apacheparte2/grupos-criados.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/grupos-criados.png?raw=true")
 
 ---
 
@@ -440,7 +440,7 @@ groups <nome-do-usuario>
 
 ## Resultado do comando groups
 
-![Resultado do comando groups](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/groups.png?raw=true)
+![Resultado do comando groups](/images/artigos/apacheparte2/grupos-do-usuario.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/groups.png?raw=true")
 
 ---
 
@@ -541,7 +541,7 @@ ls -l
 
 ## Resultado das permissões
 
-![Resultado das perimissões](https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/permissoes.png?raw=true)
+![Saída do terminal com as permissões de arquivos](/images/artigos/apacheparte2/permissoes-de-arquivos.webp "Fonte: https://github.com/MariaCarolinass/config-sistema-linux-debian/blob/main/imagens/permissoes.png?raw=true")
 
 ---
 

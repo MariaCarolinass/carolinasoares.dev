@@ -7,6 +7,7 @@
 - [Currículo]({{ ref . "/cv" }}): Formação, experiência e pesquisa aplicada.
 - [Projetos]({{ ref . "/projects" }}): Repositórios e trabalhos em desenvolvimento de software.
 - [Palestras]({{ ref . "/talks" }}): Apresentações, slides e gravações.
+- [Urban Disaster Monitor](https://github.com/MariaCarolinass/urban-disaster-monitor): Projeto de visão computacional para detectar civis, socorristas e animais em imagens de desastres.
 - [Dados Livres]({{ ref . "/posts/dadoslivres" }}): Projeto de software livre para catalogar fontes de dados abertos e aplicações cívicas.
 
 ## Blog e tutoriais

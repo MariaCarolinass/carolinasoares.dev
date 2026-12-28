@@ -9,7 +9,7 @@ title: "Introdução a linguagem de programação Python"
 type: "post"
 ---
 
-![Banner Python](https://github.com/MariaCarolinass/aulas-python/assets/50781484/e166a06b-7fb9-4f1a-a0d8-ef2aeea0a87f)
+![Capa do material Programação em linguagem Python, de Carolina Soares](/images/artigos/introducao-python/banner-curso-python.jpg "Fonte: https://github.com/MariaCarolinass/aulas-python/assets/50781484/e166a06b-7fb9-4f1a-a0d8-ef2aeea0a87f")
 
 [PDF com aulas e exercícios](https://github.com/MariaCarolinass/aulas-python/blob/main/aulaspython.pdf) · [Ver repositório no GitHub](https://github.com/MariaCarolinass/aulas-python)
 

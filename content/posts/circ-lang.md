@@ -11,7 +11,7 @@ type: "post"
 
 Nas últimas semanas tenho estudado a [circ](https://circ-lang.org/), uma linguagem textual para descrever e simular circuitos lógicos digitais. A proposta dela é simples: em vez de arrastar portas lógicas em um simulador gráfico, você escreve o circuito em texto e roda ele direto no navegador, pelo [playground](https://circ-lang.org/playground/) oficial.
 
-![Exemplo de simulação de um circuito no playground da circ](https://raw.githubusercontent.com/MariaCarolinass/aprendendo-circ-lang/main/playground.png)
+![Exemplo de simulação de um circuito no playground da circ](/images/artigos/circ-lang/playground-circ.webp "Fonte: https://raw.githubusercontent.com/MariaCarolinass/aprendendo-circ-lang/main/playground.png")
 
 Para praticar, criei o repositório [aprendendo-circ-lang](https://github.com/MariaCarolinass/aprendendo-circ-lang), onde fui construindo circuitos combinacionais e sequenciais do zero, de uma porta lógica isolada até um pequeno somador de 3 bits com registrador e saída em display de 7 segmentos. Neste post vou mostrar esses circuitos e explicar o que cada trecho de código faz.
 

@@ -222,7 +222,7 @@ que explora conceitos relacionados a monitoramento urbano, processamento de dado
 
 A imagem abaixo faz parte do projeto **Urban Disaster Monitor** e representa um cenário de monitoramento urbano.
 
-![Monitoramento urbano com visão computacional](https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/eed582379dcf603b4175812bd04c64bc4567bf35/static/images/capa1.webp)
+![Monitoramento urbano com visão computacional](/images/artigos/visao-computacional/urban-disaster-monitor.webp "Fonte: https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/eed582379dcf603b4175812bd04c64bc4567bf35/static/images/capa1.webp")
 
 Nesse tipo de aplicação, modelos de visão computacional podem ser utilizados para:
 

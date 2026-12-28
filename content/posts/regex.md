@@ -110,7 +110,7 @@ Esses símbolos possuem significados específicos e definem como o padrão será
 
 ## Visualizando os metacaracteres
 
-![image](https://github.com/user-attachments/assets/c6a548b2-7cca-438e-8e58-157d663f028a)
+![Tabela com metacaracteres de expressões regulares e seus significados](/images/artigos/regex/tabela-metacaracteres-regex.webp "Fonte: https://github.com/user-attachments/assets/c6a548b2-7cca-438e-8e58-157d663f028a")
 
 ---
 

@@ -18,7 +18,7 @@ O **Open Data Day (ODD)** é uma iniciativa que visa reunir diferentes setores d
 
 Após quatro anos, **Natal volta a celebrar o Dia Dos Dados Abertos**, reunindo em uma manhã de sábado pouco mais de 60 pessoas presentes e engajadas em dados abertos. O evento ocorreu no Campus Natal-Central – IFRN, sob a organização das comunidades [Dados Livres](https://dadoslivres.org/), da qual sou uma das mantenedoras, e pelo [PyData Natal](https://www.meetup.com/pydata-natal/).
 
-![Foto do Evento](https://live.staticflickr.com/65535/54402180937_2bc22e991b_z.jpg)
+![Organizadores à mesa na abertura do Open Data Day Natal 2025](/images/artigos/como-foi-organizar-odd/abertura-open-data-day-natal.jpg "Fonte: https://live.staticflickr.com/65535/54402180937_2bc22e991b_z.jpg")
 
 ### Em Natal, o ODD harmonizou o debate dos dados abertos entre as áreas da tecnologia, ciência, bioinformática e jurídica 
 
@@ -40,7 +40,7 @@ Para [Marcel Ribeiro](https://mribeirodantas.xyz/), um dos palestrantes:
 
 Agradeço imensamente a todos que possibilitaram o **ODD Natal 2025**, participantes e palestrantes que se colocaram à disposição de aparecer em uma manhã de sábado de bastante aprendizado.
 
-![Foto do Evento](https://live.staticflickr.com/65535/54402181572_225f44ed68_z.jpg)
+![Foto de grupo dos participantes do Open Data Day Natal 2025](/images/artigos/como-foi-organizar-odd/participantes-open-data-day-natal.jpg "Fonte: https://live.staticflickr.com/65535/54402181572_225f44ed68_z.jpg")
 
 Espero que os dados abertos se tornem um assunto mais recorrente entre diferentes nichos e tragam mudanças significativas para a sociedade!
 

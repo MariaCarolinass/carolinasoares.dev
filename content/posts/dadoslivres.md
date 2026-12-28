@@ -12,7 +12,7 @@ showToc: true
 
 ## Plataforma livre de dados abertos
 
-![dadoslivres](https://gitlab.com/dados-livres/dados-livres/-/raw/master/dadoslivres-logo.png?ref_type=heads)
+![Logotipo do projeto Dados Livres](/images/artigos/dadoslivres/logo-dados-livres.webp "Fonte: https://gitlab.com/dados-livres/dados-livres/-/raw/master/dadoslivres-logo.png?ref_type=heads")
 
 ### Plataforma livre para catalogação de fontes de dados abertos e aplicações cívicas por meio de colaboração coletiva
 
@@ -26,7 +26,7 @@ Desenvolvido pela [Carolina Soares](https://carolinasoares.dev/) e orientado pel
 
 **Originalizado no IFRN e desenvolvido carinhosamente no RN - Brasil :heart:**
 
-![ifrn](https://gitlab.com/dados-livres/dados-livres/-/raw/master/app/static/image/logo-ifrn-cm.png.png?ref_type=heads)
+![Logotipo do IFRN, Campus Ceará-Mirim](/images/artigos/dadoslivres/logo-ifrn-ceara-mirim.webp "Fonte: https://gitlab.com/dados-livres/dados-livres/-/raw/master/app/static/image/logo-ifrn-cm.png.png?ref_type=heads")
 
 ## Tecnologias do Projeto
 
