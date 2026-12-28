@@ -361,16 +361,43 @@ body:has(.site-theme-toggle) .top-link {
 }
 
 .search-dialog {
+    --search-dialog-offset: min(10dvh, 5rem);
     width: min(42rem, calc(100% - 2rem));
-    max-height: calc(100dvh - 2rem);
-    margin: min(10vh, 5rem) auto auto;
+    max-height: calc(100dvh - var(--search-dialog-offset) - 1rem);
+    margin: var(--search-dialog-offset) auto auto;
     padding: 1.25rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     color: var(--primary);
     background: var(--entry);
-    overflow: auto;
+    overflow: hidden;
+}
+
+.search-dialog[open],
+.search-dialog .searchbox {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-dialog .searchbox,
+.search-dialog .searchbox-content {
+    min-height: 0;
+}
+
+.search-dialog .searchbox-controls {
+    flex: none;
+    padding: 4px;
+    margin: -4px;
+}
+
+.search-dialog .searchbox-content {
+    overflow-y: auto;
     overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.search-dialog .search-tags details::details-content {
+    transition: none;
 }
 
 html:has(.search-dialog[open]) {
@@ -383,6 +410,7 @@ html:has(.search-dialog[open]) {
 
 .search-dialog-header {
     display: flex;
+    flex: none;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -433,6 +461,10 @@ html:has(.search-dialog[open]) {
 
     .site-header-inner {
         column-gap: 8px;
+    }
+
+    .site-nav-main ul {
+        column-gap: clamp(8px, 3vw, 16px);
     }
 
     .site-nav-utility ul {

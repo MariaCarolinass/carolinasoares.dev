@@ -34,7 +34,13 @@ title = "Carolina Soares"
     pageRef = "/busca"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "llms"]
+
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
 
 [taxonomies]
   category = "categories"
@@ -66,10 +72,12 @@ title = "Carolina Soares"
 
 [params.home]
   title = "Olá, sou a Carol"
+  showProfileLinks = false
+  orcidURL = "https://orcid.org/0009-0000-4547-1082"
   introduction = """
-Sou desenvolvedora de software e gosto de entender como as coisas funcionam. Foi essa curiosidade que me levou a criar o Dados Livres, um projeto que me aproximou do software livre e da tecnologia cívica. Mais tarde, na UFRN, pesquisei como a visão computacional pode ajudar na resposta a desastres urbanos.
+Desenvolvo software na **[Alura](https://www.alura.com.br/)**, onde trabalho com arquitetura e integração de sistemas, automação e confiabilidade. Também desenvolvo e avalio aplicações de IA. Gosto de construir software útil e compartilhar o que aprendo com comunidades de tecnologia, em especial, as de Python e de software livre. Sou autora de um dataset de **[3.240 imagens](https://github.com/MariaCarolinass/urban-disaster-monitor#dataset)** e comparei dezenas de modelos para detectar civis, socorristas e animais em inundações.
 
-Este site é onde guardo e compartilho o que vou aprendendo. Escrevo sobre desenvolvimento de software, dados e inteligência artificial, mas também sobre as experiências que acontecem fora do código, como apresentar uma pesquisa, participar de eventos e trocar ideias com a comunidade.
+Essa pesquisa foi meu [TCC](https://github.com/MariaCarolinass/deteccao-visual-em-desastres-tcc) em Ciências e Tecnologia na **[ECT/UFRN](https://www.ect.ufrn.br/graduacao/)**, com ênfase em [Computação Aplicada](https://www.ect.ufrn.br/graduacao/enfases/), e a base foi usada em um artigo em revisão do qual sou coautora. Criei o **[Dados Livres](/posts/dadoslivres/)**, uma plataforma aberta para catalogar dados públicos, durante o técnico em Informática no **[IFRN](https://portal.ifrn.edu.br/campus/ceara-mirim/)**. Também idealizei e organizei o **[Open Data Day Natal](/posts/como-foi-organizar-odd/)** para reunir a comunidade de dados abertos.
 """
   recentPosts = 3
 

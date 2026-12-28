@@ -1,0 +1,17 @@
+{{ define "main" }}
+<article class="post-single cv-page">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <p class="post-description">{{ .Description }}</p>
+  </header>
+
+  <details class="toc">
+    <summary accesskey="c">{{ i18n "toc" | default "Table of Contents" }}</summary>
+    <div class="inner">{{ .Fragments.ToHTML 2 2 false }}</div>
+  </details>
+
+  <div class="post-content md-content">
+    {{ partial "anchored_headings.html" .Content }}
+  </div>
+</article>
+{{ end }}

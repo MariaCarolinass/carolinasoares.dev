@@ -1,0 +1,18 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+## Portfólio
+
+- [Currículo]({{ ref . "/cv" }}): Formação, experiência e pesquisa aplicada.
+- [Projetos]({{ ref . "/projects" }}): Repositórios e trabalhos em desenvolvimento de software.
+- [Palestras]({{ ref . "/talks" }}): Apresentações, slides e gravações.
+- [Dados Livres]({{ ref . "/posts/dadoslivres" }}): Projeto de software livre para catalogar fontes de dados abertos e aplicações cívicas.
+
+## Blog e tutoriais
+
+- [Blog]({{ ref . "/posts" }}): Artigos sobre desenvolvimento de software, dados abertos e inteligência artificial.
+- [Tutoriais]({{ ref . "/tutorials" }}): Guias práticos de programação e ferramentas de desenvolvimento.
+- [Conceitos da Engenharia de Software]({{ ref . "/posts/engenharia-software" }}): Fundamentos de requisitos, metodologias ágeis e qualidade.
+- [Introdução à análise de dados com Python e Pandas]({{ ref . "/tutorials/analise-dados" }}): Primeiros passos em análise e visualização de dados.
+- [Aprenda Docker na prática]({{ ref . "/tutorials/docker" }}): Containers, imagens, volumes e deploy de aplicações.

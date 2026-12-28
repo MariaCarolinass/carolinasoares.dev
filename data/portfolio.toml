@@ -1,37 +1,51 @@
+# Public repository counts used when the live API is unavailable.
 [[projects]]
 title = "Urban Disaster Monitor"
 description = "Detecção de civis, socorristas e animais em imagens de desastres, com notebooks de avaliação e uma demonstração interativa."
 url = "https://github.com/MariaCarolinass/urban-disaster-monitor"
 tags = ["Visão computacional", "YOLO", "RF-DETR"]
 featured = true
-
-[[projects]]
-title = "Detecção visual em desastres · TCC"
-description = "Código-fonte em LaTeX do trabalho de conclusão de curso sobre visão computacional aplicada a desastres urbanos."
-url = "https://github.com/MariaCarolinass/deteccao-visual-em-desastres-tcc"
-tags = ["Pesquisa", "UFRN", "LaTeX"]
-
-[[projects]]
-title = "PDI Guiado"
-description = "Modelo em Markdown para estruturar um plano de desenvolvimento individual, organizar os estudos e acompanhar o progresso."
-url = "https://github.com/MariaCarolinass/pdi-guiado"
-tags = ["Markdown", "Aprendizado"]
-
-[[projects]]
-title = "Aulas de Python"
-description = "Aulas e exercícios para aprender Python do zero e praticar os fundamentos da programação."
-url = "https://github.com/MariaCarolinass/aulas-python"
-tags = ["Python", "Educação"]
+stars = 16
+forks = 4
 
 [[projects]]
 title = "OBI Tutor"
 description = "Tutor de Python para o ensino médio com desafios inspirados na Olimpíada Brasileira de Informática e dicas durante a resolução."
 url = "https://github.com/MariaCarolinass/obi-tutor"
 tags = ["Python", "Educação", "OBI"]
+stars = 2
+forks = 0
+
+[[projects]]
+title = "Dados Livres"
+description = "Plataforma colaborativa de código aberto para catalogar fontes de dados públicos e aplicações cívicas."
+url = "https://gitlab.com/dados-livres/dados-livres"
+tags = ["Dados abertos", "Software livre", "Flask"]
 featured = true
+stars = 11
+forks = 14
+
+[[projects]]
+title = "Aulas de Python"
+description = "Aulas e exercícios para aprender Python do zero e praticar os fundamentos da programação."
+url = "/tutorials/introducao-python/"
+github = "MariaCarolinass/aulas-python"
+tags = ["Python", "Educação"]
+stars = 4
+forks = 0
+
+[[projects]]
+title = "PDI Guiado"
+description = "Modelo em Markdown para estruturar um plano de desenvolvimento individual, organizar os estudos e acompanhar o progresso."
+url = "https://github.com/MariaCarolinass/pdi-guiado"
+tags = ["Markdown", "Aprendizado"]
+stars = 2
+forks = 0
 
 [[projects]]
 title = "Automação do Diário Oficial de Natal"
 description = "Coleta e organiza publicações do Diário Oficial de Natal em dados que podem ser pesquisados, analisados e usados para gerar alertas."
 url = "https://github.com/MariaCarolinass/automacao-diario-oficial-natal"
 tags = ["Dados abertos", "Automação", "FastAPI"]
+stars = 1
+forks = 0

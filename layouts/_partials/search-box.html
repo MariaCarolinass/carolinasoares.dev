@@ -1,18 +1,22 @@
 <div id="searchbox" class="searchbox">
-    <label for="searchInput">Termo de busca</label>
-    <input id="searchInput" type="search" autocomplete="off" maxlength="64" disabled>
-    <p id="search-status" role="status"></p>
-    <ul id="searchResults" class="searchResults" aria-label="Resultados da busca"></ul>
+    <div class="searchbox-controls">
+        <label for="searchInput">Termo de busca</label>
+        <input id="searchInput" type="search" autocomplete="off" maxlength="64" disabled>
+        <p id="search-status" role="status"></p>
+    </div>
+    <div class="searchbox-content">
+        <ul id="searchResults" class="searchResults" aria-label="Resultados da busca"></ul>
+        {{ with site.Taxonomies.tags.ByCount }}
+        <nav class="search-tags" aria-labelledby="search-tags-title">
+            <p id="search-tags-title">Marcadores</p>
+            {{ partial "search-tag-links.html" (first 12 .) }}
+            {{ if gt (len .) 12 }}
+            <details>
+                <summary>Ver mais marcadores</summary>
+                {{ partial "search-tag-links.html" (after 12 .) }}
+            </details>
+            {{ end }}
+        </nav>
+        {{ end }}
+    </div>
 </div>
-{{ with site.Taxonomies.tags.ByCount }}
-<nav class="search-tags" aria-labelledby="search-tags-title">
-    <p id="search-tags-title">Marcadores</p>
-    {{ partial "search-tag-links.html" (first 12 .) }}
-    {{ if gt (len .) 12 }}
-    <details>
-        <summary>Ver mais marcadores</summary>
-        {{ partial "search-tag-links.html" (after 12 .) }}
-    </details>
-    {{ end }}
-</nav>
-{{ end }}

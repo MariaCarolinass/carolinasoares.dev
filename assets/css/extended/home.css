@@ -29,9 +29,20 @@
     margin-top: .8em;
 }
 
-.home-cv-link {
-    display: inline-block;
+.home-intro a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.home-cv-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
     margin-top: 12px;
+}
+
+.home-cv-links a {
     color: var(--accent);
     font-size: 14px;
     font-weight: 650;
@@ -164,6 +175,25 @@
     color: var(--secondary);
     font-size: 14px;
     line-height: 1.6;
+}
+
+.portfolio-project .project-metrics {
+    font-size: 13px;
+}
+
+.project-metrics:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+.project-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .portfolio-project:hover,
@@ -321,4 +351,5 @@
     .portfolio-project {
         padding: 16px;
     }
+
 }
