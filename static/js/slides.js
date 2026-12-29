@@ -1,4 +1,5 @@
-const pdfjsBase = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/";
+import { loadPdfDocument } from "./pdf-document.js";
+
 const stage = document.getElementById("slides-stage");
 const message = document.getElementById("slides-message");
 const slideText = document.getElementById("slide-text");
@@ -15,18 +16,7 @@ function showMessage(text) {
 
 async function startPresentation() {
   showMessage("Carregando apresentação…");
-  const pdfjs = await import(pdfjsBase + "legacy/build/pdf.min.mjs");
-  pdfjs.GlobalWorkerOptions.workerSrc = pdfjsBase + "legacy/build/pdf.worker.min.mjs";
-
-  const pdf = await pdfjs.getDocument({
-    url: document.getElementById("slides-pdf").href,
-    cMapUrl: pdfjsBase + "cmaps/",
-    cMapPacked: true,
-    standardFontDataUrl: pdfjsBase + "standard_fonts/",
-    wasmUrl: pdfjsBase + "wasm/",
-    disableAutoFetch: true,
-    disableStream: true
-  }).promise;
+  const pdf = await loadPdfDocument(document.getElementById("slides-pdf").href);
 
   let pageNumber;
   let canvas;

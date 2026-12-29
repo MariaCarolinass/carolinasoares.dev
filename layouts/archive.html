@@ -40,8 +40,14 @@
         <p class="archive-status" role="status"></p>
         {{ end }}
         <div id="archive-cards">
+            {{ $previousDay := "" }}
             {{ range $index, $post := $pager.Pages }}
-                {{ partial "archive-entry.html" (dict "page" $post "isFirst" (eq $index 0) "order" (index $order $post.RelPermalink)) }}
+                {{ $day := "" }}
+                {{ if and (not ($post.Param "hideMeta")) (not $post.Date.IsZero) }}
+                    {{ $day = $post.Date.Format "2006-01-02" }}
+                {{ end }}
+                {{ partial "archive-entry.html" (dict "page" $post "isFirst" (eq $index 0) "order" (index $order $post.RelPermalink) "hideDate" (eq $day $previousDay)) }}
+                {{ $previousDay = $day }}
             {{ end }}
         </div>
         {{ if not $filtered }}

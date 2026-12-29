@@ -24,9 +24,15 @@
       }
 
       let count = 0;
+      let previousDay;
       for (const card of cards) {
         card.hidden = topic ? !card.dataset.topics.split(" ").includes(topic) : !originalCards.has(card);
-        if (!card.hidden) count += 1;
+        if (card.hidden) continue;
+        count += 1;
+
+        const date = card.querySelector(":scope > .archive-date");
+        if (date) date.hidden = date.dateTime === previousDay;
+        previousDay = date?.dateTime;
       }
       if (firstFilter && extra) list.replaceChildren(...cards);
       if (pagination) pagination.hidden = Boolean(topic);

@@ -44,6 +44,9 @@
 
   {{- if .Content }}
   <div class="post-content md-content">
+    {{- with .Params.lessonPdf }}
+    {{- partial "python-lesson-pdf.html" . -}}
+    {{- end }}
     {{- if not (.Param "disableAnchoredHeadings") }}
     {{- partial "anchored_headings.html" .Content -}}
     {{- else }}{{ .Content }}{{ end }}

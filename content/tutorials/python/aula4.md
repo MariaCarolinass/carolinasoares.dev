@@ -3,9 +3,11 @@ temas: ["python"]
 title: "Aula 4 - Laços de Repetição"
 type: page
 showToc: true
+lessonPdf: 4
 lastmod: 2024-11-13
 description: "Percorra sequências com for e repita tarefas com while, range, break e continue."
 cover:
+  hiddenInSingle: true
   image: images/artigos/python/aula4/capa.webp
   alt: "Setas amarelas formam um laço em torno de quatro blocos"
 ---
@@ -85,6 +87,57 @@ O `else` do laço executa quando a sequência termina normalmente, sem `break`. 
 2. Peça números ao usuário e some somente os positivos até receber um número menor ou igual a zero. Com `3`, `7` e `0`, a soma é `10`.
 3. Peça um inteiro de 1 a 10 e mostre sua tabuada de `1` a `10` com um `for`.
 4. Como desafio, determine se um inteiro é primo. Considere que valores menores que 2 estão fora dos primos e use `break` ao encontrar um divisor.
+
+{{< exercise-solutions >}}
+**1. Múltiplos de dez e contagem regressiva**
+
+```python
+for numero in range(0, 101, 10):
+    print(numero)
+
+for numero in range(10, 0, -1):
+    print(numero)
+```
+
+**2. Soma até o primeiro número não positivo**
+
+```python
+soma = 0
+numero = int(input("Digite um inteiro: "))
+
+while numero > 0:
+    soma += numero
+    numero = int(input("Digite um inteiro: "))
+
+print(soma)
+```
+
+**3. Tabuada**
+
+```python
+numero = int(input("Digite um inteiro de 1 a 10: "))
+
+for fator in range(1, 11):
+    print(f"{numero} x {fator} = {numero * fator}")
+```
+
+**4. Teste de número primo**
+
+```python
+numero = int(input("Digite um inteiro: "))
+primo = numero >= 2
+
+if primo:
+    for divisor in range(2, numero):
+        if numero % divisor == 0:
+            primo = False
+            break
+
+print("Primo" if primo else "Não é primo")
+```
+{{< /exercise-solutions >}}
+
+[Exercícios e scripts da versão original da aula 4](https://github.com/MariaCarolinass/aulas-python/tree/main/exerc%C3%ADcios/aula4)
 
 {{< anchor "aulas" >}}
 

@@ -3,9 +3,11 @@ temas: ["python"]
 title: "Aula 7 - Strings"
 type: page
 showToc: true
+lessonPdf: 7
 lastmod: 2024-11-13
 description: "Leia e transforme textos com índices, recortes, laços e métodos de string."
 cover:
+  hiddenInSingle: true
   image: images/artigos/python/aula7/capa.webp
   alt: "Colchetes selecionam três formas em uma sequência, que aparecem separadas logo abaixo."
 ---
@@ -94,6 +96,53 @@ print("Nome\tVagas")
 2. Escreva uma função que detecta palíndromos ignorando espaços e diferenças de caixa. Compare o texto normalizado com seu recorte invertido. Teste `"Ana"`, `"radar"`, `"a mala nada na lama"` e `"abacate"`.
 3. Separe `"banana uva maçã melão abacaxi"` em uma lista. Troque `"uva"` por `"morango"` e mostre todos os itens em maiúsculas.
 4. Receba uma data no formato `dd/mm/aaaa` e use `split("/")` para separar dia, mês e ano. Use o mês para procurar seu nome em um dicionário. Com `12/05/2025`, o resultado deve ser `maio`.
+
+{{< exercise-solutions >}}
+**1. Python ao contrário**
+
+```python
+for letra in "Python"[::-1]:
+    print(letra)
+```
+
+**2. Palíndromos**
+
+```python
+def eh_palindromo(texto):
+    normalizado = "".join(texto.casefold().split())
+    return normalizado == normalizado[::-1]
+
+
+for texto in ["Ana", "radar", "a mala nada na lama", "abacate"]:
+    print(texto, eh_palindromo(texto))
+```
+
+**3. Lista de frutas**
+
+```python
+frutas = "banana uva maçã melão abacaxi".split()
+frutas[frutas.index("uva")] = "morango"
+
+for fruta in frutas:
+    print(fruta.upper())
+```
+
+**4. Nome do mês**
+
+```python
+meses = {
+    "01": "janeiro", "02": "fevereiro", "03": "março",
+    "04": "abril", "05": "maio", "06": "junho",
+    "07": "julho", "08": "agosto", "09": "setembro",
+    "10": "outubro", "11": "novembro", "12": "dezembro",
+}
+
+dia, mes, ano = input("Data (dd/mm/aaaa): ").split("/")
+print(meses[mes])
+```
+{{< /exercise-solutions >}}
+
+[Exercícios e scripts da versão original da aula 7](https://github.com/MariaCarolinass/aulas-python/tree/main/exerc%C3%ADcios/aula7)
 
 {{< anchor "aulas" >}}
 

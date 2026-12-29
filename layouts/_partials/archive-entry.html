@@ -1,21 +1,40 @@
 {{ with .page }}
-<article class="post-entry" data-order="{{ $.order | default 0 }}" data-topics="{{ delimit (.Params.temas | default (slice)) " " }}">
-    {{ $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
-    {{ partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden "isFirst" $.isFirst) }}
-    <header class="entry-header">
-        <h2 class="entry-hint-parent">
-            {{ .Title }}
-            {{ if .Draft }}<span class="entry-hint" title="Rascunho">Rascunho</span>{{ end }}
-        </h2>
-    </header>
-    {{ if not (.Param "hideSummary") }}
-    <div class="entry-content">
-        <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}…{{ end }}</p>
-    </div>
+<div class="archive-item" data-order="{{ $.order | default 0 }}" data-topics="{{ delimit (.Params.temas | default (slice)) " " }}">
+    {{ if and (not (.Param "hideMeta")) (not .Date.IsZero) }}
+    <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}"{{ if $.hideDate }} hidden{{ end }}>{{ .Date | time.Format (site.Params.dateFormat | default ":date_long") }}</time>
     {{ end }}
-    {{ if not (.Param "hideMeta") }}
-    <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
-    {{ end }}
-    <a class="entry-link" aria-label="{{ .Title }}" href="{{ .RelPermalink }}"></a>
-</article>
+    <article class="post-entry">
+        {{ $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
+        {{ partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden "isFirst" $.isFirst) }}
+        <header class="entry-header">
+            <h2 class="entry-hint-parent">
+                {{ .Title }}
+                {{ if .Draft }}<span class="entry-hint" title="Rascunho">Rascunho</span>{{ end }}
+            </h2>
+        </header>
+        {{ if not (.Param "hideSummary") }}
+        <div class="entry-content">
+            <p>{{ .Summary | plainify | htmlUnescape }}{{ if .Truncated }}…{{ end }}</p>
+        </div>
+        {{ end }}
+        {{ if not (.Param "hideMeta") }}
+            {{ $details := slice }}
+            {{ if .Param "showReadingTime" }}
+                {{ $details = $details | append (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime)) }}
+            {{ end }}
+            {{ if .Param "showWordCount" }}
+                {{ $details = $details | append (i18n "words" .WordCount | default (printf "%d words" .WordCount)) }}
+            {{ end }}
+            {{ if not (.Param "hideAuthor") }}
+                {{ with partial "author.html" . }}
+                    {{ $details = $details | append . }}
+                {{ end }}
+            {{ end }}
+            {{ with $details }}
+            <footer class="entry-footer">{{ delimit . " · " }}</footer>
+            {{ end }}
+        {{ end }}
+        <a class="entry-link" aria-label="{{ .Title }}" href="{{ .RelPermalink }}"></a>
+    </article>
+</div>
 {{ end }}

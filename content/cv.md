@@ -47,6 +47,7 @@ hiddenInRss: true
 - Iniciei a pesquisa como desenvolvedora voluntária no SPICI, no SmartMetropolis Lab. Continuei o trabalho no TCC da UFRN, sob orientação de Helton Maia Peixoto.
 - Desenvolvi ferramentas em Python para detectar civis, socorristas e animais em imagens de desastres.
 - Reuni e anotei 1.903 imagens reais e sintéticas em seis classes. A versão ampliada da base tem 3.240 imagens.
+- O conjunto de teste do Urban Disaster Monitor foi usado em um [estudo independente publicado na *Scientific Reports*](https://doi.org/10.1038/s41598-026-80420-5) em 2026 para avaliar a detecção de pessoas em 126 imagens de inundação e resgate.
 - No TCC, comparei dez variantes de YOLO11, YOLO26 e RF-DETR para avaliar o desempenho dos detectores em inundações.
 
 **Dados Livres** (2019–2021)

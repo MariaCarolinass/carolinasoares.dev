@@ -3,6 +3,7 @@ temas: ["python"]
 title: "Aula 1 - Introdução à Linguagem de Programação Python"
 type: page
 showToc: true
+lessonPdf: 1
 lastmod: 2024-11-13
 description: "Instale o Python 3, execute seu primeiro arquivo e use variáveis, entradas e f-strings."
 ---
@@ -83,6 +84,46 @@ Você também pode converter texto com `float("12.50")` e formatar mensagens com
 2. Peça uma frase e mostre o que a pessoa digitou. Veja o que acontece com uma resposta vazia.
 3. Peça nome e idade. Mostre a idade que a pessoa terá no ano seguinte. Com `18`, o esperado é `19`.
 4. Peça uma cor favorita e monte uma mensagem com `.format()`. Refaça com uma f-string.
+
+{{< exercise-solutions >}}
+**1. Nome, idade e altura**
+
+```python
+nome = "Carolina Soares"
+idade = 18
+altura = 1.65
+
+print(nome)
+print(nome, idade, altura)
+```
+
+**2. Repita a frase digitada**
+
+Se você pressionar Enter sem digitar nada, `input()` devolve uma string vazia e `print()` imprime uma linha em branco.
+
+```python
+frase = input("Digite uma frase: ")
+print(frase)
+```
+
+**3. Idade no ano seguinte**
+
+```python
+nome = input("Seu nome: ")
+idade = int(input("Sua idade: "))
+print(f"{nome}, no ano seguinte você terá {idade + 1} anos.")
+```
+
+**4. Cor favorita**
+
+```python
+cor = input("Sua cor favorita: ")
+print("Sua cor favorita é {}.".format(cor))
+print(f"Sua cor favorita é {cor}.")
+```
+{{< /exercise-solutions >}}
+
+[Exercícios e scripts da versão original da aula 1](https://github.com/MariaCarolinass/aulas-python/tree/main/exerc%C3%ADcios/aula1)
 
 ## A Comunidade Python
 

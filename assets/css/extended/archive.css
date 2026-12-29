@@ -51,6 +51,19 @@
     margin-block-start: 0;
 }
 
+.archive-date {
+    display: block;
+    margin-block-end: .4rem;
+    padding-inline: .25rem;
+    color: var(--secondary);
+    font-size: .84rem;
+}
+
+.archive-item:has(> .archive-date[hidden]) {
+    margin-block-start: calc(var(--gap) * -.35);
+}
+
+.archive-date[hidden],
 #archive-cards > [hidden],
 .archive-entries .page-footer[hidden] {
     display: none;

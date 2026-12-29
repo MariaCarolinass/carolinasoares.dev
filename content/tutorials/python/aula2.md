@@ -3,9 +3,11 @@ temas: ["python"]
 title: "Aula 2 - Operadores e Expressões"
 type: page
 showToc: true
+lessonPdf: 2
 lastmod: 2024-11-13
 description: "Faça cálculos, compare valores e combine condições com operadores do Python."
 cover:
+  hiddenInSingle: true
   image: images/artigos/python/aula2/capa.webp
   alt: "Peças com os símbolos de soma, igualdade e maior que"
 ---
@@ -88,6 +90,61 @@ print(inscritos)  # 14
 2. Calcule a média de três notas e mostre se ela é pelo menos 6. Teste `4`, `6` e `8`. A média é `6.0` e a comparação dá `True`.
 3. Peça um inteiro e dobre o valor usando `*=`. Teste com um número negativo.
 4. Como desafio, calcule o discriminante `b ** 2 - 4 * a * c` e as raízes de uma equação do segundo grau. Use `a` diferente de zero e um caso com discriminante não negativo. Com `a = 1`, `b = -5` e `c = 6`, as raízes são `3.0` e `2.0`.
+
+{{< exercise-solutions >}}
+**1. Operações com dois inteiros**
+
+```python
+a = int(input("Primeiro inteiro: "))
+b = int(input("Segundo inteiro, diferente de zero: "))
+
+print("Soma:", a + b)
+print("Subtração:", a - b)
+print("Multiplicação:", a * b)
+print("Divisão:", a / b)
+print("Divisão inteira:", a // b)
+print("Resto:", a % b)
+```
+
+**2. Média e aprovação**
+
+```python
+nota1 = float(input("Primeira nota: "))
+nota2 = float(input("Segunda nota: "))
+nota3 = float(input("Terceira nota: "))
+
+media = (nota1 + nota2 + nota3) / 3
+print("Média:", media)
+print("Média de pelo menos 6:", media >= 6)
+```
+
+**3. Dobro com atribuição**
+
+```python
+numero = int(input("Digite um inteiro: "))
+numero *= 2
+print(numero)
+```
+
+**4. Raízes da equação**
+
+A solução pressupõe o caso do exercício, com `a` diferente de zero e discriminante maior ou igual a zero.
+
+```python
+a = float(input("a (diferente de zero): "))
+b = float(input("b: "))
+c = float(input("c: "))
+
+delta = b ** 2 - 4 * a * c
+raiz_delta = delta ** 0.5
+x1 = (-b + raiz_delta) / (2 * a)
+x2 = (-b - raiz_delta) / (2 * a)
+print("Discriminante:", delta)
+print("Raízes:", x1, x2)
+```
+{{< /exercise-solutions >}}
+
+[Exercícios e scripts da versão original da aula 2](https://github.com/MariaCarolinass/aulas-python/tree/main/exerc%C3%ADcios/aula2)
 
 {{< anchor "aulas" >}}
 

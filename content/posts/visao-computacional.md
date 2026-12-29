@@ -78,6 +78,8 @@ Para ensinar o detector a distinguir civis de socorristas, são necessárias ima
 
 Antes de treinar, separe imagens para treino, validação e teste. Em vídeo, evite distribuir quadros da mesma sequência entre essas partes. Cenas quase idênticas na avaliação dão uma ideia otimista demais de como o detector se sai em uma inundação diferente.
 
+Um conjunto de teste público também pode ser reutilizado por outros pesquisadores. Em um [estudo publicado na *Scientific Reports*](https://doi.org/10.1038/s41598-026-80420-5) em 2026, Song, Lee e Kwon avaliaram a detecção de pessoas em 126 imagens de inundação e resgate do conjunto de teste do Urban Disaster Monitor.
+
 ## Métricas importantes
 
 | Métrica | Como interpretar na cena de inundação |

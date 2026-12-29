@@ -3,9 +3,11 @@ temas: ["python"]
 title: "Aula 5 - Estruturas de Dados"
 type: page
 showToc: true
+lessonPdf: 5
 lastmod: 2024-11-13
 description: "Organize valores com listas, tuplas, conjuntos e dicionários."
 cover:
+  hiddenInSingle: true
   image: images/artigos/python/aula5/capa.webp
   alt: "Quatro bandejas organizam peças de maneiras diferentes, incluindo uma sequência e pares de etiquetas e formas."
 ---
@@ -135,6 +137,86 @@ A expressão `oficinas[0]["inscritos"][1]` percorre três níveis. `[0]` pega a 
 3. Crie dois conjuntos com os intervalos de 50 a 70 e de 65 a 80, incluindo os extremos. Exiba a interseção em ordem e teste se ela começa em 65 e termina em 70.
 4. Guarde cinco pessoas em uma lista de dicionários com nome e idade. Percorra a lista para calcular a idade média e encontrar a pessoa mais velha.
 5. Acrescente uma oficina ao cadastro com uma lista de inscritos vazia. Use o laço para confirmar que ela aparece com 0 inscritos. Depois escreva um segundo laço que exiba apenas as oficinas com inscrições.
+
+{{< exercise-solutions >}}
+**1. Maior nota e média**
+
+```python
+notas = []
+
+for posicao in range(1, 4):
+    notas.append(float(input(f"Nota {posicao}: ")))
+
+print("Maior nota:", max(notas))
+print("Média:", sum(notas) / len(notas))
+```
+
+**2. Distância entre dois pontos**
+
+```python
+a = (0, 0)
+b = (3, 4)
+xa, ya = a
+xb, yb = b
+
+distancia = ((xb - xa) ** 2 + (yb - ya) ** 2) ** 0.5
+print(distancia)
+```
+
+**3. Interseção de conjuntos**
+
+```python
+primeiro = set(range(50, 71))
+segundo = set(range(65, 81))
+
+comuns = sorted(primeiro & segundo)
+print(comuns)
+print(comuns[0] == 65 and comuns[-1] == 70)
+```
+
+**4. Idade média e pessoa mais velha**
+
+```python
+pessoas = [
+    {"nome": "Ana", "idade": 22},
+    {"nome": "Bia", "idade": 34},
+    {"nome": "Caio", "idade": 19},
+    {"nome": "Dani", "idade": 28},
+    {"nome": "Eva", "idade": 41},
+]
+
+soma_idades = 0
+mais_velha = pessoas[0]
+
+for pessoa in pessoas:
+    soma_idades += pessoa["idade"]
+    if pessoa["idade"] > mais_velha["idade"]:
+        mais_velha = pessoa
+
+print("Idade média:", soma_idades / len(pessoas))
+print("Pessoa mais velha:", mais_velha["nome"])
+```
+
+**5. Oficinas com e sem inscrições**
+
+```python
+oficinas = {
+    "Python": ["Ana", "Bia"],
+    "Git": ["Caio"],
+}
+oficinas["Dados abertos"] = []
+
+for titulo, inscritos in oficinas.items():
+    print(f"{titulo}: {len(inscritos)} inscritos")
+
+print("Oficinas com inscrições:")
+for titulo, inscritos in oficinas.items():
+    if inscritos:
+        print(titulo)
+```
+{{< /exercise-solutions >}}
+
+[Exercícios e scripts da versão original da aula 5](https://github.com/MariaCarolinass/aulas-python/tree/main/exerc%C3%ADcios/aula5)
 
 {{< anchor "aulas" >}}
 

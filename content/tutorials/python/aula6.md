@@ -3,9 +3,11 @@ temas: ["python"]
 title: "Aula 6 - Funções"
 type: page
 showToc: true
+lessonPdf: 6
 lastmod: 2024-11-13
 description: "Organize a lógica em funções com parâmetros e retorno e aprenda a importar módulos."
 cover:
+  hiddenInSingle: true
   image: images/artigos/python/aula6/capa.webp
   alt: "Setas levam duas formas a uma caixa com engrenagem e mostram um quadrado como saída."
 ---
@@ -146,6 +148,91 @@ Rode `python3 relatorio.py` para ver `Vagas disponíveis: 7`. Separar a lógica 
 3. Guarde produtos em uma lista. Separe em funções as operações de adicionar, procurar e remover um produto. Teste o que acontece quando o item procurado está ausente.
 4. Escreva uma função que sorteie um número de 1 a 6 dez vezes e devolva um dicionário de frequências. Confira se a soma das frequências é 10.
 5. Crie uma função que devolva os termos de Fibonacci até um limite informado, começando por 0 e 1. Para um limite de 10, o resultado deve ser `[0, 1, 1, 2, 3, 5, 8]`. Mantenha a impressão fora da função para poder testar a lista devolvida.
+
+{{< exercise-solutions >}}
+**1. Dobro da soma**
+
+```python
+def dobro_da_soma(a, b, c):
+    return (a + b + c) * 2
+
+
+print(dobro_da_soma(1, 2, 3))
+```
+
+**2. Função de paridade**
+
+```python
+def eh_par(numero):
+    return numero % 2 == 0
+
+
+for numero in [0, 3, -2]:
+    print(numero, eh_par(numero))
+```
+
+**3. Cadastro de produtos**
+
+```python
+def adicionar(produtos, nome):
+    produtos.append(nome)
+
+
+def procurar(produtos, nome):
+    return nome in produtos
+
+
+def remover(produtos, nome):
+    if not procurar(produtos, nome):
+        return False
+    produtos.remove(nome)
+    return True
+
+
+produtos = ["camiseta", "calça"]
+adicionar(produtos, "meia")
+print(procurar(produtos, "meia"))
+print(remover(produtos, "jaqueta"))
+print(remover(produtos, "meia"))
+print(produtos)
+```
+
+**4. Frequência dos resultados do dado**
+
+```python
+from random import randint
+
+
+def frequencias_do_dado():
+    frequencias = {face: 0 for face in range(1, 7)}
+    for _ in range(10):
+        face = randint(1, 6)
+        frequencias[face] += 1
+    return frequencias
+
+
+resultado = frequencias_do_dado()
+print(resultado)
+print(sum(resultado.values()))
+```
+
+**5. Fibonacci até um limite**
+
+```python
+def fibonacci_ate(limite):
+    termos = []
+    atual, proximo = 0, 1
+    while atual <= limite:
+        termos.append(atual)
+        atual, proximo = proximo, atual + proximo
+    return termos
+
+
+print(fibonacci_ate(10))
+```
+{{< /exercise-solutions >}}
+
+[Exercícios e scripts da versão original da aula 6](https://github.com/MariaCarolinass/aulas-python/tree/main/exerc%C3%ADcios/aula6)
 
 {{< anchor "aulas" >}}
 
