@@ -1,76 +1,62 @@
-<div style="text-align: center;">
-    <img src="static/favicon.ico" alt="favicon" 
-    style="width: 5%; max-width: 32px; border-radius: 10px;">
-</div>
-
 # carolinasoares.dev
 
-Blog e portfólio pessoal, construído com [Hugo](https://gohugo.io/) e o tema [PaperMod](https://github.com/adityatelange/hugo-PaperMod).
+Blog e portfólio pessoal de Carolina Soares, com artigos, tutoriais, projetos, palestras e currículo em português. O site usa [Hugo](https://gohugo.io/) com o tema [PaperMod](https://github.com/adityatelange/hugo-PaperMod) e é publicado no GitHub Pages.
 
-O site reúne postagens, tutoriais, projetos e palestras, com conteúdo em português e suporte a componentes como KaTeX e Mermaid.
-
-## Requisitos
-
-- [Hugo Extended 0.158.0](https://github.com/gohugoio/hugo/releases/tag/v0.158.0), mesma versão usada no GitHub Actions
-- `git`
-
-## Estrutura
-
-- `config.toml`: configuração principal do site
-- `content/`: páginas, posts, tutoriais, projetos e palestras
-- `data/portfolio.toml`: projetos exibidos no portfólio
-- `layouts/`: layouts personalizados
-- `assets/css/extended/`: estilos dos componentes do site integrados ao PaperMod
-- `static/`: imagens, ícones e outros arquivos estáticos
-- `themes/PaperMod`: submódulo com a revisão do tema usada pelo site
-
-## Instalação
-
-Clone o repositório e inicialize o submódulo do tema:
-
-```bash
-git submodule update --init --recursive
-```
+[Acesse carolinasoares.dev](https://carolinasoares.dev/)
 
 ## Desenvolvimento local
 
-Confira a versão que o terminal está usando com `hugo version`. Se aparecer uma versão anterior à 0.158.0, instale a edição Extended da versão indicada acima e verifique se seu diretório vem antes do Hugo antigo no `PATH`. Em uma sessão Bash que já executou o Hugo antigo, rode `hash -r` para atualizar a resolução do comando.
-
-Inicie o servidor de desenvolvimento:
+Use Git e [Hugo Extended 0.158.0](https://github.com/gohugoio/hugo/releases/tag/v0.158.0), a mesma versão usada no GitHub Actions.
 
 ```bash
+git clone --recurse-submodules https://github.com/MariaCarolinass/carolinasoares.dev.git
+cd carolinasoares.dev
+hugo version
 hugo server
 ```
 
-O site ficará disponível em `http://localhost:1313/`.
+Abra [localhost:1313](http://localhost:1313/). Se o repositório já foi clonado, inicialize o tema com `git submodule update --init --recursive`. Para incluir rascunhos na prévia local, use `hugo server -D`.
 
-## Build de produção
+## Organização do projeto
 
-Gere a versão final do site com:
+| Caminho | Conteúdo |
+| --- | --- |
+| [`config.toml`](config.toml) | Configuração do Hugo, navegação e parâmetros da home |
+| [`content/posts/`](content/posts/) e [`content/tutorials/`](content/tutorials/) | Artigos, tutoriais e séries em Markdown |
+| [`content/projects/`](content/projects/) e [`data/portfolio.toml`](data/portfolio.toml) | Página de projetos e dados dos cards do portfólio |
+| [`content/talks/`](content/talks/) e [`content/slides/`](content/slides/) | Palestras e apresentações |
+| [`content/temas/`](content/temas/) | Páginas dos temas usados no blog e nos tutoriais |
+| [`layouts/`](layouts/) e [`assets/css/extended/`](assets/css/extended/) | Templates e estilos que complementam o PaperMod |
+| [`static/images/artigos/`](static/images/artigos/) e [`static/downloads/`](static/downloads/) | Imagens e materiais para download, como PDFs e CSVs dos tutoriais |
+| `themes/PaperMod/` | Submódulo com a revisão do tema usada pelo site |
 
-```bash
-hugo --environment production --minify
+## Edição de conteúdo
+
+- Use `temas` no front matter dos posts e tutoriais para associá-los aos filtros da listagem. A ordem dos filtros fica em `topicGroups` no `_index.md` de cada seção.
+- Marque um projeto com `featured = true` em `data/portfolio.toml` para destacá-lo na home. Ajuste a quantidade de posts recentes em `params.home.recentPosts`.
+- Use KaTeX para fórmulas e blocos `mermaid` para diagramas.
+
+### Capas e miniaturas
+
+Os cards procuram a imagem nesta ordem: `previewImage`, `cover.image` e a primeira imagem do conteúdo. Use `cover.image` e `cover.alt` para colocar uma capa na página do artigo ou tutorial e aproveitá-la também como miniatura.
+
+```yaml
+cover:
+  image: images/artigos/python/aula2/capa.webp
+  alt: "Peças com os símbolos de soma, igualdade e maior que"
 ```
 
-Os arquivos compilados serão enviados para a pasta `public/`.
+Use `previewImageContain: true` para encaixar uma imagem inteira no card, como o logotipo do Hugo, ou `hidePreviewImage: true` para ocultar a miniatura. Os prompts das capas geradas com IA estão em [PROMPTS-IMAGENS.md](static/images/artigos/PROMPTS-IMAGENS.md).
 
-O GitHub Actions valida o build em pull requests para `main`. Pushes e execuções manuais em `main` publicam o artefato no GitHub Pages. Execuções manuais em outras branches geram apenas o artefato.
+## Busca e índices
 
-A [revisão do redesign](docs/revisao-redesign.md) registra as correções e as verificações do build.
+- A busca usa o índice `/index.json` e está disponível pelo menu e pela página `/busca/`.
+- O Hugo gera o feed RSS em `/index.xml` e o sitemap em `/sitemap.xml`. O índice editorial `/llms.txt` é mantido em [`layouts/home.llms.txt`](layouts/home.llms.txt).
 
-## Conteúdo
+## Build e publicação
 
-O conteúdo principal fica em `content/` e segue a organização do site:
+```bash
+hugo --environment production --minify --panicOnWarning
+```
 
-- `posts/`
-- `tutorials/`
-- `projects/`
-- `talks/`
-
-Em `data/portfolio.toml`, marque um projeto com `featured = true` para exibi-lo na home. A página Projetos lista todas as entradas do arquivo e os artigos de `content/projects/`. A seção de publicações recentes usa os posts publicados em `content/posts/`, em ordem de data. A quantidade fica em `params.home.recentPosts` no `config.toml`.
-
-A opção Busca do menu abre uma janela na página atual e carrega o índice `/index.json` do PaperMod sob demanda. O endereço `/busca/` continua disponível para acesso direto.
-
-Os cards usam a primeira imagem do conteúdo como miniatura. Use `hidePreviewImage: true` no front matter para ocultá-la.
-
-Blog e Tutoriais têm filtros por tema na própria página. A ordem dos filtros fica em `topicGroups` no `_index.md` de cada seção. Para classificar uma publicação, use os mesmos identificadores no campo `temas`. Os títulos dos filtros e as páginas alternativas sem JavaScript ficam em `content/temas/`.
+O Hugo grava o site em `public/`. O [workflow do GitHub Actions](.github/workflows/hugo.yml) valida o build de pull requests para `main`. Pushes e execuções manuais em `main` publicam no GitHub Pages. Execuções manuais em outras branches geram o artefato do build.
