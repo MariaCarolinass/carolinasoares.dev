@@ -1,5 +1,5 @@
 ---
-title: "IA e visão computacional"
+title: "Inteligência artificial"
 layout: archive
 archiveSection: posts
 ---

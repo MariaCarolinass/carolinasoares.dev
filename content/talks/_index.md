@@ -5,19 +5,20 @@ layout: talks
 aliases:
   - /talks/page/1/
 topicGroups:
-  - title: IA e visão computacional
+  - title: Inteligência artificial
     id: ia-e-visão-computacional
   - title: Dados abertos
     id: dados-abertos
-  - title: Outros temas
+  - title: Desenvolvimento de software
     id: outros-temas
 ---
 
 {{< talk-card
 title="IA no Caos: Pipelines Multimodais em Desastres Urbanos"
+presentations=`[{"event":"Python Brasil 2026","location":"Florianópolis, SC","date":"2026-10-16"}]`
 topic="ia-e-visão-computacional"
 anchor="ia-e-visão-computacional"
-tags="Python Brasil 2026|IA|Visão Computacional|Resgate"
+tags="IA|Visão Computacional|Resgate"
 image="images/capa.jpg"
 image_alt="Carolina Soares aponta para uma demonstração projetada durante a palestra IA no Caos"
 slides="/slides/ia-no-caos"
@@ -29,6 +30,10 @@ O percurso vai da curadoria de imagens no Roboflow e da organização do conjunt
 
 {{< talk-card
 title="Importância dos dados abertos e suas tecnologias resultantes"
+presentations=`[
+  {"event":"Python Brasil 2025","location":"São Paulo, SP"},
+  {"event":"Muvuca Hack Festival","location":"Online","date":"2021"}
+]`
 topic="dados-abertos"
 anchor="dados-abertos"
 tags="Dados Abertos|Tecnologia|Impacto Social|Plataformas"
@@ -55,8 +60,9 @@ Saiba como entrar no projeto, o que esperar e como sua contribuição faz difere
 
 {{< talk-card
 title="Open Data Day"
+presentations=`[{"location":"IFRN Campus Natal-Central · Natal, RN","date":"2025-03-22"}]`
 topic="dados-abertos"
-tags="Comunidade|Dados Abertos|Evento"
+tags="Comunidade|Dados Abertos"
 image="images/4988015928150789427.jpg"
 image_alt="Registro da apresentação no Open Data Day"
 slides="/slides/open-data-day"

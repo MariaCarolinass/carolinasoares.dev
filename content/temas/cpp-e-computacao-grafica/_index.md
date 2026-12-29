@@ -1,5 +1,5 @@
 ---
-title: "C++ e computação gráfica"
+title: "Computação gráfica"
 layout: archive
 archiveSection: tutorials
 ---

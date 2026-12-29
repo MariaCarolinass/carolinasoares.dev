@@ -16,6 +16,17 @@
   line-height: 1.35;
 }
 
+.talks-page .talk-heading:has(.talk-meta) h2 {
+  margin-bottom: .35rem;
+}
+
+.talks-page .talk-heading .talk-meta {
+  margin: 0;
+  color: var(--secondary);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
 .talks-page .talk-photo {
   width: 100%;
   max-width: 320px;
