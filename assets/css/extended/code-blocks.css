@@ -1,8 +1,35 @@
-.post-content pre.has-copy-button {
+.post-content .code-block {
   position: relative;
-  border-radius: 14px;
-  overflow: auto;
-  padding: 2.35rem 16px 14px;
+  margin-bottom: var(--content-gap);
+  border-radius: var(--radius);
+  background: var(--code-block-bg);
+  padding-top: 2.65rem;
+}
+
+.post-content .highlight > .code-block {
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.post-content .code-block > pre {
+  margin: 0;
+  padding: 0 16px 14px;
+  overflow-x: auto;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Override the highlighter's inline background and PaperMod's code background. */
+.post-content .code-block > pre,
+.post-content .code-block > pre > code {
+  background: transparent !important;
+}
+
+.post-content .code-block > pre > code {
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  word-break: normal;
 }
 
 .code-copy-button {
@@ -10,16 +37,16 @@
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 999px;
-  color: inherit;
+  color: #f4f0f5;
   cursor: pointer;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   line-height: 1;
   opacity: 0.85;
   padding: 0.4rem 0.7rem;
   position: absolute;
-  right: 0.9rem;
-  top: 0.9rem;
+  inset-inline-end: 0.5rem;
+  inset-block-start: 0.4rem;
   transition: opacity 0.15s ease, transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
   z-index: 1;
 }
@@ -44,17 +71,13 @@
   opacity: 1;
 }
 
-html[data-theme="dark"] .post-content pre.has-copy-button {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
-}
+@media (max-width: 600px), (pointer: coarse) {
+  .post-content .code-block {
+    padding-top: 3.5rem;
+  }
 
-html[data-theme="dark"] .code-copy-button {
-  background: rgba(15, 23, 42, 0.72);
-  border-color: rgba(148, 163, 184, 0.24);
-  color: #e5e7eb;
-}
-
-html[data-theme="dark"] .code-copy-button:hover,
-html[data-theme="dark"] .code-copy-button:focus-visible {
-  background: rgba(15, 23, 42, 0.92);
+  .code-copy-button {
+    min-height: 44px;
+    padding-inline: 0.85rem;
+  }
 }
