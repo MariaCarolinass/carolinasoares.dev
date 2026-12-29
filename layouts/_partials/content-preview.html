@@ -23,6 +23,6 @@
                 {{- end -}}
             {{- end -}}
         {{- end -}}
-        <img class="content-preview" src="{{ $src }}" width="144" height="96" loading="lazy" decoding="async" alt="">
+        <img class="content-preview{{ if $.Params.previewImageContain }} content-preview--contain{{ end }}" src="{{ $src }}" width="144" height="96" loading="lazy" decoding="async" alt="">
     {{- end -}}
 {{- end -}}

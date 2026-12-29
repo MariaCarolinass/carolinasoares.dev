@@ -51,6 +51,41 @@ print(re.sub(padrao, "Pedido [ID]", texto))        # Hoje: Pedido [ID] e Pedido 
 - `fullmatch` exige que a string inteira corresponda ao padrão. No exemplo, ela deve ter exatamente cinco dígitos.
 - `sub` substitui as ocorrências. Aqui, preservamos o restante da mensagem e trocamos o identificador por um marcador.
 
+### Encontre o trecho e a posição de cada pedido
+
+Se você quiser destacar o número no texto original, a lista de valores de `findall()` deixa de ser suficiente. Com `finditer()`, cada ocorrência é um objeto que guarda o texto capturado e sua posição. Um grupo nomeado como `(?P<id>[0-9]+)` permite pedir o grupo por `"id"`.
+
+```python
+import re
+
+texto = "Hoje: Pedido 12345 e Pedido 67890."
+padrao = re.compile(r"Pedido[ \t]+(?P<id>[0-9]+)")
+
+for pedido in padrao.finditer(texto):
+    inicio, fim = pedido.span("id")
+    print(pedido.group("id"), inicio, fim, texto[inicio:fim])
+```
+
+O primeiro número começa na posição 13 e termina antes da 18. O segundo começa na posição 28 e termina antes da 33. `span("id")` usa o mesmo limite final exclusivo de um recorte em Python. Já `span()`, sem argumento, inclui também a palavra `Pedido` e o espaço.
+
+Neste padrão, `[ \t]+` aceita espaços e tabulações entre a palavra e o número. `\s+` também aceitaria uma quebra de linha. Se a regra for buscar o identificador na mesma linha, essa diferença evita juntar partes de mensagens distintas.
+
+### Aproveite a captura em uma substituição
+
+O grupo que acabou de identificar o número também pode ser reutilizado no texto de substituição. Aqui, padronizamos as referências como `PED-12345` antes de validar os identificadores.
+
+```python
+import re
+
+texto = "Hoje: Pedido 12345 e Pedido 67890."
+padrao = re.compile(r"Pedido[ \t]+(?P<id>[0-9]+)")
+
+normalizado = padrao.sub(r"PED-\g<id>", texto)
+print(normalizado)  # Hoje: PED-12345 e PED-67890.
+```
+
+`\g<id>` insere o texto do grupo chamado `id` em cada substituição. Para reutilizar o mesmo padrão em vários textos, mantenha o objeto devolvido por `re.compile()`.
+
 ## Metacaracteres e quantificadores
 
 Ao montar um padrão, diferencie o que identifica um caractere do que controla quantas vezes ele pode aparecer. Por exemplo, `\d{5}` combina a classe de dígitos com a exigência de cinco ocorrências.
@@ -83,6 +118,12 @@ assert not padrao.fullmatch("PAG-12345")
 ```
 
 Esse teste confirma a **forma** do identificador. Para descobrir se o pedido existe, consulte o lugar onde ele foi registrado. Em um campo de e-mail, também vale verificar o formato primeiro e depois confirmar que o endereço funciona.
+
+## Exercícios
+
+1. Use o padrão com grupo nomeado em `"Pedido 12345 realizado com 2 itens"`. Confira se você consegue extrair apenas `12345` e destacar esse trecho usando o intervalo da captura.
+2. Adapte a validação para aceitar o prefixo `PED-` ou `DEV-`, seguido de exatamente cinco dígitos. Teste `"DEV-01234"`, `"DEV-1234"`, `"PED-123456"` e `"PED-12345 pago"`.
+3. Verifique como os padrões `Pedido\s+([0-9]+)` e `Pedido[ \t]+([0-9]+)` respondem para o texto `"Pedido\n12345"`. Escolha o padrão que dá a resposta esperada quando cada linha deve ser interpretada isoladamente.
 
 {{< anchor "exercícios-e-referências" >}}
 

@@ -3,218 +3,97 @@ temas: ["python"]
 title: "Aula 2 - Operadores e Expressões"
 type: page
 showToc: true
+lastmod: 2024-11-13
+description: "Faça cálculos, compare valores e combine condições com operadores do Python."
+cover:
+  image: images/artigos/python/aula2/capa.webp
+  alt: "Peças com os símbolos de soma, igualdade e maior que"
 ---
 
-## Operadores Aritméticos
+Na primeira aula, registramos o nome e a idade de quem quer participar de uma oficina. Agora vamos calcular quantas vagas restam e expressar as regras de inscrição como valores `True` ou `False`.
 
-Os operadores aritméticos são usados para realizar cálculos matemáticos em Python.
+## Operadores aritméticos
 
-| Operador | Nome             | Exemplo  | Saída |
-| -------- | ---------------- | -------- | ----- |
-| `+`      | Adição           | `5 + 2`  | `7`   |
-| `-`      | Subtração        | `5 - 2`  | `3`   |
-| `*`      | Multiplicação    | `5 * 2`  | `10`  |
-| `/`      | Divisão real     | `5 / 2`  | `2.5` |
-| `//`     | Divisão inteira  | `5 // 2` | `2`   |
-| `%`      | Resto da divisão | `5 % 2`  | `1`   |
-| `**`     | Exponenciação    | `5 ** 2` | `25`  |
-
-**Exemplo:**
+Uma oficina tem 20 vagas e 13 inscrições. Se cada instrutor puder orientar até cinco pessoas, podemos distribuir grupos completos e identificar quem ainda precisa de um lugar.
 
 ```python
-soma = 5 + 2
-subt = 5 - 2
-multi = 5 * 2
-divi = 5 / 2
+capacidade = 20
+inscritos = 13
+por_grupo = 5
 
-print(f"Soma: {soma}\nSubtração: {subt}\nMultiplicação: {multi}\nDivisão: {divi}")
+print(capacidade - inscritos)  # 7 vagas
+print(inscritos // por_grupo)  # 2 grupos completos
+print(inscritos % por_grupo)   # 3 pessoas restantes
 ```
 
-**Saída:**
+| Operador | Exemplo | Resultado |
+| --- | --- | --- |
+| `+` e `-` | `5 + 2` e `5 - 2` | `7` e `3` |
+| `*` | `5 * 2` | `10` |
+| `/` | `5 / 2` | `2.5` |
+| `//` e `%` | `5 // 2` e `5 % 2` | `2` e `1` |
+| `**` | `5 ** 2` | `25` |
 
-```
-Soma: 7
-Subtração: 3
-Multiplicação: 10
-Divisão: 2.5
-```
+`/` devolve o resultado da divisão com parte decimal. `//` arredonda o quociente para baixo, o que dá a quantidade de grupos completos quando os números são positivos. `%` dá o resto. Com `13` inscrições, `2 * 5 + 3` recupera o total.
 
-## Operadores Relacionais
+## Operadores relacionais
 
-Usados para comparar valores e retornar `True` ou `False`.
-
-| Operador | Descrição      | Exemplo  | Saída |
-| -------- | -------------- | -------- | ----- |
-| `==`     | Igual          | `5 == 2` | False |
-| `!=`     | Diferente      | `5 != 2` | True  |
-| `>`      | Maior que      | `5 > 2`  | True  |
-| `<`      | Menor que      | `5 < 2`  | False |
-| `>=`     | Maior ou igual | `5 >= 2` | True  |
-| `<=`     | Menor ou igual | `5 <= 2` | False |
-
-**Exemplo:**
+Comparações devolvem `True` ou `False`. Use `==` e `!=` para testar igualdade e diferença. Use `<`, `<=`, `>` e `>=` para comparar limites.
 
 ```python
-a, b = 5, 3
-print(a > b)
-print(a == b)
-print(a != b)
-print(a < b)
+capacidade = 20
+inscritos = 20
+
+print(inscritos < capacidade)   # False
+print(inscritos == capacidade)  # True
+print(inscritos <= capacidade)  # True
 ```
 
-**Saída:**
+A diferença entre `<` e `<=` importa aqui. Com todas as vagas ocupadas, a inscrição seguinte já passa da capacidade. `inscritos = 20` atribui um valor, e `inscritos == 20` faz uma pergunta sobre esse valor.
 
-```
-True
-False
-True
-False
-```
+## Operadores lógicos
 
-## Operadores Lógicos
-
-Servem para combinar condições.
-
-### Operador `and` (E)
-
-Só é `True` se **ambas** as expressões forem verdadeiras.
-
-| Expressão         | Saída |
-| ----------------- | ----- |
-| `True and True`   | True  |
-| `True and False`  | False |
-| `False and True`  | False |
-| `False and False` | False |
-
-### Operador `or` (OU)
-
-É `True` se **pelo menos uma** expressão for verdadeira.
-
-| Expressão        | Saída |
-| ---------------- | ----- |
-| `True or True`   | True  |
-| `True or False`  | True  |
-| `False or True`  | True  |
-| `False or False` | False |
-
-### Operador `not` (NÃO)
-
-Inverte o valor lógico.
-
-| Expressão   | Saída |
-| ----------- | ----- |
-| `not True`  | False |
-| `not False` | True  |
-
-**Exemplo:**
+Use `and` quando duas condições precisam ser verdadeiras e `or` quando basta uma delas. `not` inverte uma condição. Neste exemplo fictício, a oficina aceita pessoas a partir de 16 anos e depende de haver vaga.
 
 ```python
-a, b, c = 10, 4, 2
-print(a > b and b < c)
-print(a > b or b < c)
-print(not a > b or b < c)
+idade = 16
+vagas_restantes = 1
+ja_inscrita = False
+
+pode_inscrever = idade >= 16 and vagas_restantes > 0
+precisa_atendimento = vagas_restantes == 0 or ja_inscrita
+print(pode_inscrever and not ja_inscrita)  # True
+print(precisa_atendimento)               # False
 ```
 
-**Saída:**
+Mude `ja_inscrita` para `True` e observe as duas saídas. A idade e as vagas continuam iguais, mas a regra impede uma inscrição repetida.
 
-```
-False
-True
-False
-```
+## Precedência de operadores
 
-## Operadores de Atribuição
+Em `2 + 3 * 4`, a multiplicação vem antes da soma e o resultado é `14`. Os parênteses de `(2 + 3) * 4` mudam o resultado para `20`. Nas expressões desta aula, faça os cálculos antes das comparações. Entre os operadores lógicos, `not` vem antes de `and`, que vem antes de `or`. Use parênteses se eles deixarem a condição mais fácil de ler.
 
-Usados para atribuir valores às variáveis.
+## Operadores de atribuição
 
-| Operador | Exemplo      | Equivalente a   |
-| -------- | ------------ | --------------- |
-| `=`      | `x = valor`  | `x = valor`     |
-| `+=`     | `x += valor` | `x = x + valor` |
-| `-=`     | `x -= valor` | `x = x - valor` |
-| `/=`     | `x /= valor` | `x = x / valor` |
-| `//=`    | `x //= val`  | `x = x // val`  |
-| `%=`     | `x %= valor` | `x = x % valor` |
-| `*=`     | `x *= valor` | `x = x * valor` |
-
-**Exemplo:**
+Depois de confirmar uma inscrição, atualize a contagem. `inscritos += 1` tem o mesmo efeito que `inscritos = inscritos + 1` neste exemplo. `-=`, `*=` e `/=` seguem a mesma ideia com outras operações.
 
 ```python
-a = 10
-a %= 2
-print(a)
-```
-
-**Saída:**
-
-```
-0
-```
-
-## Precedência de Operadores
-
-A ordem de execução das operações segue a tabela abaixo, do **mais importante** para o **menos importante**:
-
-| Prioridade | Operadores                    |
-| ---------- | ----------------------------- |
-| 1          | `()`                          |
-| 2          | `**`                          |
-| 3          | `*`, `/`, `%`, `//`           |
-| 4          | `+`, `-`                      |
-| 5          | `<`, `<=`, `>`, `>=`          |
-| 6          | `==`, `!=`                    |
-| 7          | Atribuições (`=`, `+=`, etc.) |
-| 8          | `not`, `and`, `or`            |
-
-**Exemplo:**
-
-```python
-print(2 ** 5 + 10 - (2 + 3))
-```
-
-**Saída:**
-
-```
-37
+inscritos = 13
+inscritos += 1
+print(inscritos)  # 14
 ```
 
 ## Exercícios
 
-1. Peça altura e peso do usuário e calcule o IMC: **IMC = peso / (altura²)**. Mostre o resultado.
+1. Receba dois inteiros. Mostre a soma, a subtração, a multiplicação, a divisão, a divisão inteira e o resto. Use um segundo número diferente de zero.
+2. Calcule a média de três notas e mostre se ela é pelo menos 6. Teste `4`, `6` e `8`. A média é `6.0` e a comparação dá `True`.
+3. Peça um inteiro e dobre o valor usando `*=`. Teste com um número negativo.
+4. Como desafio, calcule o discriminante `b ** 2 - 4 * a * c` e as raízes de uma equação do segundo grau. Use `a` diferente de zero e um caso com discriminante não negativo. Com `a = 1`, `b = -5` e `c = 6`, as raízes são `3.0` e `2.0`.
 
-2. Receba dois números inteiros e exiba: 
+{{< anchor "aulas" >}}
 
-- Soma
-- Subtração
-- Multiplicação
-- Divisão
-- Divisão inteira
-- Resto
+## Para continuar
 
-3. Receba três notas e calcule a média. Mostre o resultado.
-
-- Crie uma variável booleana representando aprovação
-- Se a média ≥ 6: Aprovado (True)
-- Se a média < 6: Reprovado (False)
-
-4. Receba `a`, `b`, `c` e calcule:
-
-- **delta = b² − 4ac**
-- **x1 = (-b + √delta) / (2a)**
-- **x2 = (-b − √delta) / (2a)**
-
-    Imprima delta, x1 e x2.
-
-    > Dica: raiz quadrada = `delta ** 0.5`
-
-5. Peça um número ao usuário, use um operador de atribuição para dobrá-lo e exiba o resultado.
-
-## Aulas
-
-- [Aula 1 - Introdução à Linguagem de Programação Python](/tutorials/python/aula1)
-- [Aula 2 - Operadores e Expressões](/tutorials/python/aula2)
-- [Aula 3 - Estruturas Condicionais](/tutorials/python/aula3)
-- [Aula 4 - Laços de Repetição](/tutorials/python/aula4)
-- [Aula 5 - Estruturas de Dados](/tutorials/python/aula5)
-- [Aula 6 - Funções](/tutorials/python/aula6)
-- [Aula 7 - Strings](/tutorials/python/aula7)
+- [Próxima aula · Estruturas condicionais](/tutorials/python/aula3/)
+- [Aula anterior · Primeiros passos com Python](/tutorials/python/aula1/)
+- [Sumário da trilha de Python](/tutorials/introducao-python/)
+- [Precedência de operadores na referência do Python](https://docs.python.org/pt-br/3/reference/expressions.html#operator-precedence)

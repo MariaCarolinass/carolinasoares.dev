@@ -1,404 +1,121 @@
 ---
 temas: ["python"]
-
 date: 2024-04-26
-lastmod: 2024-04-26
+lastmod: 2026-12-29
 showToc: true
 tags: ["Python", "programação", "jogos", "lógica", "tutorial"]
 title: "Criando um jogo da adivinhação em Python: aprendendo lógica de programação"
-description: "Aprenda conceitos fundamentais de programação criando um jogo da adivinhação utilizando Python."
+description: "Crie um jogo de adivinhação no terminal e pratique condicionais, laços e validação de entradas em Python."
 type: "post"
+cover:
+  image: images/artigos/jogo-adivinhacao-python/capa.webp
+  alt: "Uma forma dourada entre uma seta para cima e outra para baixo em pixel art."
 ---
 
 {{< anchor "criando-um-jogo-da-adivinhação-em-python-aprendendo-lógica-de-programação" >}}
 
-Projetos simples são uma das melhores formas de aprender programação.
+O computador escolhe um número inteiro entre 1 e 100. Você dá um palpite e recebe uma pista. Se chutar 60 e ouvir que o número secreto é menor, já sabe onde procurar na próxima tentativa. Vamos transformar essa regra em um jogo de terminal com Python.
 
-Mesmo aplicações pequenas ajudam bastante no entendimento de:
+## Antes de começar
 
-* lógica;
-* estruturas condicionais;
-* loops;
-* entrada e saída de dados;
-* organização de código.
+Abra um terminal e execute `python3 --version` para verificar se o Python 3 está instalado. No Windows, você também pode usar `py --version` e trocar `python3` por `py` nos comandos deste tutorial.
 
-Neste tutorial vamos criar um jogo da adivinhação utilizando Python.
+Crie uma pasta para o projeto e, dentro dela, um arquivo chamado `jogo.py`. O módulo `random` já faz parte do Python.
 
-O objetivo é desenvolver uma aplicação simples onde o jogador tenta descobrir um número aleatório gerado pelo sistema.
+## Faça a primeira tentativa
 
----
-
-## O que vamos aprender?
-
-Durante o projeto vamos explorar conceitos importantes como:
-
-* variáveis;
-* funções;
-* condicionais;
-* loops;
-* números aleatórios;
-* tratamento básico de entrada.
-
----
-
-## Como funciona o jogo?
-
-O sistema irá:
-
-1. gerar um número aleatório;
-2. pedir tentativas ao jogador;
-3. informar se o número é maior ou menor;
-4. encerrar quando o jogador acertar.
-
----
-
-## Fluxo do jogo
-
-```mermaid
-flowchart TD
-    Inicio[Inicio]
-    Numero[Gerar Numero Aleatorio]
-    Tentativa[Receber Tentativa]
-    Comparar[Comparar Valores]
-    Acertou{Acertou?}
-    Fim[Fim]
-
-    Inicio --> Numero
-    Numero --> Tentativa
-    Tentativa --> Comparar
-    Comparar --> Acertou
-    Acertou -->|Sim| Fim
-    Acertou -->|Nao| Tentativa
-```
-
----
-
-## Instalando o Python
-
-Antes de começar, é necessário ter o Python instalado.
-
-### Verificando instalação
-
-```bash
-python --version
-```
-
----
-
-## Criando o arquivo do jogo
-
-Crie um arquivo chamado:
-
-```text
-jogo.py
-```
-
----
-
-## Importando bibliotecas
-
-Vamos utilizar o módulo `random` para gerar números aleatórios.
-
-### Exemplo
+Comece com este código em `jogo.py`.
 
 ```python
 import random
-```
 
----
-
-## Gerando um número aleatório
-
-Agora podemos gerar um número entre 1 e 100.
-
-### Exemplo
-
-```python
 numero_secreto = random.randint(1, 100)
-```
+palpite = int(input("Seu palpite: "))
 
----
-
-## O que é randint?
-
-A função `randint()` gera um número inteiro aleatório dentro de um intervalo.
-
-### Estrutura
-
-```python
-random.randint(inicio, fim)
-```
-
----
-
-## Recebendo entrada do usuário
-
-Agora precisamos permitir que o jogador faça tentativas.
-
-### Exemplo
-
-```python
-tentativa = input('Digite um número: ')
-```
-
----
-
-## Convertendo valores
-
-A função `input()` retorna texto.
-
-Por isso, precisamos converter para inteiro.
-
-### Exemplo
-
-```python
-tentativa = int(input('Digite um número: '))
-```
-
----
-
-## Estruturas condicionais
-
-Agora precisamos comparar a tentativa com o número secreto.
-
-### Exemplo
-
-```python
-if tentativa == numero_secreto:
-    print('Você acertou!')
-```
-
----
-
-## Comparando valores
-
-Também podemos informar se o número é maior ou menor.
-
-### Exemplo
-
-```python
-if tentativa > numero_secreto:
-    print('O número é menor')
+if palpite == numero_secreto:
+    print("Você acertou!")
+elif palpite > numero_secreto:
+    print("O número secreto é menor.")
 else:
-    print('O número é maior')
+    print("O número secreto é maior.")
 ```
 
----
+Rode `python3 jogo.py` no terminal, digite um número inteiro e veja a pista. `randint(1, 100)` pode sortear os dois extremos do intervalo. Já `input()` devolve texto, então usamos `int()` para comparar o palpite numericamente. O `if` testa o acerto, o `elif` testa se o palpite foi alto e o `else` cobre o caso em que foi baixo.
 
-## Fluxo de comparação
-
-```mermaid
-flowchart TD
-    Tentativa[Tentativa]
-    Maior{Maior?}
-    Menor[Numero Menor]
-    MaiorNumero[Numero Maior]
-
-    Tentativa --> Maior
-    Maior -->|Sim| Menor
-    Maior -->|Nao| MaiorNumero
-```
-
----
-
-## Loops
-
-Precisamos repetir as tentativas até o jogador acertar.
-
-Para isso utilizamos loops.
-
-### Exemplo com while
-
-```python
-while tentativa != numero_secreto:
-    print('Tente novamente')
-```
-
----
-
-## Estrutura completa do loop
-
-```python
-while tentativa != numero_secreto:
-    tentativa = int(input('Digite um número: '))
-```
-
----
+A primeira versão termina depois de uma tentativa. Para aproveitar a pista, o jogador precisa poder tentar de novo **na mesma rodada**, com o mesmo número secreto.
 
 ## Código completo
 
-### Exemplo funcional
+Substitua o conteúdo de `jogo.py` por esta versão.
 
 ```python
 import random
 
 numero_secreto = random.randint(1, 100)
+tentativas = 0
 
-tentativa = 0
+print("Adivinhe o número de 1 a 100.")
 
-while tentativa != numero_secreto:
-    tentativa = int(input('Digite um número: '))
+while True:
+    entrada = input("Seu palpite: ")
 
-    if tentativa == numero_secreto:
-        print('Você acertou!')
-    elif tentativa > numero_secreto:
-        print('O número é menor')
+    try:
+        palpite = int(entrada)
+    except ValueError:
+        print("Digite um número inteiro.")
+        continue
+
+    if not 1 <= palpite <= 100:
+        print("Escolha um número entre 1 e 100.")
+        continue
+
+    tentativas += 1
+
+    if palpite == numero_secreto:
+        print(f"Você acertou! Total de tentativas: {tentativas}.")
+        break
+    elif palpite > numero_secreto:
+        print("O número secreto é menor.")
     else:
-        print('O número é maior')
+        print("O número secreto é maior.")
 ```
 
----
+O sorteio fica antes do `while`, o que mantém o mesmo número durante a partida. Dentro do laço, `try` e `except ValueError` tratam entradas que `int()` não consegue converter, como `abc` ou `3.5`. Um inteiro fora do intervalo também é inválido, mas passa pela conversão e é tratado na condição seguinte.
 
-## Executando o jogo
+Nos dois casos, `continue` volta ao início do laço antes de incrementar o contador. Uma tentativa válida gera uma pista ou encerra a partida com `break`. Em Python, uma string com o prefixo `f` permite inserir o valor de `tentativas` na mensagem final.
 
-### Comando
+## Execute e confira uma partida
 
-```bash
-python jogo.py
+Rode `python3 jogo.py` de novo. Este é um exemplo de partida em que o número secreto foi 42. O que você digita aparece depois de `Seu palpite`.
+
+```text
+Adivinhe o número de 1 a 100.
+Seu palpite: abc
+Digite um número inteiro.
+Seu palpite: 101
+Escolha um número entre 1 e 100.
+Seu palpite: 60
+O número secreto é menor.
+Seu palpite: 30
+O número secreto é maior.
+Seu palpite: 42
+Você acertou! Total de tentativas: 3.
 ```
 
----
+Para reproduzir exatamente essa partida, troque temporariamente a linha do sorteio por `numero_secreto = 42`. Assim, você consegue verificar as duas pistas, a contagem e o acerto. Depois do teste, recoloque o sorteio para voltar a escolher o número ao acaso em cada rodada.
 
-## Melhorando o jogo
+## Exercícios
 
-Depois da versão inicial, podemos adicionar novas funcionalidades.
+1. **Limite as tentativas.** Encerre a partida depois de cinco palpites válidos e revele o número secreto se o jogador perder. Confira o caso em que o jogador acerta na quinta tentativa.
+2. **Adicione níveis de dificuldade.** Use intervalos diferentes para os níveis fácil e difícil. Guarde o limite superior em uma variável e use o mesmo valor no sorteio, na validação e nas mensagens.
+3. **Separe uma função.** Crie uma função `jogar()` que execute uma rodada e peça ao jogador para iniciar outra. Verifique se cada rodada faz um novo sorteio e começa com a contagem zerada.
 
-### Exemplos
+{{< anchor "referências" >}}
 
-* níveis de dificuldade;
-* limite de tentativas;
-* pontuação;
-* interface gráfica;
-* sons;
-* multiplayer.
+## Para continuar
 
----
-
-## Adicionando dificuldade
-
-### Exemplo
-
-```python
-nivel = input('Escolha: fácil, médio ou difícil: ')
-```
-
----
-
-## Limitando tentativas
-
-```python
-for i in range(5):
-    print('Tentativa')
-```
-
----
-
-## Trabalhando com funções
-
-Uma boa prática é separar responsabilidades utilizando funções.
-
-### Exemplo
-
-```python
-def jogar():
-    print('Iniciando jogo')
-```
-
----
-
-## Organização do código
-
-```mermaid
-flowchart LR
-    Inicio[Inicio]
-    Funcoes[Funcoes]
-    Regras[Regras do Jogo]
-    Resultado[Resultado]
-
-    Inicio --> Funcoes
-    Funcoes --> Regras
-    Regras --> Resultado
-```
-
----
-
-## Tratando erros
-
-Usuários podem digitar valores inválidos.
-
-### Exemplo
-
-```python
-try:
-    tentativa = int(input('Digite um número: '))
-except:
-    print('Valor inválido')
-```
-
----
-
-## Conceitos importantes aprendidos
-
-Mesmo um projeto simples ajuda bastante no aprendizado de:
-
-* lógica de programação;
-* estruturas condicionais;
-* loops;
-* funções;
-* entrada e saída de dados;
-* organização de código.
-
----
-
-## Jogos simples e aprendizado
-
-Projetos pequenos são extremamente importantes para iniciantes.
-
-Eles ajudam a desenvolver:
-
-* raciocínio lógico;
-* resolução de problemas;
-* entendimento de fluxo;
-* prática de programação.
-
-Além disso, jogos tornam o aprendizado mais divertido e interativo.
-
----
-
-## Possíveis evoluções
-
-Depois da versão inicial, várias melhorias podem ser adicionadas.
-
-### Algumas ideias
-
-* interface gráfica com Tkinter;
-* ranking de jogadores;
-* sistema de pontuação;
-* modo multiplayer;
-* salvamento de partidas.
-
----
-
-## Conclusão
-
-Criar um jogo da adivinhação é uma ótima forma de começar a aprender programação.
-
-Mesmo sendo um projeto simples, ele ajuda a compreender conceitos extremamente importantes relacionados a:
-
-* lógica;
-* loops;
-* condicionais;
-* funções;
-* interação com usuário.
-
-Além disso, pequenos jogos ajudam bastante no desenvolvimento de raciocínio computacional.
-
-Com o tempo, projetos simples como esse podem evoluir para aplicações muito maiores e mais complexas.
-
----
-
-## Referências
-
-* [https://docs.python.org/3/library/random.html](https://docs.python.org/3/library/random.html)
-* [https://docs.python.org/3/tutorial/](https://docs.python.org/3/tutorial/)
-* [https://github.com/MariaCarolinass/jogodaadivinhacao](https://github.com/MariaCarolinass/jogodaadivinhacao)
+- [Repositório do jogo da adivinhação](https://github.com/MariaCarolinass/jogodaadivinhacao)
+- [Aula de laços de repetição](/tutorials/python/aula4/)
+- [Como usar o módulo random em Python](/posts/random-python/)
+- [Documentação do módulo random](https://docs.python.org/pt-br/3/library/random.html)
+- [Erros e exceções no tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/errors.html)

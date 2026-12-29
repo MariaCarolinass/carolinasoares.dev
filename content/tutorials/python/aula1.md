@@ -3,201 +3,97 @@ temas: ["python"]
 title: "Aula 1 - Introdução à Linguagem de Programação Python"
 type: page
 showToc: true
+lastmod: 2024-11-13
+description: "Instale o Python 3, execute seu primeiro arquivo e use variáveis, entradas e f-strings."
 ---
 
-## O que é Python?
-
-Python é uma linguagem de programação:
-
-* **Altamente popular** e utilizada em empresas como Google, Netflix e NASA.
-* De **alto nível**: próxima da linguagem humana.
-* **Orientada a objetos** e também **imperativa** e **funcional**.
-* **Interpretada**: não precisa compilar para rodar.
-* De **tipagem dinâmica e forte**.
-* Criada em **1991**, por **Guido van Rossum**.
-* Mantida pela comunidade e pela **Python Software Foundation (PSF)**.
-
-Python é conhecida por sua **simplicidade**, **facilidade de uso** e pela grande **quantidade de bibliotecas** disponíveis.
-
-## A Comunidade Python
-
-![Foto Oficial Python Brasil](/images/python/foto_oficial.jpg)
-
-O ecossistema Python é fortemente apoiado por comunidades locais e globais, como:
-
-* Python Brasil
-* PyLadies
-* Grupy (diversos estados)
-* AfroPython
-* Django Girls
-
-A **Python Software Foundation (PSF)** coordena o desenvolvimento global da linguagem.
-No Brasil, a **Associação Python Brasil (APyB)** — criada em 2007 — apoia eventos, projetos e comunidades em todo o país.
-
-## Onde Python é usada?
-
-Python é extremamente versátil! Alguns dos principais usos:
-
-* **Desenvolvimento Web** (Django, Flask, FastAPI)
-* **Análise de dados** (NumPy, Pandas)
-* **Machine Learning e IA** (TensorFlow, PyTorch, Scikit-learn)
-* **Automação de rotinas**
-* **Criação de APIs e microserviços**
-* **Aplicações desktop**
-* **Scripts para DevOps**
-
-É uma linguagem utilizada por pessoas de diferentes áreas: programadores, cientistas, jornalistas, pesquisadores, arquitetos, biólogos e muitos outros.
-
-## Mais informações sobre Python
-
-Documentação e comunidade brasileira:
-    
-- [Wiki Python](https://wiki.python.org.br)
-
-## Versões do Python
-
-![Versões do Python](/images/python/Versoes-do-Python-2.png)
-
-> Recomendação: use sempre a versão **mais recente do Python 3**.
-
-Leitura recomendada:
-
-- [Python 3 – Entenda as Versões do Python](https://www.hashtagtreinamentos.com/versoes-do-python)
+Nesta aula você vai escrever um programa que recebe o nome de uma pessoa, registra sua idade e mostra uma mensagem de inscrição em uma oficina. O mesmo exemplo volta nas próximas aulas, quando o programa passa a decidir quem se inscreve e quantas vagas ainda estão disponíveis.
 
 ## Como começar com Python?
 
-1. Tenha acesso a um computador, notebook ou smartphone com internet.
-2. Baixe um editor de código ou IDE (ex.: VS Code, PyCharm, Thonny).
-3. Instale o Python: [https://www.python.org/downloads/](https://www.python.org/downloads/)
+Use uma versão estável do Python 3 e um editor de texto ou de código. Se precisar instalar o interpretador, comece pela [página oficial de downloads](https://www.python.org/downloads/).
 
-## Executando um programa Python
+No Linux ou macOS, abra o terminal e execute `python3 --version`. No Windows, use `py --version` ou, se esse comando estiver disponível na sua instalação, `python --version`. O resultado deve começar com `Python 3.`. Nos exemplos abaixo, troque `python3` pelo comando que funcionou no seu computador.
 
-Arquivo: `nome_arquivo.py`
-
-```bash
-python nome_arquivo.py
-```
-
-### Onde programar?
-
-**Somente edição:**
-
-* Notepad++
-* Sublime Text
-* Atom
-
-**Edição e execução:**
-
-* VS Code
-* PyCharm
-* Thonny
-* Google Colab (online)
+{{< anchor "executando-um-programa-python" >}}
 
 ## Seu primeiro programa
 
+Crie uma pasta para as aulas. Dentro dela, salve um arquivo chamado `inscricao.py` com esta linha.
+
 ```python
-print("Hello, World!")
+print("Olá, mundo!")
 ```
+
+Abra o terminal nessa pasta e execute `python3 inscricao.py`. Você deve ver `Olá, mundo!`. O arquivo `.py` guarda o código que você pode editar e executar novamente.
 
 ## Variáveis em Python
 
+Uma variável liga um nome a um valor. No cadastro, podemos dar nomes que ajudam a entender o papel de cada informação.
+
 ```python
-num1 = 10
-num2 = 5.2
-msg = "Olá, eu estou estudando Python"
-b = True
-nome = input("Digite o seu nome: ")
+nome = "Lia"
+idade = 18
+taxa = 12.5
+confirmada = True
+
+print(nome, idade, taxa, confirmada)
 ```
 
 ## Tipos primitivos
 
-| Tipo    | Descrição        | Exemplos                 |
-| ------- | ---------------- | ------------------------ |
-| `int`   | Números inteiros | `42`, `105`, `-12`       |
-| `float` | Números decimais | `3.14`, `2.1`, `0.72632` |
-| `bool`  | Lógico/booleano  | `True`, `False`          |
-| `str`   | Texto (string)   | `"Olá, mundo"`           |
+| Tipo | O que representa | Exemplo |
+| --- | --- | --- |
+| `str` | Texto | `"Lia"` |
+| `int` | Número inteiro | `18` |
+| `float` | Número de ponto flutuante | `12.5` |
+| `bool` | Valor lógico | `True` ou `False` |
 
-## Convertendo tipos
+Experimente `print(type(idade))` depois de definir a variável. O resultado `<class 'int'>` indica que `idade` guarda um inteiro. As aspas em `"18"` fazem desse valor um texto. No código Python, o separador decimal de um literal como `12.5` é o ponto.
 
-```python
-num = float("25.30")
-print(type(num))
-```
-
-Saída:
-
-```
-<class 'float'>
-```
+{{< anchor "convertendo-tipos" >}}
+{{< anchor "tipando-entradas" >}}
+{{< anchor "formatando-mensagens" >}}
 
 ## Entrada de dados (input)
 
-```python
-nome = input("Digite o seu nome: ")
-print(nome)
-
-num = input("Digite um número inteiro: ")
-print(num)
-```
-
-**Importante:** tudo que vem do `input()` é **string** por padrão.
-
-## Tipando entradas
+Agora substitua o conteúdo de `inscricao.py` por este programa.
 
 ```python
-idade = int(input("Digite sua idade: "))
-altura = float(input("Digite sua altura: "))
-nome = input("Digite seu nome: ")
+nome = input("Seu nome: ")
+idade = int(input("Sua idade: "))
+taxa = 12.5
+
+print(f"{nome} tem {idade} anos.")
+print(f"Taxa da oficina: R$ {taxa:.2f}")
 ```
 
-> Evite converter diretamente para `bool`; a conversão não funciona como muitos imaginam.
+`input()` lê uma linha e devolve texto. A conversão com `int()` permite usar a idade em cálculos. Se digitar `dezoito`, você verá uma mensagem de erro de conversão. Rode de novo e informe `18`. A f-string coloca os valores dentro da mensagem, e `:.2f` mostra duas casas decimais. Digite `Lia` e `18` e compare com a saída abaixo.
 
-## Formatando mensagens
-
-### Usando `format()`
-
-```python
-print("Olá, {}.".format("Maria"))
-print("Meu nome é {nome}.".format(nome="Maria"))
-print("Meu nome é {} e tenho {} anos.".format("Maria", 18))
+```text
+Lia tem 18 anos.
+Taxa da oficina: R$ 12.50
 ```
 
-### Usando f-strings (recomendado)
-
-```python
-nome = "João"
-print(f"Nome: {nome}")
-```
-
-### Formatando casas decimais
-
-```python
-pi = 3.14159265359
-print(f"Pi é igual a {pi:.2f}")
-```
-
-Ou:
-
-```python
-pi = round(3.14159265359, 2)
-print(f"Pi é igual a {pi}")
-```
+Você também pode converter texto com `float("12.50")` e formatar mensagens com `"Olá, {}!".format("Lia")`. Para interpretar um texto como `"sim"` ou `"não"`, compare o conteúdo da resposta. `bool("não")` devolve `True` porque a string tem conteúdo.
 
 ## Exercícios
 
-1. Imprima o seu nome completo.
-2. Crie 3 variáveis (nome, idade e altura) e imprima cada uma.
-3. Peça ao usuário uma frase e imprima a frase.
-4. Peça nome e idade ao usuário e imprima usando **f-strings**.
-5. Peça a cor favorita do usuário e exiba usando `.format()`.
+1. Imprima seu nome completo. Em seguida, crie variáveis para seu nome, idade e altura e exiba as três.
+2. Peça uma frase e mostre o que a pessoa digitou. Veja o que acontece com uma resposta vazia.
+3. Peça nome e idade. Mostre a idade que a pessoa terá no ano seguinte. Com `18`, o esperado é `19`.
+4. Peça uma cor favorita e monte uma mensagem com `.format()`. Refaça com uma f-string.
 
-## Aulas
+## A Comunidade Python
 
-- [Aula 1 - Introdução à Linguagem de Programação Python](/tutorials/python/aula1)
-- [Aula 2 - Operadores e Expressões](/tutorials/python/aula2)
-- [Aula 3 - Estruturas Condicionais](/tutorials/python/aula3)
-- [Aula 4 - Laços de Repetição](/tutorials/python/aula4)
-- [Aula 5 - Estruturas de Dados](/tutorials/python/aula5)
-- [Aula 6 - Funções](/tutorials/python/aula6)
-- [Aula 7 - Strings](/tutorials/python/aula7)
+![Foto de grupo da Python Brasil](/images/python/foto_oficial.jpg)
+
+O código é só uma parte do aprendizado. Na comunidade Python, eventos e grupos de estudo são espaços para tirar dúvidas e compartilhar projetos. Para conhecer caminhos de participação, consulte a [Wiki da comunidade Python no Brasil](https://wiki.python.org.br/).
+
+{{< anchor "aulas" >}}
+
+## Para continuar
+
+- [Próxima aula · Operadores e expressões](/tutorials/python/aula2/)
+- [Sumário da trilha de Python](/tutorials/introducao-python/)
+- [Primeiros passos no tutorial oficial do Python](https://docs.python.org/pt-br/3/tutorial/introduction.html)

@@ -161,3 +161,95 @@ Create one original horizontal 3:2 cover illustration for a Brazilian technology
 ```text
 Horizontal 3:2 editorial cover for a Brazilian technology article about Git worktree and parallel development with AI coding agents. Illustrate one shared source node splitting into two parallel paths, with each path leading to its own distinct workspace pictured as a slate with a few abstract code-like strokes, then the paths reach a shared review point. Make the path lines and separate workspaces unmistakable at thumbnail size. Use bold, flat, screen-printed editorial shapes and a limited palette of mint, vermilion, warm lavender and ink black, with an almost white lavender backdrop. Use a playful asymmetric composition, crisp edges and light paper texture. This is a conceptual illustration, not a UI mockup or literal Git diagram. No text, letters, numbers, corporate logos, robot faces, or watermark.
 ```
+
+## Tutoriais
+
+Capas geradas com OpenAI ImageGen para os tutoriais que ainda não tinham miniatura.
+
+### analise-dados
+
+[Capa em WebP](analise-dados/capa.webp)
+
+```text
+A completely wordless 3:2 editorial still life made from colorful layered paper, full bleed. A large cream spreadsheet grid containing only a few solid dot shapes, a bold dark teal funnel shape, and two freestanding scarlet and peach bars are three large balanced objects that fill the whole frame. These shapes tell the story of transforming data into a comparison chart. Smooth cut-paper edges and restrained ink grain, warm ivory background, deep petrol green and vermilion. Use only these graphic elements. Absolutely no letters, no numbers, no labels, no words, no title or subtitle, no logos or watermark.
+```
+
+### jogo-adivinhacao-python
+
+[Capa em WebP](jogo-adivinhacao-python/capa.webp)
+
+```text
+Make a wordless 3:2 illustration in original retro pixel art. On a deep plum background, place a glowing abstract four-point yellow diamond in the center, with a mint upward arrow above it and a pale blue downward arrow below it, representing higher and lower hints in a guessing game. Accent with a few square glints and oversized cascading pixel shadows. The subject fills most of the frame. Single composition, no UI, no title card, no platforms, no preexisting game characters or imagery. No text anywhere: no words, no letters, no numbers, no labels, no symbols other than the two arrows and geometric glints.
+```
+
+### mini-twitter
+
+[Capa em WebP](mini-twitter/capa.webp)
+
+```text
+Landscape 3:2 wordless editorial illustration, not a poster. Fill the frame with a centrally arranged layered paper collage: two cream and peach message cards with a few thick abstract navy strokes, a large paper speech bubble, and a small database cylinder below suggesting saved messages. Watermelon pink, deep navy, peach and warm ivory. Tactile cut-paper shadows and a playful flat composition suitable for an article preview. Absolutely no text, no lettering, no numbers, no titles, no labels, no logos, and no watermarks. All marks on cards are plain wide horizontal shapes.
+```
+
+### docker
+
+[Capa em WebP](docker/capa.webp)
+
+```text
+A wordless 3:2 isometric illustration on a light icy-blue background. A pair of big glass-sided cargo containers sitting on a platform, each with a few large solid coral and dark teal shapes inside. Under the platform stands one clearly separate storage cylinder connected by orange tubing. Make the objects fill the frame from top to bottom in a balanced composition. Flat technical ink illustration with bold outlines, light shadows and a restrained blue and coral palette. Absolutely no text or title at all, no letters or numbers, no subtitle, no labels, no words, no whale, no company marks, no watermarks.
+```
+
+### apache
+
+[Capa em WebP](apache/capa.webp)
+
+```text
+A wordless editorial illustration in horizontal 3:2. One large open laptop holds an imaginative miniature computer lab inside its screen: a single small blocky server, a compact desk, an amber pendant light, two glowing yellow network traces. The laptop is the main object and fills the frame, centered in a playful three-quarter perspective. Flat mid-century magazine shapes with tactile paper ink grain. Navy, sage green and butter-yellow backdrop, warm orange accent. No text anywhere, no letterforms, no title, no numbers, no Debian swirl, no marks or logos, no watermark.
+```
+
+### python/aula2
+
+[Capa em WebP](python/aula2/capa.webp)
+
+```text
+Landscape 3:2 editorial still life. Exactly three large ceramic tiles arranged on a diagonal across the full image, viewed from directly above. The first tile bears a plus sign, the second bears a pair of stacked equal-sign shapes like Python double equals, and the third bears a greater-than sign. A scattering of coral and purple counters surrounds the tiles. Pale mint terrazzo backdrop, ink violet symbols, pink and ivory ceramics, soft directional shadows. These three marks are the only graphic signs in the whole image. No words, no letters, no titles, no numerals, no labels, no watermarks.
+```
+
+### python/aula3
+
+[Capa em WebP](python/aula3/capa.webp)
+
+```text
+Create a distinct horizontal 3:2 editorial cover for a Portuguese programming tutorial. Bright flat geometric editorial illustration in red-orange, light blue, and indigo on light cream. One path enters a chunky junction and leads to three visibly separate destinations, with a single destination highlighted. Clear symbolism for if, elif and else without depicting code, arrows are welcome, no lettering. Keep the main visual clear at 90 pixels and centered enough for a website thumbnail. Opaque background, no watermarks or decorative border.
+```
+
+### python/aula4
+
+[Capa em WebP](python/aula4/capa.webp)
+
+```text
+Create a distinct horizontal 3:2 editorial cover for a Portuguese programming tutorial. Hand-printed editorial illustration in turquoise, golden yellow and midnight indigo. A broad looping arrow passes around four repeating square tokens and a second little exit arrow creates a break in the loop. Strong rhythmic composition, minimal repeated shapes, flat paint texture, no words or digits. Keep the main visual clear at 90 pixels and centered enough for a website thumbnail. Opaque background, no watermarks or decorative border.
+```
+
+### python/aula5
+
+[Capa em WebP](python/aula5/capa.webp)
+
+```text
+Create a distinct horizontal 3:2 editorial cover for a Portuguese programming tutorial. Overhead tactile illustration in raspberry pink, deep green and warm sand. Four open desk organizers with contrasting ways to organize the same small tokens: an ordered row, a fixed little pair, a pile of unique tokens, and a set of paired labels and corresponding tokens. Use visual differences without text or numbers and keep the four organizer shapes readable as a whole. Keep the main visual clear at 90 pixels and centered enough for a website thumbnail. Opaque background, no watermarks or decorative border.
+```
+
+### python/aula6
+
+[Capa em WebP](python/aula6/capa.webp)
+
+```text
+Create a distinct horizontal 3:2 editorial cover for a Portuguese programming tutorial. Print-style editorial image in burnt orange, cobalt and pale lavender. Two colorful input blocks pass into a single reusable geometric machine and emerge as one simple output piece. Bold shapes and a handcrafted publication aesthetic, clearly communicate parameters and a returned value in a tiny crop. No labels, words, or numbers. Keep the main visual clear at 90 pixels and centered enough for a website thumbnail. Opaque background, no watermarks or decorative border.
+```
+
+### python/aula7
+
+[Capa em WebP](python/aula7/capa.webp)
+
+```text
+Create a distinct horizontal 3:2 editorial cover for a Portuguese programming tutorial. Close-up layered paper typography illustration in deep plum, coral and pale teal. Show a short row of abstract glyph blocks, with a bracket isolating the middle three and those three repeated separately below, like extracting a slice of a string. Use clean geometric shapes that resemble tokens without forming readable characters, no text, digits or logos. Keep the main visual clear at 90 pixels and centered enough for a website thumbnail. Opaque background, no watermarks or decorative border.
+```

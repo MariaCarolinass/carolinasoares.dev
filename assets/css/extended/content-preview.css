@@ -8,6 +8,12 @@
     background: var(--code-bg);
 }
 
+.content-preview--contain {
+    box-sizing: border-box;
+    object-fit: contain;
+    padding: 8px;
+}
+
 .post-entry:has(> .content-preview) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(88px, 20vw, 144px);

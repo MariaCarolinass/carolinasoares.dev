@@ -3,437 +3,145 @@ temas: ["python"]
 title: "Aula 5 - Estruturas de Dados"
 type: page
 showToc: true
+lastmod: 2024-11-13
+description: "Organize valores com listas, tuplas, conjuntos e dicionários."
+cover:
+  image: images/artigos/python/aula5/capa.webp
+  alt: "Quatro bandejas organizam peças de maneiras diferentes, incluindo uma sequência e pares de etiquetas e formas."
 ---
 
-## Características das Estruturas
+Até aqui, usamos valores isolados e percorremos uma lista de nomes. Agora a oficina precisa guardar uma fila de inscrição, identificar seu local, evitar nomes repetidos em uma consulta e associar turmas à quantidade de vagas. A estrutura que você escolhe depende do que precisa fazer com esses dados.
 
-| **Estrutura** | **Ordenado** | **Mutável** | **Construtor**    | **Exemplo**               |
-| ------------- | ------------ | ----------- | ----------------- | ------------------------- |
-| `list`        | Sim          | Sim         | `[]` ou `list()`  | `[1, 2.5, 'Pedro', True]` |
-| `tuple`       | Sim          | Não         | `()` ou `tuple()` | `(1, 2.5, 'Pedro', True)` |
-| `set`         | Não          | Sim         | `set()`           | `{1, 2.5, 'Pedro', True}` |
-| `dict`        | Sim          | Sim         | `{}` ou `dict()`  | `{6: 'jun', 7: 'jul'}`    |
+## Características das estruturas
+
+| Estrutura | Quando usar | Exemplo |
+| --- | --- | --- |
+| Lista | Guardar uma sequência que muda | `["Lia", "Caio"]` |
+| Tupla | Guardar uma sequência de posições fixas | `("Bloco A", 12)` |
+| Conjunto | Guardar valores únicos e testar presença | `{"Lia", "Caio"}` |
+| Dicionário | Consultar um valor pela sua chave | `{"Python": 3}` |
+
+Listas e tuplas têm posições e aceitam índices. Conjuntos guardam elementos únicos e não têm posições para consultar. Um dicionário preserva a ordem de inserção, mas a consulta é feita pela chave.
 
 ## Listas
 
-As listas são coleções **ordenadas** e **mutáveis**, usadas para armazenar vários itens em uma única variável.
+Use uma lista para guardar a ordem das inscrições. `append()` coloca um nome no fim. O índice `0` acessa o primeiro nome e `-1` acessa o último.
 
 ```python
-lista = []
-print(type(lista))
+fila = ["Lia", "Caio"]
+fila.append("Bia")
+
+print(fila[0])       # Lia
+print(fila[-1])      # Bia
+print("Caio" in fila)  # True
+
+atendida = fila.pop(0)
+print(atendida)      # Lia
+print(fila)          # ['Caio', 'Bia']
 ```
 
-Saída:
+`pop()` devolve o item removido. `remove(valor)` procura o valor e remove a primeira ocorrência. Se usar `fila.sort()`, a própria lista muda de ordem. Quando precisar de uma segunda lista ordenada, use `sorted(fila)`.
+
+### Fatie a lista para separar as vagas
+
+Se restam duas vagas, você pode usar um fatiamento para separar quem será chamado agora de quem continuará esperando. O limite final do recorte fica de fora. Assim, `fila[:2]` pega as posições 0 e 1, e `fila[2:]` começa logo após elas.
 
 ```python
-<class 'list'>
+fila = ["Lia", "Caio", "Bia", "Rui"]
+vagas = 2
+
+confirmadas = fila[:vagas]
+espera = fila[vagas:]
+
+print(confirmadas)  # ['Lia', 'Caio']
+print(espera)       # ['Bia', 'Rui']
+print(fila)         # ['Lia', 'Caio', 'Bia', 'Rui']
 ```
 
-#### Criando lista com `range`
-
-```python
-list(range(10))
-```
-
-Saída:
-
-```bash
-[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-```
-
-#### Criando lista de strings
-
-```python
-lista = ['uva', 'maçã', 'pêra', 'morango']
-print(lista)
-```
-
-Saída:
-
-```bash
-['uva', 'maçã', 'pêra', 'morango']
-```
-
-#### Criando lista mista
-
-```python
-lista = ['abc', 0.5, True, 90]
-print(lista)
-```
-
-Saída:
-
-```bash
-['abc', 0.5, True, 90]
-```
-
-#### Verificando tamanho
-
-```python
-lista = ['abc', 0.5, True, 90]
-print(len(lista))
-```
-
-Saída:
-
-```bash
-4
-```
-
-#### Acessando itens
-
-```python
-lista = ['uva', 'maçã', 'pêra', 'morango']
-print(lista[0])
-print(lista[2])
-print(lista[-1])
-```
-
-Saída:
-
-```bash
-uva
-pêra
-morango
-```
-
-#### Lista dentro de lista
-
-```python
-usuarios = [
-    ["Maria", 18],
-    ["Roberto", 20],
-    ["Laura", 25],
-    ["Carlos", 19]
-]
-```
-
-#### Acessando subitens
-
-```python
-lista = [[2, 3, 5], [1, 2], [9, 6, 9]]
-print(lista[1][0])
-```
-
-Saída:
-
-```bash
-1
-```
-
-#### Fatiamento
-
-```python
-lista = [2, 4, 12, 20, 34, 1, 9]
-lista[inicio:fim:passo]
-```
-
-Exemplos:
-
-```python
-print(lista[2:5])
-print(lista[:5])
-print(lista[5:])
-print(lista[-3:6])
-print(lista[:5:2])
-```
-
-Saída:
-
-```python
-[12, 20, 34]
-[2, 4, 12, 20, 34]
-[1, 9]
-[34, 1]
-[2, 12, 34]
-```
-
-#### Percorrendo listas
-
-```python
-lista = ["uva", "maçã", "pêra", "morango"]
-for item in lista:
-    print(item)
-```
-
-Saída:
-
-```bash
-uva
-maçã
-pêra
-morango
-```
-
-#### Verificando existência
-
-```python
-lista = ["uva", "maçã", "pêra", "morango"]
-"pêra" in lista (retorna True)
-"pêra" not in lista (retorna False)
-```
-
-Verificando com estrutura condicional:
-
-```python
-if "pêra" in lista:
-	print("Pêra existe na lista!")
-else:
-	print("Pêra NÃO existe na lista!")
-```
-
-Saída:
-
-```bash
-Saída: Pêra existe na lista!
-```
-
-#### Métodos importantes das listas
-
-- `lista.append(x)` – adiciona item
-- `lista.clear()` – limpa a lista
-- `lista.copy()` – copia a lista
-- `lista.count(x)` – conta ocorrências
-- `lista.extend(lista2)` – adiciona itens de outra lista
-- `lista.index(x)` – retorna índice do item
-- `lista.insert(i, x)` – insere item
-- `lista.pop(i)` – remove item
-- `lista.remove(x)` – remove primeira ocorrência
-- `lista.reverse()` – inverte ordem
-- `lista.sort()` – ordena
+O fatiamento cria listas novas. Se você remover um nome de `espera`, a composição de `fila` continua igual. Já `espera = fila` faria os dois nomes apontarem para a mesma lista. Essa diferença importa quando você precisa preservar a lista de inscrições original.
 
 ## Tuplas
 
-Tuplas funcionam como listas, porém são **imutáveis**.
+Uma tupla pode guardar o bloco e o número da sala. Você pode acessar as posições ou dar um nome a cada elemento ao desempacotar a tupla.
 
 ```python
-tupla = ()
-print(type(tupla))
+local = ("Bloco A", 12)
+bloco, sala = local
+print(f"{bloco}, sala {sala}")  # Bloco A, sala 12
 ```
 
-Saída:
+As posições de uma tupla são imutáveis. Para registrar outra sala, atribua uma nova tupla a `local`. Para criar uma tupla de um único item, use a vírgula em `("Bloco A",)`.
+
+## Conjuntos
+
+Um conjunto permite descobrir quem aparece nas duas listas de presença. `&` encontra a interseção, `|` reúne todos os nomes e `-` devolve os que só aparecem no conjunto da esquerda.
 
 ```python
-<class 'tuple'>
+manha = {"Lia", "Caio", "Bia"}
+tarde = {"Bia", "Lia", "Rui"}
+
+print(sorted(manha & tarde))  # ['Bia', 'Lia']
+print(sorted(manha | tarde))  # ['Bia', 'Caio', 'Lia', 'Rui']
+print(sorted(manha - tarde))  # ['Caio']
 ```
 
-#### Criando tuplas
+`sorted()` produz listas ordenadas para a exibição, com uma ordem que podemos prever. Para criar um conjunto vazio, use `set()`. `{}` cria um dicionário vazio.
 
-```python
-pontoXY = (-2, 5)
-pontoXYZ = (-1, 0.5, 3)
-usuarioId = ("143535", "Maria")
-produto = ("Camisa", "P", 56.00, True)
-```
-
-#### Acessando itens
-
-```python
-tupla = (2, 5, 3)
-print(tupla[1])
-```
-
-Saída:
-
-```bash
-5
-```
-
-#### Métodos das tuplas
-
-- `tupla.count(x)` – conta ocorrências
-- `tupla.index(x)` – retorna índice do item
-
-## Sets (Conjuntos)
-
-Sets são coleções **não ordenadas**, **sem itens duplicados** e **não indexáveis**.
-
-```python
-conjunto = set()
-print(type(conjunto))
-```
-
-Saída:
-
-```python
-<class 'set'>
-```
-
-#### Operações com sets
-
-```python
-x = {'a', 'f', 'c', 'j'}
-y = {'c', 'a', 'f', 'd'}
-
-uniao = x | y
-print(uniao)
-
-diferenca = x - y
-print(diferenca)
-
-intersecao = x & y
-print(intersecao)
-```
-
-Saída:
-
-```python
-{'c', 'd', 'f', 'a', 'j'}
-{'j'}
-{'a', 'c', 'f'}
-```
-
-#### Métodos dos sets
-
-- `conjunto.add(x)`
-- `conjunto.clear()`
-- `conjunto.copy()`
-- `conjunto.difference(outro)`
-- `conjunto.difference_update(outro)`
-- `conjunto.discard(x)`
-- `conjunto.intersection(outro)`
-- `conjunto.intersection_update(outro)`
-- `conjunto.isdisjoint(outro)`
-- `conjunto.issubset(outro)`
-- `conjunto.issuperset(outro)`
-- `conjunto.pop()`
-- `conjunto.remove(x)`
-- `conjunto.symmetric_difference(outro)`
-- `conjunto.union(outro)`
-- `conjunto.update(outro)`
+Você também pode converter uma lista em conjunto com `set(nomes)` para eliminar repetições antes de comparar duas turmas. Use `add()` para incluir um elemento e `discard()` para excluí-lo quando a ausência for aceitável. Se a ordem dos nomes for importante, mantenha a lista e use o conjunto apenas na comparação.
 
 ## Dicionários
 
-Dicionários armazenam pares **chave: valor**.
+Use o nome da oficina como chave e o número de vagas como valor. `get()` permite informar um valor para quando a chave está ausente. Use `items()` quando quiser percorrer chaves e valores juntos.
 
 ```python
-dicionario = {"chave": "valor"}
+vagas = {"Python": 3, "Dados": 5}
+vagas["Python"] -= 1
+vagas["Flask"] = 4
+
+print(vagas.get("Git", 0))  # 0
+
+for oficina, quantidade in vagas.items():
+    print(f"{oficina}: {quantidade} vagas")
 ```
 
-#### Criando dicionário
+O acesso direto `vagas["Git"]` causaria `KeyError` nesse exemplo. Antes de usar um valor padrão, decida se uma oficina ausente pode ser tratada como sem vagas ou se vale informar que a oficina é desconhecida.
+
+## Combine as estruturas em um cadastro
+
+Quando cada oficina tem vários campos, uma lista de dicionários permite guardar um registro por oficina. Dentro de cada registro, a lista de inscritos preserva a ordem, e a tupla identifica o local.
 
 ```python
-dicionario = {
-    "nome": "maria",
-    "idade": 22,
-    "sexo": "feminino"
-}
+oficinas = [
+    {"nome": "Python", "local": ("Bloco A", 12),
+     "inscritos": ["Lia", "Caio"]},
+    {"nome": "Dados", "local": ("Bloco B", 8),
+     "inscritos": ["Bia"]},
+]
+
+print(oficinas[0]["inscritos"][1])  # Caio
+
+for oficina in oficinas:
+    bloco, sala = oficina["local"]
+    quantidade = len(oficina["inscritos"])
+    print(f"{oficina['nome']} · {bloco}, sala {sala} · Inscrições: {quantidade}")
 ```
 
-Saída:
-
-```python
-{'nome': 'maria', 'idade': 22, 'sexo': 'feminino'}
-```
-
-#### Acessando valores
-
-```python
-print(dicionario["nome"])
-```
-
-Saída:
-```python
-'maria'
-```
-
-#### Tamanho do dicionário
-
-```python
-len(dicionario)
-```
-
-Saída:
-
-```bash
-3
-```
-
-#### Percorrendo dicionário
-
-```python
-livros = {
-    1: ["Dom Casmurro", "Machado de Assis"],
-    2: ["1984", "George Orwell"],
-    3: ["O Pequeno Príncipe", "Antoine de Saint-Exupéry"]
-}
-
-for id in livros:
-    print(f"Id: {id} | Livro: {livros[id]}")
-```
-
-Saída:
-
-```python
-Id: 1 | Livro: ['Dom Casmurro', 'Machado de Assis']
-Id: 2 | Livro: ['1984', 'George Orwell']
-Id: 3 | Livro: ['O Pequeno Príncipe', 'Antoine de Saint-Exupéry']
-```
-
-#### Métodos importantes
-
-- `dicionario.clear()`
-- `dicionario.copy()`
-- `dicionario.fromkeys(chaves)`
-- `dicionario.get(chave)`
-- `dicionario.items()`
-- `dicionario.keys()`
-- `dicionario.pop(chave)`
-- `dicionario.popitem()`
-- `dicionario.setdefault(chave)`
-- `dicionario.update({...})`
-- `dicionario.values()`
-
-#### Dicionário com tupla como chave
-
-```python
-livros = {
-    ("Dom Casmurro", "Machado de Assis"): 1,
-    ("1984", "George Orwell"): 2,
-    ("O Pequeno Príncipe", "Antoine de Saint-Exupéry"): 3
-}
-```
-
-Saída:
-
-```python
-{('Dom Casmurro', 'Machado de Assis'): 1, ('1984', 'George Orwell'): 2, ('O Pequeno Príncipe', 'Antoine de Saint-Exupéry'): 3}
-```
-
-#### Dicionário com lista como valor
-
-```python
-livros = {
-    1: ["Dom Casmurro", "Machado de Assis"],
-    2: ["1984", "George Orwell"],
-    3: ["O Pequeno Príncipe", "Antoine de Saint-Exupéry"]
-}
-```
-
-Saída:
-
-```python
-{1: ['Dom Casmurro', 'Machado de Assis'], 2: ['1984', 'George Orwell'], 3: ['O Pequeno Príncipe'], 4: ['Antoine de Saint-Exupéry']}
-```
+A expressão `oficinas[0]["inscritos"][1]` percorre três níveis. `[0]` pega a primeira oficina, `["inscritos"]` pega a lista naquele registro e `[1]` recupera o segundo nome da lista. Para consultar todas as oficinas, o laço passa diretamente por cada dicionário.
 
 ## Exercícios
 
-1. Peça 3 notas ao usuário, armazene em uma lista, mostre a maior nota e a média.
+1. Receba três notas em uma lista. Mostre a maior com `max()` e calcule a média usando `sum()` e `len()`.
+2. Guarde dois pontos em tuplas e calcule a distância com `((xb - xa) ** 2 + (yb - ya) ** 2) ** 0.5`. Para `(0, 0)` e `(3, 4)`, o resultado deve ser `5.0`.
+3. Crie dois conjuntos com os intervalos de 50 a 70 e de 65 a 80, incluindo os extremos. Exiba a interseção em ordem e teste se ela começa em 65 e termina em 70.
+4. Guarde cinco pessoas em uma lista de dicionários com nome e idade. Percorra a lista para calcular a idade média e encontrar a pessoa mais velha.
+5. Acrescente uma oficina ao cadastro com uma lista de inscritos vazia. Use o laço para confirmar que ela aparece com 0 inscritos. Depois escreva um segundo laço que exiba apenas as oficinas com inscrições.
 
-2. Calcule a distância entre dois pontos usando tuplas: `√((Xb - Xa)² + (Yb - Ya)²)`
+{{< anchor "aulas" >}}
 
-3. Crie dois conjuntos com `range`: 50–70 e 65–80. Mostre união, diferença e interseção.
+## Para continuar
 
-4. Crie um dicionário com linguagens de programação como chaves e avaliação (0–5) como valor. Mostre a melhor e a pior.
-
-5. Crie uma lista com 5 pessoas (nome, idade, estado civil). Mostre o mais velho, média das idades, quantidade de solteiros e casados.
-
-### Aulas
-
-- [Aula 1 - Introdução à Linguagem de Programação Python](/tutorials/python/aula1)
-- [Aula 2 - Operadores e Expressões](/tutorials/python/aula2)
-- [Aula 3 - Estruturas Condicionais](/tutorials/python/aula3)
-- [Aula 4 - Laços de Repetição](/tutorials/python/aula4)
-- [Aula 5 - Estruturas de Dados](/tutorials/python/aula5)
-- [Aula 6 - Funções](/tutorials/python/aula6)
-- [Aula 7 - Strings](/tutorials/python/aula7)
+- [Próxima aula · Funções](/tutorials/python/aula6/)
+- [Aula anterior · Laços de repetição](/tutorials/python/aula4/)
+- [Sumário da trilha de Python](/tutorials/introducao-python/)
+- [Análise de dados com Python e Pandas](/tutorials/analise-dados/)
+- [Estruturas de dados no tutorial oficial](https://docs.python.org/pt-br/3/tutorial/datastructures.html)

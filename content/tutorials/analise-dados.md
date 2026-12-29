@@ -1,497 +1,131 @@
 ---
 temas: ["python"]
-
 date: 2024-09-30
-lastmod: 2024-09-30
+lastmod: 2026-12-29
 showToc: true
 tags: ["Python", "Pandas", "dados", "análise de dados", "tutorial"]
 title: "Introdução à análise de dados com Python e Pandas"
-description: "Aprenda conceitos fundamentais de análise de dados utilizando Python, Pandas e visualização de informações."
+description: "Analise um CSV de eventos com Pandas, trate registros incompletos e compare a presença por cidade em uma tabela e em um gráfico."
 type: "post"
-------------
-
-Análise de dados se tornou uma das áreas mais importantes da computação moderna.
-
-Atualmente, empresas e aplicações utilizam dados para:
-
-* identificar padrões;
-* gerar relatórios;
-* automatizar decisões;
-* construir modelos de machine learning;
-* monitorar sistemas;
-* apoiar análises de negócio.
-
-Neste tutorial vamos explorar conceitos fundamentais de análise de dados utilizando Python.
-
-O objetivo é compreender:
-
-* leitura de datasets;
-* manipulação de dados;
-* limpeza;
-* transformação;
-* visualização;
-* análise exploratória.
-
+cover:
+  image: images/artigos/analise-dados/capa.webp
+  alt: "Uma tabela, um funil e um gráfico de barras representam etapas de uma análise de dados."
 ---
 
-## Por que Python é tão usado em dados?
+Em quais cidades as pessoas inscritas comparecem mais aos eventos? Neste tutorial, vamos explorar essa pergunta com um CSV fictício de oficinas e encontros. Cada linha representa um evento e informa quantas pessoas se inscreveram e quantas compareceram.
 
-Python possui um ecossistema extremamente forte para análise de dados.
+Ao final, teremos um CSV com o resumo por cidade e um gráfico para comparar a proporção de pessoas que compareceram. Antes de calcular, vamos decidir como lidar com uma linha duplicada e com um evento cuja presença não foi registrada.
 
-Algumas das principais vantagens são:
+## Prepare o ambiente e o CSV
 
-* simplicidade;
-* produtividade;
-* grande quantidade de bibliotecas;
-* integração com machine learning;
-* visualização de dados.
-
----
-
-## Bibliotecas principais
-
-| Biblioteca   | Objetivo              |
-| ------------ | --------------------- |
-| Pandas       | Manipulação de dados  |
-| NumPy        | Operações numéricas   |
-| Matplotlib   | Visualização          |
-| Seaborn      | Gráficos estatísticos |
-| Scikit-learn | Machine learning      |
-
----
-
-## Instalando as bibliotecas
-
-### Comando
+Com Python 3 instalado, abra o terminal em uma pasta para o projeto. No Linux ou macOS, crie um ambiente virtual e instale as duas bibliotecas usadas no tutorial.
 
 ```bash
-pip install pandas matplotlib seaborn numpy
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install pandas matplotlib
 ```
 
----
+No Windows, use `py -m venv .venv` para criar o ambiente. Para instalar as bibliotecas sem ativá-lo, execute `.venv\Scripts\python.exe -m pip install pandas matplotlib`. Use esse mesmo executável no lugar de `python` para rodar o script.
 
-## O que é um dataset?
+[Baixe o CSV de eventos](/downloads/tutoriais/analise-dados/eventos.csv) e salve como `eventos.csv` na pasta do projeto. Crie ali um arquivo `analise.py`. A partir daqui, acrescente os blocos de Python ao mesmo arquivo, na ordem em que aparecem. Rode `python analise.py` no terminal para acompanhar o resultado à medida que avança.
 
-Datasets representam conjuntos de dados organizados.
-
-Eles podem estar em formatos como:
-
-* CSV;
-* JSON;
-* Excel;
-* bancos de dados.
-
----
-
-## Fluxo básico da análise de dados
-
-```mermaid
-flowchart LR
-    Dados[Dataset]
-    Limpeza[Limpeza]
-    Transformacao[Transformacao]
-    Analise[Analise]
-    Visualizacao[Visualizacao]
-
-    Dados --> Limpeza
-    Limpeza --> Transformacao
-    Transformacao --> Analise
-    Analise --> Visualizacao
-```
-
----
-
-## Lendo arquivos CSV
-
-Uma das operações mais comuns é carregar arquivos CSV.
-
-### Exemplo
+## Leia e inspecione os dados
 
 ```python
 import pandas as pd
 
-_df = pd.read_csv('dados.csv')
+eventos = pd.read_csv("eventos.csv")
+
+print(f"Registros no CSV: {len(eventos)}")
+print(eventos.head().to_string(index=False))
+print("Valores ausentes por coluna:")
+print(eventos.isna().sum().to_string())
 ```
 
----
+`read_csv()` devolve um **DataFrame**, uma tabela com linhas e colunas. `head()` mostra as cinco primeiras linhas, e `isna().sum()` conta os valores ausentes em cada coluna. Você deve encontrar sete registros e um valor ausente em `presentes`. No CSV, o campo está vazio porque a contagem desse evento não foi informada.
 
-## Estrutura do DataFrame
+Para consultar uma parte da tabela, você pode selecionar colunas como `eventos[["evento", "presentes"]]` ou filtrar linhas com `eventos.loc[eventos["inscritos"] >= 30]`. A primeira expressão escolhe os campos exibidos. A segunda mantém os eventos com pelo menos 30 inscrições.
 
-O Pandas trabalha principalmente com DataFrames.
+{{< anchor "limpeza-de-dados" >}}
 
-Um DataFrame funciona como uma tabela.
-
-### Exemplo conceitual
-
-| Nome | Idade | Cidade |
-| ---- | ----- | ------ |
-| Ana  | 20    | Natal  |
-| João | 25    | Recife |
-
----
-
-## Visualizando dados
-
-### Primeiras linhas
+## Limpe os registros antes de agrupar
 
 ```python
-_df.head()
+eventos["cidade"] = eventos["cidade"].str.strip()
+eventos_unicos = eventos.drop_duplicates()
+
+sem_presenca = eventos_unicos["presentes"].isna().sum()
+print(f"Linhas duplicadas removidas: {len(eventos) - len(eventos_unicos)}")
+print(f"Eventos sem registro de presença: {sem_presenca}")
+
+eventos_validos = eventos_unicos.dropna(subset=["presentes"]).astype(
+    {"presentes": "int64"}
+)
+print(f"Eventos incluídos na análise: {len(eventos_validos)}")
 ```
 
----
+`str.strip()` tira os espaços extras dos nomes das cidades para que `Natal` e ` Natal ` caiam no mesmo grupo. `drop_duplicates()` mantém uma cópia de cada linha idêntica. Neste CSV, você deve encontrar uma linha duplicada.
 
-### Últimas linhas
+Para calcular presença, precisamos dos dois números do evento. Um campo vazio indica uma contagem desconhecida, então deixamos esse evento fora do cálculo e registramos a exclusão. A lista de eventos continua em `eventos_unicos`, caso você queira conferir qual ficou de fora. Depois da limpeza, temos cinco eventos com dados completos, e `astype()` volta a representar a quantidade de presentes como um número inteiro.
+
+## Agrupe por cidade e calcule a presença
 
 ```python
-_df.tail()
+resumo = eventos_validos.groupby("cidade", as_index=False).agg(
+    eventos=("evento", "size"),
+    inscritos=("inscritos", "sum"),
+    presentes=("presentes", "sum"),
+)
+resumo["taxa_presenca_pct"] = (
+    resumo["presentes"] / resumo["inscritos"] * 100
+).round(1)
+resumo = resumo.sort_values("taxa_presenca_pct", ascending=False)
+
+print(resumo.to_string(index=False))
 ```
 
----
+O `groupby("cidade")` reúne os eventos de cada cidade. A agregação conta os eventos e soma as inscrições e os comparecimentos. Dividimos o total de presentes pelo total de inscritos para que um evento com 40 inscrições tenha o dobro do peso de um evento com 20.
 
-## Informações gerais
+| Cidade | Eventos | Inscritos | Presentes | Taxa de presença |
+| --- | ---: | ---: | ---: | ---: |
+| Natal | 3 | 90 | 70 | 77,8% |
+| Mossoró | 2 | 60 | 41 | 68,3% |
 
-```python
-_df.info()
-```
+Caicó tem um evento no arquivo, mas ficou fora do resumo porque o único registro da cidade está sem a contagem de presentes. Cada taxa descreve os eventos com dados completos do exemplo.
 
-Essa função ajuda a identificar:
+{{< anchor "salvando-resultados" >}}
 
-* quantidade de linhas;
-* tipos de dados;
-* valores nulos.
-
----
-
-## Estatísticas básicas
-
-```python
-_df.describe()
-```
-
----
-
-## Selecionando colunas
-
-### Exemplo
-
-```python
-_df['idade']
-```
-
----
-
-## Filtrando dados
-
-Uma das operações mais importantes é filtrar informações.
-
-### Exemplo
-
-```python
-_df[_df['idade'] > 18]
-```
-
----
-
-## Fluxo de filtragem
-
-```mermaid
-flowchart LR
-    Dataset[Dataset]
-    Condicao[Condicao]
-    Resultado[Resultado]
-
-    Dataset --> Condicao
-    Condicao --> Resultado
-```
-
----
-
-## Valores nulos
-
-Datasets reais frequentemente possuem dados ausentes.
-
-### Verificando valores nulos
-
-```python
-_df.isnull().sum()
-```
-
----
-
-## Removendo valores nulos
-
-```python
-_df.dropna()
-```
-
----
-
-## Substituindo valores
-
-```python
-_df.fillna(0)
-```
-
----
-
-## Limpeza de dados
-
-Grande parte da análise de dados envolve limpeza.
-
-### Problemas comuns
-
-| Problema         | Exemplo                 |
-| ---------------- | ----------------------- |
-| Dados duplicados | Registros repetidos     |
-| Valores ausentes | Campos vazios           |
-| Tipos incorretos | Número salvo como texto |
-| Inconsistência   | Formatos diferentes     |
-
----
-
-## Removendo duplicatas
-
-```python
-_df.drop_duplicates()
-```
-
----
-
-## Conversão de tipos
-
-```python
-_df['idade'] = _df['idade'].astype(int)
-```
-
----
-
-## Agrupamento de dados
-
-Agrupamentos ajudam a gerar análises estatísticas.
-
-### Exemplo
-
-```python
-_df.groupby('cidade').mean()
-```
-
----
-
-## Fluxo de agrupamento
-
-```mermaid
-flowchart TD
-    Dados[Dados]
-    Agrupamento[Agrupamento]
-    Estatisticas[Estatisticas]
-
-    Dados --> Agrupamento
-    Agrupamento --> Estatisticas
-```
-
----
-
-## Ordenando dados
-
-```python
-_df.sort_values(by='idade')
-```
-
----
-
-## Visualização de dados
-
-Visualização é uma das partes mais importantes da análise.
-
-Gráficos ajudam a identificar:
-
-* padrões;
-* tendências;
-* anomalias.
-
----
-
-## Criando gráficos
-
-### Exemplo com Matplotlib
+## Gere o gráfico e exporte o resumo
 
 ```python
 import matplotlib.pyplot as plt
 
-plt.plot([1,2,3],[4,5,6])
-plt.show()
+figura, eixo = plt.subplots(figsize=(6, 4))
+eixo.bar(resumo["cidade"], resumo["taxa_presenca_pct"], color="#305f86")
+eixo.set_title("Taxa de presença por cidade")
+eixo.set_ylabel("Presença (%)")
+eixo.set_ylim(0, 100)
+figura.tight_layout()
+figura.savefig("presenca-por-cidade.png", dpi=150)
+plt.close(figura)
+
+resumo.to_csv("resumo-por-cidade.csv", index=False)
 ```
 
----
+Execute `python analise.py` e abra `presenca-por-cidade.png` e `resumo-por-cidade.csv` na pasta do projeto. O eixo do gráfico vai de 0 a 100 porque estamos comparando porcentagens. No CSV, `index=False` grava só as colunas do resumo. Confirme que aparecem duas cidades nos dois arquivos e que Natal tem a maior taxa.
 
-## Gráfico de barras
+## Exercícios
 
-```python
-_df['cidade'].value_counts().plot(kind='bar')
-```
+1. Preencha a presença do evento de Caicó com zero e rode de novo. Confira por que agora Caicó aparece no resumo e compare com o tratamento do campo vazio.
+2. Ordene o resumo pelo número de inscritos. Depois, adicione um evento fictício para testar um caso em que a cidade com mais inscrições tenha uma taxa menor.
+3. Adicione à tabela a coluna `faltas`, calculada como `inscritos - presentes`. Confira se as faltas de Natal e Mossoró coincidem com os totais da tabela.
 
----
+{{< anchor "referências" >}}
 
-## Fluxo da visualização
+## Para continuar
 
-```mermaid
-flowchart LR
-    Dados[Dados]
-    Analise[Analise]
-    Grafico[Grafico]
-    Insights[Insights]
-
-    Dados --> Analise
-    Analise --> Grafico
-    Grafico --> Insights
-```
-
----
-
-## Análise exploratória de dados
-
-EDA (*Exploratory Data Analysis*) é o processo de explorar dados antes da modelagem.
-
-Ela ajuda a:
-
-* entender padrões;
-* detectar problemas;
-* gerar hipóteses.
-
----
-
-## Pipeline de análise exploratória
-
-```mermaid
-flowchart TD
-    Dataset[Dataset]
-    Limpeza[Limpeza]
-    Exploracao[Exploracao]
-    Visualizacao[Visualizacao]
-    Insights[Insights]
-
-    Dataset --> Limpeza
-    Limpeza --> Exploracao
-    Exploracao --> Visualizacao
-    Visualizacao --> Insights
-```
-
----
-
-## Trabalhando com múltiplos arquivos
-
-Em projetos reais, normalmente trabalhamos com vários datasets.
-
-### Exemplo
-
-```python
-pd.concat([df1, df2])
-```
-
----
-
-## Salvando resultados
-
-Depois da análise, podemos exportar os dados.
-
-### Exemplo
-
-```python
-_df.to_csv('resultado.csv')
-```
-
----
-
-## Jupyter Notebook
-
-Jupyter Notebook é bastante utilizado em análise de dados.
-
-Ele permite:
-
-* executar código em blocos;
-* visualizar gráficos;
-* documentar análises.
-
----
-
-## Instalando Jupyter
-
-```bash
-pip install notebook
-```
-
----
-
-## Executando
-
-```bash
-jupyter notebook
-```
-
----
-
-## Possíveis aplicações
-
-Análise de dados possui aplicações em:
-
-* negócios;
-* finanças;
-* ciência;
-* saúde;
-* monitoramento;
-* machine learning.
-
----
-
-## Conceitos importantes aprendidos
-
-Projetos de análise de dados ajudam bastante no aprendizado de:
-
-* manipulação de datasets;
-* estatística;
-* visualização;
-* automação;
-* pipelines de dados.
-
----
-
-## Possíveis evoluções
-
-Depois da análise básica, várias evoluções podem ser adicionadas.
-
-### Exemplos
-
-* dashboards;
-* machine learning;
-* automação;
-* pipelines ETL;
-* integração com APIs;
-* bancos de dados.
-
----
-
-## Conclusão
-
-Análise de dados é uma das áreas mais importantes da tecnologia moderna.
-
-Mesmo projetos simples ajudam bastante no aprendizado de:
-
-* limpeza de dados;
-* transformação;
-* visualização;
-* exploração estatística.
-
-Além disso, Python e Pandas tornaram o ecossistema de análise extremamente acessível.
-
-Com o crescimento do volume de dados no mundo, compreender análise de dados se tornou uma habilidade cada vez mais relevante.
-
----
-
-## Referências
-
-* [https://pandas.pydata.org/](https://pandas.pydata.org/)
-* [https://numpy.org/](https://numpy.org/)
-* [https://matplotlib.org/](https://matplotlib.org/)
-* [https://seaborn.pydata.org/](https://seaborn.pydata.org/)
-* [https://jupyter.org/](https://jupyter.org/)
-* [https://github.com/MariaCarolinass/analise-de-dados](https://github.com/MariaCarolinass/analise-de-dados)
+- [Repositório do material de análise de dados](https://github.com/MariaCarolinass/analise-de-dados)
+- [Guia de leitura e escrita de tabelas com Pandas](https://pandas.pydata.org/docs/getting_started/intro_tutorials/02_read_write.html)
+- [Guia de agrupamento e estatísticas com Pandas](https://pandas.pydata.org/docs/getting_started/intro_tutorials/06_calculate_statistics.html)
+- [Guia de gráficos de barras do Matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.bar.html)

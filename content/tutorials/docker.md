@@ -2,705 +2,261 @@
 temas: ["docker-e-servidores"]
 date: 2024-07-20T00:22:39-03:00
 lastmod: 2026-05-12
+description: "Execute containers, publique uma página local, construa uma imagem e teste persistência, backup e restauração com Docker."
 showToc: true
 tags: ["docker", "containers", "devops", "servidores"]
 title: "Aprenda Docker na prática: containers, imagens, volumes e deploy de aplicações"
 type: "post"
-------------
-
-O Docker revolucionou a forma como aplicações são desenvolvidas, distribuídas e executadas.
-
-Com containers, tornou-se possível empacotar aplicações junto com todas as suas dependências, garantindo que funcionem da mesma maneira em diferentes ambientes.
-
-Essa abordagem simplificou:
-
-* deploy de aplicações;
-* criação de ambientes de desenvolvimento;
-* testes automatizados;
-* escalabilidade;
-* integração contínua.
-
-Neste artigo vamos explorar os principais conceitos do Docker utilizando exemplos práticos e comandos essenciais.
-
+cover:
+  image: images/artigos/docker/capa.webp
+  alt: "Dois contêineres de vidro sobre uma plataforma ligados por tubos a um cilindro de armazenamento separado."
 ---
+
+Vamos colocar uma página no ar no computador, criar uma imagem própria para o Apache e depois testar o que acontece com um arquivo quando trocamos o container que o escreveu. O laboratório usa nomes começando com `aula-` para que você possa reconhecer os recursos do exercício. Use um ambiente de desenvolvimento e rode os comandos na ordem em que aparecem.
 
 ## O que é Docker?
 
-Docker é uma plataforma de virtualização baseada em containers.
+Uma **imagem** reúne os arquivos, as dependências e as instruções necessárias para iniciar uma aplicação. Um **container** é uma instância criada a partir dela. Você pode iniciar vários containers da mesma imagem sem misturar o que cada um escreve na sua camada local.
 
-Os containers permitem executar aplicações em ambientes isolados, compartilhando o kernel do sistema operacional hospedeiro.
-
-Isso torna os containers muito mais leves do que máquinas virtuais tradicionais.
-
-### Docker e containers
-
-```mermaid
-flowchart LR
-    Host[Sistema Operacional]
-    Docker[Docker Engine]
-    C1[Container 1]
-    C2[Container 2]
-    C3[Container 3]
-
-    Host --> Docker
-    Docker --> C1
-    Docker --> C2
-    Docker --> C3
-```
-
----
+Em um host Linux, os containers Linux compartilham o kernel do host. Uma máquina virtual inicializa um sistema operacional com seu próprio kernel. No Docker Desktop para macOS e Windows, uma máquina virtual Linux fornece o ambiente onde os containers Linux rodam.
 
 ## Instalação do Docker
 
-### Debian/Ubuntu
+No Linux, siga o guia do Docker Engine para [Debian](https://docs.docker.com/engine/install/debian/) ou [Ubuntu](https://docs.docker.com/engine/install/ubuntu/). No macOS ou Windows, use o [Docker Desktop](https://docs.docker.com/desktop/). Mantenha o Docker iniciado e trabalhe em um terminal do host. Os comandos com `$PWD` e `read` nos exemplos usam Bash.
 
-```bash
-su
-apt-get update
-apt-get install curl
-curl -fsSL https://get.docker.com | bash
-```
-
-Documentação oficial:
-
-* [https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)
-
----
+{{< anchor "conferindo-a-versão-do-docker" >}}
 
 ## Testando a instalação
 
-Após instalar o Docker, podemos executar um container de teste.
-
-```bash
-docker container run -ti hello-world
-```
-
-Se tudo estiver correto, o Docker exibirá uma mensagem confirmando que o ambiente está funcionando.
-
----
-
-## Conferindo a versão do Docker
-
 ```bash
 docker version
+docker run --rm hello-world
 ```
 
----
+O primeiro comando deve mostrar as seções `Client` e `Server`. O segundo baixa e executa uma imagem de teste, imprime `Hello from Docker!` e remove o container após a saída. Se a seção `Server` não aparecer, confira se o Docker está iniciado e se sua conta tem acesso ao daemon.
 
 ## Containers
 
-Containers são ambientes isolados utilizados para execução de aplicações.
-
-Eles agrupam:
-
-* bibliotecas;
-* dependências;
-* aplicações;
-* arquivos de configuração.
-
-### Executando um container CentOS
+Comece com um terminal interativo em Alpine. A opção `-i` mantém a entrada aberta, `-t` cria um terminal e `--rm` remove o container depois de sair.
 
 ```bash
-docker container run -ti centos
+docker run --rm -it alpine:3.23 sh
 ```
 
-#### Explicando os parâmetros
-
-| Parâmetro | Função                       |
-| --------- | ---------------------------- |
-| `run`     | Cria e executa um container  |
-| `-t`      | Terminal interativo          |
-| `-i`      | Mantém entrada padrão aberta |
-
----
-
-## Acessando containers
-
-### Attach
-
-```bash
-docker container attach id-container
-```
-
-O comando `attach` permite acessar um container já em execução.
-
----
-
-### Exec
-
-```bash
-docker container exec -ti id-container ls /
-```
-
-O comando `exec` executa comandos dentro de um container já em execução.
-
----
+Dentro do container, rode `cat /etc/os-release` para confirmar que você está no Alpine e `exit` para voltar ao host.
 
 ## Containers em segundo plano
 
-### Executando Nginx
+Inicie o Nginx em segundo plano com `-d`. O mapeamento liga a porta `8080` do host à porta `80` do container. O endereço `127.0.0.1` deixa o teste acessível pelo próprio host. Se a porta `8080` já estiver em uso, escolha outra porta no host e ajuste o endereço nos próximos testes.
 
 ```bash
-docker container run -d nginx
+docker run -d --name aula-nginx \
+  -p 127.0.0.1:8080:80 nginx:alpine
+
+curl -fsS http://127.0.0.1:8080/
+docker logs --tail 10 aula-nginx
 ```
 
-O parâmetro `-d` executa o container em modo daemon (*background*).
+A resposta deve conter a página inicial do Nginx. O navegador fala com o endereço do host, e o Docker encaminha a requisição ao serviço na porta interna.
 
----
-
-## Fluxo básico do Docker
-
-```mermaid
-flowchart LR
-    Imagem[Imagem Docker]
-    Container[Container]
-    Aplicacao[Aplicacao em execucao]
-
-    Imagem --> Container
-    Container --> Aplicacao
-```
-
----
-
-## Listando containers
-
-### Containers ativos
+### Acessando e inspecionando o container
 
 ```bash
-docker container ls
+docker ps
+docker port aula-nginx
+docker inspect --format '{{.Config.Image}}' aula-nginx
+docker exec aula-nginx ls /usr/share/nginx/html
+docker top aula-nginx
+docker stats --no-stream aula-nginx
 ```
 
----
-
-### Todos os containers
+`docker exec` cria um processo dentro de um container que já está em execução. Para abrir um shell, use `docker exec -it aula-nginx sh` e saia com `exit`. `docker attach` conecta você à entrada e à saída do processo principal. Para praticar em um shell iniciado como processo principal, crie um container separado:
 
 ```bash
-docker container ls -a
+docker run -dit --name aula-terminal alpine:3.23 sh
+docker attach aula-terminal
 ```
 
----
+Pressione `Ctrl+P` seguido de `Ctrl+Q` para desconectar o terminal sem encerrar o shell. Use `docker ps` para conferir se `aula-terminal` segue ativo.
 
-## Inspecionando containers
+### Pause, pare e inicie
 
 ```bash
-docker container inspect id-container
+docker pause aula-nginx
+docker unpause aula-nginx
+docker stop aula-nginx
+docker ps -a --filter name=aula-nginx
+docker start aula-nginx
+curl -fsS http://127.0.0.1:8080/
 ```
 
----
+`pause` suspende os processos do container. `stop` pede o encerramento do processo principal e `start` inicia novamente o mesmo container com sua configuração. Use `restart` para juntar a parada e a partida. Se quiser limitar recursos no laboratório Linux, use `docker update --memory 128m --memory-swap 128m --cpus 0.5 aula-nginx` e confira os valores com `docker inspect`. O limite de CPU de `0.5` dá ao container o equivalente à metade de uma CPU, e o suporte a esses limites depende dos recursos do host.
 
-## Estatísticas do container
+## Volumes e bind mounts
+
+O volume nomeado guarda os dados fora da camada gravável do container. Crie um volume, escreva um arquivo nele com um container e leia o arquivo de outro.
 
 ```bash
-docker container stats id-container
+docker volume create aula-dados
+
+docker run --rm --mount type=volume,src=aula-dados,dst=/dados \
+  alpine:3.23 sh -c 'printf "%s\n" "salvo no volume" > /dados/nota.txt'
+
+docker run --rm --mount type=volume,src=aula-dados,dst=/dados,readonly \
+  alpine:3.23 cat /dados/nota.txt
+
+docker volume inspect aula-dados
 ```
 
----
+O segundo container deve imprimir `salvo no volume`. Ambos foram removidos depois que terminaram, e o volume continua existindo. A opção `readonly` é útil para a etapa que só precisa ler o arquivo.
 
-## Processos em execução
+Um **bind mount** conecta um caminho específico do host ao container. Use quando quiser editar os arquivos locais com seu editor. Crie o diretório antes de montar com `--mount`.
 
 ```bash
-docker container top id-container
+mkdir -p pagina-local
+printf '<h1>Minha pagina local</h1>\n' > pagina-local/index.html
+
+docker run --rm \
+  --mount "type=bind,src=$PWD/pagina-local,dst=/pagina,readonly" \
+  alpine:3.23 cat /pagina/index.html
 ```
 
----
+O resultado deve mostrar o HTML que você acabou de escrever. A pasta `pagina-local` pertence ao host. O volume `aula-dados` é gerenciado pelo Docker.
 
-## Pause e unpause
+{{< anchor "backup-de-volumes" >}}
 
-### Pausando container
+## Backup e restauração de um volume
+
+O volume deste exercício contém um único arquivo e nenhum container escreve nele durante a cópia. Crie o arquivo de backup em uma pasta do host.
 
 ```bash
-docker container pause id-container
+mkdir -p backup
+docker run --rm \
+  --mount type=volume,src=aula-dados,dst=/dados,readonly \
+  --mount "type=bind,src=$PWD/backup,dst=/backup" \
+  alpine:3.23 tar -czf /backup/aula-dados.tar.gz -C /dados .
+
+tar -tzf backup/aula-dados.tar.gz
 ```
 
----
-
-### Retornando execução
+Confira se a listagem mostra `./nota.txt`. Para verificar se o arquivo pode ser recuperado, restaure em um volume vazio e leia a nota de novo.
 
 ```bash
-docker container unpause id-container
+docker volume create aula-restaurado
+docker run --rm \
+  --mount type=volume,src=aula-restaurado,dst=/dados \
+  --mount "type=bind,src=$PWD/backup,dst=/backup,readonly" \
+  alpine:3.23 tar -xzf /backup/aula-dados.tar.gz -C /dados
+
+docker run --rm \
+  --mount type=volume,src=aula-restaurado,dst=/dados,readonly \
+  alpine:3.23 cat /dados/nota.txt
 ```
 
----
+Esse teste confirma que o backup recupera o arquivo do exercício. Para um banco em funcionamento, use o mecanismo de backup do banco ou siga o procedimento de cópia consistente indicado na documentação da aplicação.
 
-## Start, stop e restart
+{{< anchor "dockerfile-apache" >}}
+{{< anchor "build-da-imagem-apache" >}}
+{{< anchor "executando-apache" >}}
 
-### Parando container
+## Construa uma imagem com Apache
+
+Crie uma pasta `aula-apache`. Dentro dela, salve um arquivo `index.html` com `<h1>Apache no Docker</h1>` e um `Dockerfile` com as instruções abaixo. A imagem oficial `httpd:2.4` já configura o processo do Apache e o diretório de arquivos servidos.
+
+```dockerfile
+FROM httpd:2.4
+COPY index.html /usr/local/apache2/htdocs/index.html
+```
+
+Na mesma pasta, gere a imagem e abra a página na porta `8081` do host.
 
 ```bash
-docker container stop id-container
+docker build -t aula-apache:1.0 .
+docker image ls aula-apache
+docker image inspect --format '{{.Id}}' aula-apache:1.0
+docker run -d --name aula-apache -p 127.0.0.1:8081:80 aula-apache:1.0
+curl -fsS http://127.0.0.1:8081/
 ```
 
----
-
-### Iniciando container
-
-```bash
-docker container start id-container
-```
-
----
-
-### Reiniciando container
-
-```bash
-docker container restart id-container
-```
-
----
-
-## Removendo containers
-
-### Remoção simples
-
-```bash
-docker container rm id-container
-```
-
----
-
-### Remoção forçada
-
-```bash
-docker container rm -f id-container
-```
-
----
-
-## Limitação de recursos
-
-### Memória
-
-```bash
-docker container run -d -m 128M nginx
-```
-
----
-
-### CPU
-
-```bash
-docker container run -d -m 128M --cpus 0.5 nginx
-```
-
----
-
-### Atualizando memória
-
-```bash
-docker container update --memory 64M id-container
-```
-
----
-
-### Atualizando CPU
-
-```bash
-docker container update --cpus 0.2 id-container
-```
-
----
-
-## Volumes
-
-Volumes permitem persistir dados mesmo após remoção de containers.
-
-Sem volumes, dados armazenados no container são perdidos.
-
----
-
-## Criando volumes
-
-```bash
-docker volume create nome_volume
-```
-
----
-
-## Listando volumes
-
-```bash
-docker volume ls
-```
-
----
-
-## Inspecionando volumes
-
-```bash
-docker volume inspect nome_volume
-```
-
----
-
-## Bind mount
-
-```bash
-docker container run -ti \
---mount type=bind,src=documentos/projeto,dst=/projeto debian
-```
-
----
-
-## Volume mount
-
-```bash
-docker container run -ti \
---mount type=volume,src=nome_volume,dst=/projeto debian
-```
-
----
-
-## Persistência de dados
-
-```mermaid
-flowchart LR
-    Container[Container]
-    Volume[Volume]
-    Dados[Dados persistentes]
-
-    Container --> Volume
-    Volume --> Dados
-```
-
----
-
-## Imagens Docker
-
-Imagens funcionam como modelos para criação de containers.
-
-Uma imagem pode conter:
-
-* sistema base;
-* dependências;
-* bibliotecas;
-* aplicações.
-
----
-
-## Criando projeto Docker
-
-```bash
-mkdir projeto-docker
-cd projeto-docker
-nano Dockerfile
-```
-
----
-
-## Exemplo de Dockerfile
-
-```Dockerfile
-FROM debian
-
-LABEL app="nome_app"
-ENV Docker="nome_env"
-
-RUN apt-get update && \
-    apt-get install -y stress && \
-    apt-get clean
-
-CMD stress --cpu 1 --vm-bytes 64M --vm 1
-```
-
----
-
-## Build da imagem
-
-```bash
-docker image build -t nome_imagem:1.0 .
-```
-
----
-
-## Listando imagens
-
-```bash
-docker image ls
-```
-
----
-
-## Inspecionando imagens
-
-```bash
-docker image inspect id_image
-```
-
----
-
-## Removendo imagens
-
-### Remoção simples
-
-```bash
-docker image rm id_image
-```
-
----
-
-### Remoção forçada
-
-```bash
-docker image rm -f id_image
-```
-
----
-
-## Dockerfile Apache
-
-```Dockerfile
-FROM debian
-
-RUN apt-get update && \
-    apt-get install -y apache2 && \
-    apt-get clean
-
-EXPOSE 80
-
-CMD ["apachectl", "-D", "FOREGROUND"]
-```
-
----
-
-## Build da imagem Apache
-
-```bash
-docker image build -t meu_apache:1.0.0 .
-```
-
----
-
-## Executando Apache
-
-```bash
-docker container run -d -p 8080:80 meu_apache:1.0.0
-```
-
----
-
-## Mapeamento de portas
-
-```mermaid
-flowchart LR
-    Usuario[Usuario]
-    Porta8080[Porta 8080]
-    Container[Container Apache]
-    Porta80[Porta 80 interna]
-
-    Usuario --> Porta8080
-    Porta8080 --> Container
-    Container --> Porta80
-```
-
----
-
-## Testando Apache
-
-```bash
-curl localhost:8080
-```
-
----
+O ponto no `docker build` indica o contexto, que é a pasta na qual está o HTML. `COPY` incorpora o arquivo à imagem. Ao editar o HTML, faça outro build e recrie o container para usar a nova imagem. O resultado de `curl` deve incluir `Apache no Docker`.
 
 ## PostgreSQL com Docker
 
-### Executando PostgreSQL
+Para comparar com o exemplo do arquivo de texto, crie um volume para o PostgreSQL. Este laboratório usa a imagem `postgres:17`, cujo diretório de dados é `/var/lib/postgresql/data`. Vamos acessar o banco com `docker exec`, dentro do container. Execute estas linhas em Bash e informe uma senha exclusiva para o laboratório quando o terminal pedir.
 
 ```bash
-docker container run -d \
---name postgres \
--e POSTGRES_PASSWORD=123456 \
--p 5432:5432 \
-postgres
+docker volume create aula-pg-dados
+read -r -s -p "Senha do banco do laboratório: " POSTGRES_PASSWORD
 ```
 
----
-
-### Acessando PostgreSQL
+Depois de digitar a senha, exporte a variável e inicie o container.
 
 ```bash
-docker container exec -ti postgres bash
+export POSTGRES_PASSWORD
+docker run -d --name aula-postgres \
+  --env POSTGRES_PASSWORD \
+  --mount type=volume,src=aula-pg-dados,dst=/var/lib/postgresql/data \
+  postgres:17
+
+unset POSTGRES_PASSWORD
 ```
 
----
-
-### Entrando no banco
+Rode `docker exec aula-postgres pg_isready -h 127.0.0.1 -U postgres`. Se o banco ainda estiver iniciando, espere e repita até ver `accepting connections`. Depois crie a tabela e faça a consulta.
 
 ```bash
-psql -U postgres
+docker exec aula-postgres psql -v ON_ERROR_STOP=1 -U postgres -d postgres \
+  -c 'CREATE TABLE presencas (nome text PRIMARY KEY);' \
+  -c "INSERT INTO presencas VALUES ('Lia');" \
+  -c 'SELECT nome FROM presencas;'
+
+mkdir -p backup
+docker exec aula-postgres pg_dump -U postgres -d postgres \
+  > backup/aula-postgres.sql
 ```
 
----
+A consulta imprime `Lia`. O dump SQL é um backup lógico das tabelas e dados do banco `postgres`. Se você tiver entrado na pasta `aula-apache` para o build, volte à pasta em que quer guardar a pasta `backup` antes de executar os comandos de backup.
 
-## Docker Hub
+## Docker Hub e registry local
 
-Docker Hub é um repositório online de imagens.
-
----
-
-## Login Docker Hub
+A tag `aula-apache:1.0` identifica a imagem localmente. Se quiser enviá-la a um repositório **seu** no Docker Hub, crie um repositório, autentique-se com `docker login` e troque `usuario` pelo seu namespace.
 
 ```bash
-docker login
+docker tag aula-apache:1.0 usuario/aula-apache:1.0
+docker push usuario/aula-apache:1.0
 ```
 
----
-
-## Tag da imagem
+Para praticar o mesmo fluxo na própria máquina, inicie um registry local e use o endereço dele na tag.
 
 ```bash
-docker image tag id_image usuario/meu_apache:1.0.0
+docker run -d --name aula-registry -p 127.0.0.1:5000:5000 registry:3
+docker tag aula-apache:1.0 localhost:5000/aula-apache:1.0
+docker push localhost:5000/aula-apache:1.0
+docker pull localhost:5000/aula-apache:1.0
 ```
 
----
-
-## Enviando imagem
-
-```bash
-docker push usuario/meu_apache:1.0.0
-```
-
----
-
-## Registry local
-
-### Executando registry
-
-```bash
-docker container run -d \
--p 5000:5000 \
---restart=always \
---name registry \
-registry:2
-```
-
----
-
-## Criando tag local
-
-```bash
-docker image tag imagem localhost:5000/minha_imagem
-```
-
----
-
-## Enviando imagem local
-
-```bash
-docker push localhost:5000/minha_imagem
-```
-
----
-
-## Backup de volumes
-
-### Criando diretório
-
-```bash
-mkdir /opt/backup
-```
-
----
-
-### Criando backup
-
-```bash
-docker container run -ti \
---mount type=volume,src=dbdados,dst=/data \
---mount type=bind,src=/opt/backup/,dst=/backup \
-debian tar -cvf /backup/bkp-banco.tar /data
-```
-
----
+Nesse exemplo, o registry recebe conexões na interface local. A tag começa com `localhost:5000/` para indicar a qual registry o Docker deve enviar a imagem.
 
 ## Removendo recursos não utilizados
 
-### Containers parados
+Ao terminar, pare os containers que você criou e remova somente os que já pode dispensar. Se pulou alguma etapa, retire da lista o nome do container correspondente. Confira o backup antes de decidir se quer apagar os volumes.
 
 ```bash
-docker container prune
+docker stop aula-nginx aula-terminal aula-apache aula-postgres aula-registry
+docker rm -v aula-nginx aula-terminal aula-apache aula-postgres aula-registry
+docker volume ls --filter name=aula-
+docker system df
 ```
 
----
+Em `docker rm -v`, o Docker remove os volumes anônimos associados aos containers indicados. Os volumes nomeados, como `aula-pg-dados`, continuam no daemon. Quando puder descartar os dados deste exercício, use `docker volume rm aula-dados aula-restaurado aula-pg-dados`. Para remover as imagens que você criou e etiquetou, confira as tags com `docker image ls` e remova cada uma com `docker image rm TAG`.
 
-### Imagens não utilizadas
+Comandos como `docker system prune` e `docker volume prune` avaliam recursos no daemon inteiro. Podem alcançar recursos parados ou volumes de outros projetos, conforme o comando e as opções. Os nomes do exercício permitem limpar o laboratório sem depender desses comandos gerais.
 
-```bash
-docker image prune
-```
+{{< anchor "referências" >}}
 
----
+## Para continuar
 
-### Volumes não utilizados
-
-```bash
-docker volume prune
-```
-
----
-
-### Limpeza geral
-
-```bash
-docker system prune
-```
-
----
-
-## Vantagens do Docker
-
-Docker trouxe diversas vantagens para desenvolvimento moderno.
-
-| Vantagem       | Descrição                        |
-| -------------- | -------------------------------- |
-| Portabilidade  | Funciona em diferentes ambientes |
-| Isolamento     | Containers independentes         |
-| Escalabilidade | Fácil replicação                 |
-| Deploy rápido  | Inicialização rápida             |
-| Padronização   | Ambientes consistentes           |
-| DevOps         | Integração contínua facilitada   |
-
----
-
-## Docker vs máquinas virtuais
-
-| Docker                | Máquina Virtual              |
-| --------------------- | ---------------------------- |
-| Compartilha kernel    | Sistema operacional completo |
-| Mais leve             | Mais pesada                  |
-| Inicialização rápida  | Inicialização lenta          |
-| Menor consumo         | Maior consumo                |
-| Escalabilidade rápida | Mais isolamento              |
-
----
-
-## Quando utilizar Docker?
-
-Docker é muito utilizado para:
-
-* desenvolvimento local;
-* microsserviços;
-* CI/CD;
-* ambientes de testes;
-* aplicações em nuvem;
-* automação de deploy.
-
----
-
-## Conclusão
-
-Docker se tornou uma das ferramentas mais importantes da computação moderna.
-
-Através dos containers, é possível criar ambientes leves, isolados e portáveis para desenvolvimento e deploy de aplicações.
-
-Além de facilitar testes e distribuição de software, Docker também contribui para automação, escalabilidade e integração entre equipes.
-
-Compreender conceitos como containers, imagens, volumes e Dockerfiles é essencial para trabalhar com DevOps, cloud computing e infraestrutura moderna.
-
----
-
-## Referências
-
-* [https://docs.docker.com/](https://docs.docker.com/)
-* [https://hub.docker.com/](https://hub.docker.com/)
-* [https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)
+- [Documentação do Docker Engine](https://docs.docker.com/engine/)
+- [Volumes, backup e restauração no Docker](https://docs.docker.com/engine/storage/volumes/)
+- [Referência de publicação de portas](https://docs.docker.com/engine/network/port-publishing/)
+- [Imagem oficial do PostgreSQL](https://hub.docker.com/_/postgres)
+- [Servidor Apache em uma VM Debian](/tutorials/apache/)
