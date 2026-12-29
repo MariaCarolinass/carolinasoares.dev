@@ -1,220 +1,51 @@
 ---
 temas: ["internet-e-sociedade"]
 date: 2022-03-28T00:53:15-03:00
-lastmod: 2026-05-12
+lastmod: 2026-12-29
 showToc: true
 tags: ["internet", "liberdade de expressão", "governança da internet", "desinformação"]
 title: "Os limites da liberdade de expressão na internet"
 type: "post"
-------------
-
-A internet revolucionou a forma como pessoas compartilham ideias, opiniões e informações.
-
-Com poucos cliques, qualquer indivíduo consegue publicar conteúdos, participar de debates e alcançar milhares de pessoas em diferentes partes do mundo.
-
-Esse cenário ampliou significativamente a liberdade de expressão no ambiente digital e fortaleceu novas formas de participação social.
-
-Entretanto, o mesmo espaço que favorece a democratização da informação também pode ser utilizado para disseminação de desinformação, discursos de ódio e manipulação social.
-
-O debate sobre os limites da liberdade na internet tornou-se um dos principais desafios contemporâneos da governança digital.
-
+description: "Um caso hipotético de moderação ajuda a discutir liberdade de expressão, privacidade e responsabilidade de plataformas no Brasil."
+cover:
+  image: images/artigos/minitopicoprincipioliberdade/capa.webp
+  alt: "Dois balões de fala sobrepostos acima de uma balança, em azul e coral."
 ---
 
-## Governança da internet e direitos humanos
+Uma pessoa publica uma crítica à prefeitura em uma rede social e anexa um documento que mostra seu argumento. A imagem também expõe o telefone pessoal de alguém que não fazia parte da discussão. Quando a publicação é denunciada, a plataforma precisa decidir como tratar a crítica e a exposição do telefone.
 
-A governança da internet envolve princípios, normas e processos relacionados ao funcionamento da rede e à participação de diferentes setores da sociedade.
+Esse caso hipotético ajuda a separar as perguntas do debate sobre liberdade de expressão na internet. Quais regras a plataforma aplica? O que explica a decisão? Como quem publicou ou foi afetado pode contestá-la?
 
-Em 2014, a Declaração Multissetorial do NETmundial destacou princípios importantes relacionados aos direitos humanos e aos valores compartilhados pelos usuários da internet.
+## Quem toma a decisão?
 
-Entre esses princípios está a liberdade de expressão.
+A pessoa que publica escolhe o que compartilhar. A plataforma pode aplicar seus termos de uso e regras de comunidade. As autoridades públicas, dentro de suas atribuições, podem fiscalizar, interpretar a lei ou emitir ordens judiciais. Uma mesma publicação pode passar por essas instâncias em momentos diferentes.
 
-### Liberdade de expressão na rede
+No caso da prefeitura, crítica a uma decisão pública e exposição de um telefone pessoal suscitam questões distintas. A avaliação depende do conteúdo, do contexto e da regra invocada. Se a plataforma considerar que o documento expõe indevidamente o telefone, poderia orientar a pessoa a republicar a crítica com o dado ocultado, conforme suas regras e as opções disponíveis. Essa solução depende de distinguir o motivo da intervenção e de explicá-lo.
 
-A liberdade de expressão garante que pessoas possam:
+### O que torna a moderação responsável?
 
-* opinar;
-* compartilhar ideias;
-* publicar informações;
-* participar de debates públicos;
-* exercer participação política e social.
+- Indicar qual regra foi aplicada e qual parte da publicação motivou a decisão.
+- Informar a medida adotada e permitir que a pessoa entenda o que pode fazer a seguir.
+- Oferecer um caminho de contestação e corrigir decisões quando houver erro.
 
-### Relação entre internet e liberdade de expressão
-
-```mermaid
-flowchart LR
-    Internet[Internet]
-    Liberdade[Liberdade de expressão]
-    Participacao[Participação social]
-    Democracia[Democracia digital]
-
-    Internet --> Liberdade
-    Liberdade --> Participacao
-    Participacao --> Democracia
-```
-
-A internet ampliou a possibilidade de comunicação global e fortaleceu movimentos sociais, produção independente de conteúdo e acesso à informação.
-
----
-
-## O lado problemático da liberdade irrestrita
-
-Embora a liberdade de expressão seja um direito fundamental, sua utilização no ambiente digital também levanta questões importantes.
-
-O anonimato, a velocidade de disseminação de conteúdo e o alcance das redes sociais criaram um ambiente propício para abusos.
-
-Entre os principais problemas estão:
-
-* discursos de ódio;
-* assédio virtual;
-* perseguições;
-* desinformação;
-* propagação de notícias falsas;
-* manipulação política;
-* extremismo digital.
-
-### Fluxo de disseminação de desinformação
-
-```mermaid
-flowchart LR
-    Usuario[Usuário]
-    Rede[Redes Sociais]
-    Compartilhamento[Compartilhamento em massa]
-    Desinformacao[Desinformação]
-    Impactos[Impactos sociais]
-
-    Usuario --> Rede
-    Rede --> Compartilhamento
-    Compartilhamento --> Desinformacao
-    Desinformacao --> Impactos
-```
-
-Em muitos casos, conteúdos falsos se espalham rapidamente antes mesmo de serem verificados.
-
----
-
-## Desinformação e redes sociais
-
-As redes sociais transformaram profundamente a circulação de informações.
-
-Plataformas digitais utilizam algoritmos que priorizam conteúdos com maior engajamento, independentemente de sua veracidade.
-
-Isso favorece:
-
-* polarização;
-* viralização de notícias falsas;
-* manipulação de opinião pública;
-* campanhas de desinformação.
-
-Além disso, conteúdos sensacionalistas costumam gerar maior alcance e compartilhamento.
-
----
-
-## Liberdade e privacidade digital
-
-Outro ponto importante envolve coleta de dados e vigilância digital.
-
-Relatórios internacionais sobre liberdade na internet apontam crescimento de práticas relacionadas a:
-
-* monitoramento de usuários;
-* coleta de dados sensíveis;
-* publicidade direcionada;
-* manipulação comportamental;
-* rastreamento digital.
-
-### Relação entre plataformas e dados pessoais
-
-```mermaid
-flowchart TD
-    Usuarios[Usuários]
-    Plataformas[Plataformas Digitais]
-    Dados[Coleta de Dados]
-    Algoritmos[Algoritmos]
-    Publicidade[Publicidade Direcionada]
-
-    Usuarios --> Plataformas
-    Plataformas --> Dados
-    Dados --> Algoritmos
-    Algoritmos --> Publicidade
-```
-
-Esse cenário levanta discussões importantes sobre privacidade, ética e responsabilidade das plataformas digitais.
-
----
+Esses pontos importam também quando o problema envolve desinformação. Uma alegação sem fonte, uma sátira e uma publicação enganosa podem se parecer fora de contexto. Antes de compartilhar, vale conferir a origem, a data e se o texto sustenta o que a chamada afirma. Para quem modera, vale registrar o contexto que justificou a medida.
 
 ## O contexto brasileiro
 
-No Brasil, o debate sobre desinformação ganhou destaque principalmente durante o período eleitoral de 2018.
+O [Marco Civil da Internet](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm) estabelece princípios, direitos e deveres para o uso da internet no Brasil. O artigo 19 entrou no debate sobre **quando um provedor pode ser responsabilizado civilmente** por conteúdo publicado por terceiros. Em junho de 2025, o STF considerou o dispositivo parcialmente inconstitucional. Em junho de 2026, ao julgar embargos, o Tribunal aperfeiçoou os parâmetros da tese. [Leia a tese consolidada publicada pelo STF](https://noticias.stf.jus.br/wp-content/uploads/2026/06/MCI_tese.pdf).
 
-As campanhas políticas foram fortemente impactadas pela circulação de conteúdos falsos em redes sociais e aplicativos de mensagens.
+A discussão sobre responsabilidade civil trata das consequências jurídicas para o provedor. A moderação cotidiana também envolve perguntas sobre regras de uso, canais de denúncia, explicação das decisões e tratamento de contestações. No caso hipotético da abertura, saber quem agiu e com base em qual regra ajuda a entender onde questionar a medida.
 
-Além disso, jornalistas independentes, pesquisadores e ativistas que buscavam combater desinformação enfrentaram:
+## Governança da internet e direitos humanos
 
-* ataques virtuais;
-* perseguições;
-* campanhas de difamação;
-* ameaças.
+A [Declaração Multissetorial do NETmundial de 2014](https://cgi.br/noticia/notas/documento-final-do-netmundial/) insere a liberdade de expressão e outros direitos humanos no debate sobre governança da internet. A ideia de participação multissetorial ajuda a pensar quem deve estar na conversa quando as regras são definidas ou revisadas. Governo, empresas, sociedade civil e comunidade técnica trazem experiências e responsabilidades diferentes.
 
-Esse contexto demonstra como a liberdade de expressão pode ser utilizada tanto para fortalecimento democrático quanto para amplificação de violência digital.
+Ao voltar à crítica sobre a prefeitura, três perguntas ajudam a avaliar a decisão. A pessoa consegue continuar a discussão pública? A intervenção protege a pessoa cujo telefone foi exposto? Quem discordar tem informações e um meio de pedir revisão? Respostas a essas perguntas tornam a moderação mais compreensível para quem é afetado por ela.
 
----
+## Para continuar
 
-## Os desafios da moderação de conteúdo
-
-Um dos maiores desafios atuais é encontrar equilíbrio entre:
-
-* liberdade de expressão;
-* combate à desinformação;
-* proteção de direitos fundamentais.
-
-As plataformas digitais enfrentam dificuldades relacionadas à moderação de conteúdo, especialmente devido à escala global da internet.
-
-### Dilemas da moderação
-
-```mermaid
-mindmap
-  root((Moderação de Conteúdo))
-    Liberdade
-    Segurança
-    Desinformação
-    Privacidade
-    Direitos Humanos
-    Algoritmos
-```
-
-A ausência de regulação pode favorecer abusos, enquanto regulações excessivas podem gerar censura e limitação de direitos.
-
----
-
-## Educação digital e pensamento crítico
-
-Além de políticas públicas e mecanismos de moderação, a educação digital possui papel fundamental no enfrentamento da desinformação.
-
-Usuários precisam desenvolver:
-
-* pensamento crítico;
-* alfabetização midiática;
-* capacidade de verificar informações;
-* consciência sobre privacidade digital.
-
-Uma sociedade digitalmente consciente tende a ser menos vulnerável à manipulação informacional.
-
----
-
-## Conclusão
-
-A liberdade de expressão é um direito fundamental e um dos pilares da internet aberta.
-
-Entretanto, o ambiente digital também potencializa problemas relacionados à desinformação, discursos de ódio e manipulação social.
-
-O grande desafio contemporâneo está em equilibrar liberdade, responsabilidade e proteção de direitos sem comprometer princípios democráticos.
-
-Construir uma internet mais saudável exige participação coletiva, educação digital, transparência das plataformas e fortalecimento da cidadania digital.
-
----
-
-## Referências
-
-* [https://netmundial.br/](https://netmundial.br/)
-* [https://freedomhouse.org/report/freedom-net](https://freedomhouse.org/report/freedom-net)
-* [https://www.poder360.com.br/tecnologia/liberdade-na-internet-cai-globalmente-aponta-relatorio/](https://www.poder360.com.br/tecnologia/liberdade-na-internet-cai-globalmente-aponta-relatorio/)
-* [https://www.cgi.br/](https://www.cgi.br/)
+- [Marco Civil da Internet no Planalto](https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm)
+- [STF sobre o julgamento de embargos em junho de 2026](https://noticias.stf.jus.br/postsnoticias/plataformas-terao-60-dias-para-implementar-medidas-estruturais-decide-stf)
+- [Tese consolidada do STF sobre o Marco Civil](https://noticias.stf.jus.br/wp-content/uploads/2026/06/MCI_tese.pdf)
+- [Declaração Multissetorial do NETmundial](https://cgi.br/noticia/notas/documento-final-do-netmundial/)
+- [Freedom on the Net, série de relatórios da Freedom House](https://freedomhouse.org/report/freedom-net)

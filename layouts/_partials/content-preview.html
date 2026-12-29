@@ -1,7 +1,18 @@
 {{- if not .Params.hidePreviewImage -}}
-    {{- with findRESubmatch `<img\b[^>]*\ssrc="([^"]+)"` .Content 1 -}}
+    {{- $preview := .Params.previewImage -}}
+    {{- if not $preview -}}
+        {{- with .Param "cover.image" -}}
+            {{- $preview = . | relURL -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if not $preview -}}
+        {{- with findRESubmatch `<img\b[^>]*\ssrc="([^"]+)"` .Content 1 -}}
+            {{- $preview = htmlUnescape (index (index . 0) 1) -}}
+        {{- end -}}
+    {{- end -}}
+    {{- with $preview -}}
         {{- $pageURL := urls.Parse $.Permalink -}}
-        {{- $source := urls.Parse (htmlUnescape (index (index . 0) 1)) -}}
+        {{- $source := urls.Parse . -}}
         {{- $imageURL := $pageURL.ResolveReference $source -}}
         {{- $src := $imageURL.String -}}
         {{- if eq $pageURL.Host $imageURL.Host -}}

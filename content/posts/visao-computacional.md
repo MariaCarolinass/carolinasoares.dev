@@ -2,429 +2,106 @@
 temas: ["ia-e-visao-computacional"]
 
 date: 2025-05-12
-lastmod: 2025-05-12
+lastmod: 2026-12-29
 showToc: true
 tags: ["Python", "YOLO", "visão computacional", "machine learning", "OpenCV"]
 title: "Visão computacional com YOLO: detecção de objetos em tempo real"
-description: "Entenda como funciona visão computacional, detecção de objetos e modelos YOLO utilizando Python."
+description: "Do Urban Disaster Monitor às métricas: veja como um detector YOLO localiza pessoas e animais em imagens de desastres."
 type: "post"
 ---
 
 {{< anchor "visão-computacional-com-yolo-detecção-de-objetos-em-tempo-real" >}}
 
-A visão computacional é uma área da inteligência artificial focada em permitir que computadores interpretem imagens e vídeos.
+Numa imagem de uma inundação, dizer que há pessoas na cena só responde a uma parte da pergunta. Onde elas estão? O detector consegue distinguir um civil de um socorrista? Foi com questões como essas que desenvolvi o [Urban Disaster Monitor](https://github.com/MariaCarolinass/urban-disaster-monitor), um projeto de visão computacional para detectar civis, socorristas e animais em imagens de desastres.
 
-Atualmente, aplicações de visão computacional estão presentes em:
+![Monitoramento urbano com visão computacional no Urban Disaster Monitor](/images/artigos/visao-computacional/urban-disaster-monitor.webp "Fonte: https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/eed582379dcf603b4175812bd04c64bc4567bf35/static/images/capa1.webp")
 
-* carros autônomos;
-* monitoramento urbano;
-* segurança;
-* reconhecimento facial;
-* medicina;
-* drones;
-* análise de trânsito;
-* cidades inteligentes.
-
-Nos últimos anos, modelos de detecção de objetos evoluíram bastante, principalmente com arquiteturas como YOLO (*You Only Look Once*), que se tornaram populares por sua velocidade e eficiência.
-
-Neste artigo vamos entender:
-
-* o que é visão computacional;
-* como funciona detecção de objetos;
-* conceitos do YOLO;
-* pipelines de processamento;
-* aplicações práticas.
-
----
-
-## O que é visão computacional?
-
-Visão computacional é o campo responsável por permitir que sistemas interpretem informações visuais.
-
-Esses sistemas podem:
-
-* identificar objetos;
-* segmentar imagens;
-* reconhecer padrões;
-* detectar movimento;
-* analisar vídeos;
-* rastrear elementos.
-
----
-
-## Como computadores enxergam imagens?
-
-Imagens digitais são compostas por matrizes de pixels.
-
-Cada pixel armazena informações de cor.
-
-### Representação simplificada
-
-```mermaid
-flowchart LR
-    Imagem[Imagem]
-    Pixels[Matriz de Pixels]
-    Modelo[Modelo IA]
-    Resultado[Resultado]
-
-    Imagem --> Pixels
-    Pixels --> Modelo
-    Modelo --> Resultado
-```
-
----
+A imagem do projeto ajuda a percorrer o problema inteiro: da leitura dos pixels à avaliação das detecções. Vou usar esse cenário para explicar o que o YOLO retorna, como preparar os exemplos de treinamento e o que medir antes de chamar um sistema de tempo real.
 
 ## O que é detecção de objetos?
 
-Detecção de objetos é a tarefa de localizar e identificar elementos dentro de imagens ou vídeos.
+Uma imagem digital é uma matriz de pixels. Em uma imagem colorida, cada posição armazena valores dos canais de cor. O modelo recebe essa representação numérica e tenta encontrar padrões que ajudem a identificar os objetos da cena.
 
-O modelo precisa:
+| Tarefa | O que ela responde na cena de inundação |
+| --- | --- |
+| Classificação de imagem | Há pessoas na imagem? |
+| Detecção de objetos | Onde está cada pessoa e a qual classe ela pertence? |
+| Segmentação | Quais pixels fazem parte de cada objeto ou região? |
 
-1. identificar o objeto;
-2. classificar o objeto;
-3. localizar sua posição.
+### Como funciona a detecção?
 
----
-
-## Diferença entre classificação e detecção
-
-| Técnica       | Objetivo                           |
-| ------------- | ---------------------------------- |
-| Classificação | Identificar o que existe na imagem |
-| Detecção      | Identificar e localizar objetos    |
-| Segmentação   | Delimitar regiões específicas      |
-
----
-
-## Como funciona a detecção?
-
-Modelos de detecção normalmente retornam:
-
-* classe do objeto;
-* confiança;
-* coordenadas.
-
-### Exemplo
+Uma detecção costuma trazer uma **classe**, uma **caixa delimitadora** e um **escore de confiança**. A caixa pode ser representada pelas coordenadas de dois cantos opostos. Neste exemplo ilustrativo, a caixa delimita a região em que o modelo prevê um socorrista:
 
 ```text
-Objeto: carro
-Confianca: 97%
-Posicao: x=120 y=200
+Classe prevista: socorrista
+Caixa em pixels (x_min, y_min, x_max, y_max): (120, 80, 208, 260)
+Confiança: 0,82
 ```
 
-Além disso, o modelo desenha caixas ao redor dos elementos detectados.
-
-Essas caixas são chamadas de *bounding boxes*.
-
----
+Esse escore ajuda a filtrar previsões, mas, sozinho, não informa a taxa de acerto do detector. Se a água encobre parte da pessoa ou se o equipamento de resgate é pouco visível, a classe pode estar errada mesmo com uma caixa bem posicionada.
 
 ## O que é YOLO?
 
-YOLO (*You Only Look Once*) é uma família de modelos de detecção de objetos em tempo real.
+YOLO (*You Only Look Once*) é uma família de detectores que produz previsões para uma imagem em uma passagem pela rede. A combinação de localização e classificação nessa inferência ajuda a explicar por que a abordagem é usada em aplicações com câmeras, drones e vídeo. Versões como YOLOv3, YOLOv5, YOLOv7 e YOLOv8 fazem parte dessa evolução. Para escolher uma versão ou variante, vale comparar resultados na tarefa e no equipamento que você pretende usar.
 
-A principal proposta do YOLO é realizar detecção utilizando apenas uma passagem pela rede neural.
+### Pipeline de visão computacional
 
-Isso torna o modelo extremamente rápido em comparação com abordagens mais antigas.
-
-### Pipeline simplificado do YOLO
+No Urban Disaster Monitor, a imagem entra no fluxo como um arquivo ou quadro de vídeo. Depois da leitura, ela passa pelo pré-processamento esperado pelo modelo. A inferência produz as caixas, classes e escores que podem ser exibidos na interface.
 
 ```mermaid
 flowchart LR
-    Imagem[Imagem]
-    Rede[YOLO]
-    Bounding[Bounding Boxes]
-    Classes[Classes Detectadas]
-
-    Imagem --> Rede
-    Rede --> Bounding
-    Rede --> Classes
+    Imagem[Imagem ou quadro] --> Preparo[Pré-processamento]
+    Preparo --> Modelo[Detector YOLO]
+    Modelo --> Deteccoes[Caixas, classes e escores]
+    Deteccoes --> Interface[Visualização]
 ```
 
----
+### OpenCV e Python
 
-## Bounding boxes
-
-Bounding boxes são caixas utilizadas para marcar objetos detectados.
-
-### Exemplo conceitual
-
-```text
-+-------------------+
-|       carro       |
-+-------------------+
-```
-
-O modelo retorna coordenadas indicando onde o objeto está localizado.
-
----
-
-## Por que YOLO ficou popular?
-
-YOLO ganhou destaque principalmente por:
-
-* velocidade;
-* eficiência;
-* capacidade de tempo real;
-* boa precisão;
-* facilidade de integração.
-
-Isso permitiu aplicações em:
-
-* câmeras;
-* drones;
-* trânsito;
-* monitoramento;
-* edge computing.
-
----
-
-## Evolução das versões do YOLO
-
-A arquitetura YOLO passou por várias evoluções.
-
-| Versão | Característica                |
-| ------ | ----------------------------- |
-| YOLOv3 | Popularização do modelo       |
-| YOLOv5 | Facilidade de uso             |
-| YOLOv7 | Melhorias de desempenho       |
-| YOLOv8 | Integração moderna e flexível |
-
----
-
-## Visão computacional em monitoramento urbano
-
-Uma aplicação interessante para YOLO é o monitoramento urbano.
-
-Modelos podem ser utilizados para detectar:
-
-* veículos;
-* enchentes;
-* movimentação;
-* objetos;
-* riscos urbanos.
-
-Projetos experimentais ajudam bastante no aprendizado de:
-
-* processamento de imagens;
-* machine learning;
-* integração de sistemas;
-* pipelines de dados.
-
-Um exemplo é o projeto experimental:
-
-* [Urban Disaster Monitor](https://github.com/MariaCarolinass/urban-disaster-monitor)
-
-que explora conceitos relacionados a monitoramento urbano, processamento de dados e integração de sistemas.
-
----
-
-## Exemplo visual de monitoramento
-
-A imagem abaixo faz parte do projeto **Urban Disaster Monitor** e representa um cenário de monitoramento urbano.
-
-![Monitoramento urbano com visão computacional](/images/artigos/visao-computacional/urban-disaster-monitor.webp "Fonte: https://raw.githubusercontent.com/MariaCarolinass/urban-disaster-monitor/eed582379dcf603b4175812bd04c64bc4567bf35/static/images/capa1.webp")
-
-Nesse tipo de aplicação, modelos de visão computacional podem ser utilizados para:
-
-* detectar objetos;
-* analisar movimentação;
-* identificar padrões;
-* auxiliar monitoramento em tempo real.
-
----
-
-## Pipeline de visão computacional
-
-Sistemas de visão computacional normalmente possuem múltiplas etapas.
-
-```mermaid
-flowchart TD
-    Camera[Camera ou Dataset]
-    Preprocessamento[Pre-processamento]
-    Modelo[YOLO]
-    Deteccao[Deteccao]
-    Dashboard[Visualizacao]
-
-    Camera --> Preprocessamento
-    Preprocessamento --> Modelo
-    Modelo --> Deteccao
-    Deteccao --> Dashboard
-```
-
----
-
-## OpenCV e Python
-
-OpenCV é uma das bibliotecas mais utilizadas em visão computacional.
-
-Ela permite:
-
-* leitura de imagens;
-* captura de vídeo;
-* processamento;
-* filtros;
-* integração com modelos.
-
----
-
-## Exemplo simples com OpenCV
+O OpenCV ajuda a ler imagens, capturar vídeo e preparar os quadros. Neste exemplo, o código só abre a imagem. O detector entra na etapa seguinte.
 
 ```python
 import cv2
 
-imagem = cv2.imread("imagem.jpg")
+imagem = cv2.imread("inundacao.jpg")
+if imagem is None:
+    raise FileNotFoundError("Não foi possível abrir inundacao.jpg")
 
-cv2.imshow("Imagem", imagem)
-cv2.waitKey(0)
+print(imagem.shape)
 ```
 
----
-
-## Pré-processamento de imagens
-
-Antes da inferência, normalmente é necessário tratar as imagens.
-
-### Etapas comuns
-
-* redimensionamento;
-* normalização;
-* remoção de ruído;
-* conversão de cores.
-
----
+Coloque uma imagem de teste chamada `inundacao.jpg` no mesmo diretório do script. A saída informa altura, largura e quantidade de canais. Para a inferência, redimensionamento, normalização e conversão de cores dependem do modelo escolhido e da biblioteca que executa a previsão.
 
 ## Dataset e treinamento
 
-Modelos supervisionados precisam de datasets anotados.
+Para ensinar o detector a distinguir civis de socorristas, são necessárias imagens anotadas nas duas classes. Em detecção supervisionada, cada objeto de interesse recebe uma caixa e um rótulo. A classificação é mais difícil quando a roupa, o equipamento ou parte do corpo está encoberta. Nesses casos, critérios de anotação consistentes são tão importantes quanto a quantidade de imagens.
 
-As anotações geralmente incluem:
-
-* classe;
-* posição;
-* bounding box.
-
----
-
-## Fluxo de treinamento
-
-```mermaid
-flowchart LR
-    Dataset[Dataset]
-    Anotacoes[Anotacoes]
-    Treinamento[Treinamento]
-    Modelo[Modelo Treinado]
-
-    Dataset --> Anotacoes
-    Anotacoes --> Treinamento
-    Treinamento --> Modelo
-```
-
----
+Antes de treinar, separe imagens para treino, validação e teste. Em vídeo, evite distribuir quadros da mesma sequência entre essas partes. Cenas quase idênticas na avaliação dão uma ideia otimista demais de como o detector se sai em uma inundação diferente.
 
 ## Métricas importantes
 
-Em visão computacional, algumas métricas são bastante utilizadas.
+| Métrica | Como interpretar na cena de inundação |
+| --- | --- |
+| Precisão | Entre as detecções feitas, quantas correspondem a objetos da classe esperada? |
+| Recall | Entre os objetos anotados, quantos o detector encontrou? |
+| mAP | Como o detector combina precisão e recall considerando as classes e os critérios de sobreposição escolhidos? |
+| Latência e FPS | Quanto tempo leva para obter uma detecção e quantos quadros o sistema processa por segundo? |
 
-| Métrica   | Objetivo                        |
-| --------- | ------------------------------- |
-| Precision | Quantidade de acertos           |
-| Recall    | Capacidade de encontrar objetos |
-| mAP       | Qualidade geral do detector     |
-| FPS       | Velocidade de processamento     |
+Em uma revisão de resultados, procure os erros por classe. Confundir um civil com um socorrista é diferente de deixar a pessoa passar sem detecção. Ajustar o limiar de confiança muda essa relação: limiares mais baixos podem recuperar detecções, mas também trazer mais alarmes falsos.
 
----
+### Tempo real e desempenho
 
-## Tempo real e desempenho
+Meça a latência do fluxo inteiro no dispositivo de destino, da leitura do quadro até a exibição do resultado. CPU, GPU, resolução da entrada e tamanho do modelo afetarão essa medida. Um detector rápido no laboratório pode se comportar de outro jeito em vídeo com reflexos, pouca luz ou pessoas parcialmente encobertas.
 
-Aplicações de monitoramento frequentemente precisam processar vídeo em tempo real.
+Se quiser acompanhar como levei essas perguntas à prática, no [relato da Python Brasil 2026](/posts/como-foi-palestrar-na-python-brasil-2026/) mostro o caminho da pesquisa até a apresentação e reúno os links para código, dados e slides.
 
-Isso exige atenção para:
+{{< anchor "referências" >}}
 
-* desempenho;
-* uso de GPU;
-* otimização;
-* latência.
+## Para continuar
 
----
-
-## CPU vs GPU
-
-| CPU                      | GPU                                 |
-| ------------------------ | ----------------------------------- |
-| Processamento geral      | Processamento paralelo              |
-| Mais lenta para IA       | Muito melhor para deep learning     |
-| Boa para tarefas simples | Ideal para treinamento e inferência |
-
----
-
-## Desafios em visão computacional
-
-Projetos de visão computacional possuem vários desafios.
-
-| Desafio              | Impacto                         |
-| -------------------- | ------------------------------- |
-| Iluminação           | Reduz precisão                  |
-| Oclusão              | Objetos parcialmente escondidos |
-| Qualidade do dataset | Afeta treinamento               |
-| Escalabilidade       | Grandes volumes de vídeo        |
-| Tempo real           | Exige otimização                |
-
----
-
-## Possíveis aplicações
-
-Visão computacional possui aplicações em diversas áreas.
-
-### Exemplos
-
-* monitoramento urbano;
-* trânsito inteligente;
-* reconhecimento facial;
-* segurança;
-* análise industrial;
-* medicina;
-* agricultura.
-
----
-
-## IA, cidades inteligentes e monitoramento
-
-Com o crescimento das chamadas *smart cities*, aplicações de visão computacional passaram a ter um papel importante na análise urbana.
-
-Sistemas desse tipo ajudam a:
-
-* automatizar análises;
-* detectar padrões;
-* apoiar monitoramento;
-* processar grandes volumes de dados.
-
-Além disso, projetos experimentais ajudam bastante no aprendizado prático de integração entre IA, backend e processamento de dados.
-
----
-
-## Conclusão
-
-Visão computacional é uma das áreas mais interessantes da inteligência artificial moderna.
-
-Modelos como YOLO popularizaram a detecção de objetos em tempo real, permitindo aplicações em diversas áreas.
-
-Além de aprendizado em machine learning, projetos de visão computacional também ajudam a desenvolver conhecimentos em:
-
-* processamento de imagens;
-* APIs;
-* otimização;
-* pipelines de dados;
-* arquitetura de sistemas.
-
-Com a evolução de GPUs, datasets e modelos de deep learning, aplicações baseadas em visão computacional tendem a crescer cada vez mais.
-
----
-
-## Referências
-
-* [https://opencv.org/](https://opencv.org/)
-* [https://docs.ultralytics.com/](https://docs.ultralytics.com/)
-* [https://pjreddie.com/darknet/yolo/](https://pjreddie.com/darknet/yolo/)
-* [https://pytorch.org/](https://pytorch.org/)
-* [https://www.tensorflow.org/](https://www.tensorflow.org/)
-* [https://github.com/MariaCarolinass/urban-disaster-monitor](https://github.com/MariaCarolinass/urban-disaster-monitor)
+- [Urban Disaster Monitor no GitHub](https://github.com/MariaCarolinass/urban-disaster-monitor)
+- [Documentação do OpenCV](https://docs.opencv.org/4.x/)
+- [Detecção de objetos com Ultralytics YOLO](https://docs.ultralytics.com/tasks/detect/)
+- [Página do projeto original YOLO](https://pjreddie.com/darknet/yolo/)
+- [Documentação do PyTorch](https://pytorch.org/)
+- [Documentação do TensorFlow](https://www.tensorflow.org/)

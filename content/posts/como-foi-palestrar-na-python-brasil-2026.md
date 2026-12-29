@@ -1,9 +1,11 @@
 ---
 temas: ["ia-e-visao-computacional"]
 date: 2026-10-21
+lastmod: 2026-12-29
 description: "Minha terceira Python Brasil: uma palestra sobre visão computacional em desastres urbanos, as conversas com a comunidade e uma passagem por Florianópolis."
 draft: false
 images: ["/images/pybr2026/abertura-palestra.jpg"]
+previewImage: /images/pybr2026/carolina-apresentando-pesquisa.jpg
 showToc: false
 tags: ["Python Brasil", "palestras", "inteligência artificial", "visão computacional"]
 title: "Como foi palestrar na Python Brasil 2026"
@@ -62,12 +64,25 @@ Embora tenha ficado um pouco longe do local do evento, escolhi me hospedar na Ba
 
 Voltei com a alegria de ter compartilhado uma pesquisa em que acredito e, principalmente, de ter encontrado pessoas dispostas a pensar em novos usos para ela. Palestrar na Python Brasil me lembrou que apresentar um projeto também é abrir espaço para que outras pessoas façam perguntas, proponham caminhos e talvez construam os próximos passos junto com a gente.
 
-## Links para continuar
+{{< anchor "links-para-continuar" >}}
 
-- [Programação e informações da Python Brasil 2026](https://2026.pythonbrasil.org.br/)
-- [Slides da palestra](/slides/ia-no-caos/) e [página de palestras](/talks/)
-- [Conjunto de dados no Kaggle](https://www.kaggle.com/datasets/mariacsoares/urban-disaster-object-detection-dataset/data) e [versão anotada no Roboflow Universe](https://universe.roboflow.com/ufrnprojects-xlut9/urban-disaster-monitor)
-- [Código do projeto](https://github.com/MariaCarolinass/urban-disaster-monitor)
+## Para continuar
+
+### Palestra, código e dados
+
+- [Slides da palestra](/slides/ia-no-caos/)
+- [Código do Urban Disaster Monitor](https://github.com/MariaCarolinass/urban-disaster-monitor)
+- [Conjunto de dados no Kaggle](https://www.kaggle.com/datasets/mariacsoares/urban-disaster-object-detection-dataset/data)
+- [Conjunto de dados anotado no Roboflow Universe](https://universe.roboflow.com/ufrnprojects-xlut9/urban-disaster-monitor)
+
+### Para estudar visão computacional
+
+- [Detecção de objetos com YOLO](/posts/visao-computacional/)
 - [Visualização 3D de uma rede convolucional, de Adam Harley](https://adamharley.com/nn_vis/cnn/3d.html)
 - [Introdução às redes convolucionais, do curso CS231n de Stanford](https://cs231n.github.io/convolutional-networks/)
+
+### Evento e viagem
+
+- [Programação e informações da Python Brasil 2026](https://2026.pythonbrasil.org.br/)
+- [Outras palestras](/talks/)
 - [Informações sobre a Barra da Lagoa e Florianópolis](https://visitefloripa.com.br/o-que-ver/praia-da-barra-da-lagoa/)

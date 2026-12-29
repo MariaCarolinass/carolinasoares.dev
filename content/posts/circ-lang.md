@@ -1,7 +1,7 @@
 ---
 temas: ["software-livre"]
 date: 2026-09-17
-lastmod: 2026-09-17
+lastmod: 2026-12-29
 showToc: true
 tags: ["circ", "HDL", "circuitos digitais", "lógica digital", "hardware", "open source"]
 title: "Aprendendo circ: descrevendo circuitos lógicos em texto"
@@ -150,7 +150,7 @@ import driver7seg "driver7seg.circ"
 input[3] a, b
 input clk
 
-// circ não tem constante, então: x AND (NOT x) == 0
+// x AND (NOT x) sempre resulta em 0
 not zero_n(in = clk)
 and zero(a = clk, b = zero_n.out)
 
@@ -162,13 +162,17 @@ output[3] soma(in = add.s)
 output[3] registrado(in = regs.q)
 ```
 
-Um detalhe interessante: a circ não tem um valor constante `0` embutido, então o truque `x AND (NOT x)` é usado para gerar um `0` fixo, usado como carry de entrada do somador. Fora isso, o `main.circ` é basicamente fiação: `a + b` entra no `somador3bits`, o resultado é guardado no `registrado3bit` a cada pulso de clock, e o valor registrado é decodificado pelo `driver7seg` para acender os segmentos corretos.
+Usei `x AND (NOT x)` para fornecer um carry inicial igual a zero. O `somador3bits` soma `a` e `b`, o `registrado3bit` guarda o resultado e o `driver7seg` converte o valor registrado nos sinais que acendem o display.
 
 ---
 
 ## Testando no playground
 
-Não é preciso instalar nada para rodar esses circuitos. Basta abrir o [playground da circ](https://circ-lang.org/playground/) e colar o conteúdo de qualquer arquivo `.circ` do repositório. O `main.circ` já dá para ver o somador completo funcionando, com os leds do display reagindo em tempo real.
+Para testar um circuito sem imports, abra o [playground da circ](https://circ-lang.org/playground/), crie um projeto com **+ New circuit** e cole o conteúdo de `HA.circ` no editor. Na aba **Live**, alterne as entradas `a` e `b` e observe as saídas `s` e `c`.
+
+Para rodar o circuito completo, mantenha os sete arquivos do [diretório de circuitos](https://github.com/MariaCarolinass/aprendendo-circ-lang/tree/main/circuitos) no mesmo projeto. Use **+ file** para adicionar `HA.circ`, `FA.circ`, `somador3bits.circ`, `registrador.circ`, `registrado3bit.circ` e `driver7seg.circ`, com os nomes e conteúdos do repositório. Adicione `main.circ` por último, como arquivo principal (marcado com **root**).
+
+Na aba **Live**, altere `a` e `b` para ver a saída `soma`. Alterne `clk` de 0 para 1 e de volta para 0 para atualizar a saída `registrado` e os sinais do display.
 
 ---
 
@@ -176,4 +180,8 @@ Não é preciso instalar nada para rodar esses circuitos. Basta abrir o [playgro
 
 Construir esses circuitos aos poucos, começando de uma porta XOR isolada até um somador com registrador e display, ajudou bastante a fixar conceitos de lógica digital que, no papel, às vezes parecem abstratos. E como a circ é um projeto open source, criado pelo [Jefferson Mourak](https://github.com/jeffersonmourak), também é uma boa desculpa para estudar a linguagem e, quem sabe, contribuir com ela no futuro.
 
-Quem quiser ver o repositório completo ou testar os circuitos pode acessar [aprendendo-circ-lang](https://github.com/MariaCarolinass/aprendendo-circ-lang) no GitHub.
+## Para continuar
+
+- [Código dos circuitos no GitHub](https://github.com/MariaCarolinass/aprendendo-circ-lang)
+- [Playground da circ](https://circ-lang.org/playground/)
+- [Referência da linguagem circ](https://circ-lang.org/reference/)

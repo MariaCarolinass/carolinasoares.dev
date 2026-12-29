@@ -1,57 +1,49 @@
 ---
 temas: ["dados-abertos"]
 date: 2025-05-06T00:27:18-03:00
-description: "Open Data Day Natal 2025"
-hidePreviewImage: true
-lastmod: 2025-05-06
+description: "Como o Dados Livres e o PyData Natal retomaram o Open Data Day após quatro anos e reuniram 61 participantes no IFRN."
+previewImage: /images/artigos/como-foi-organizar-odd/participantes-open-data-day-natal.jpg
+lastmod: 2026-12-29
 showToc: false
 tags: ["dados abertos", "Open Data Day", "OKBR"]
 title: "Como foi organizar o Open Data Day em Natal - RN"
 type: "post"
 ---
 
-## O Open Data Day é um evento global que acontece todos os anos para celebrar o Dia dos Dados Abertos
-
-*[Dados Abertos](https://ok.org.br/dados-abertos/) são dados que podem ser livremente usados, reutilizados e redistribuídos por qualquer pessoa, promovendo o acesso ao conhecimento e fortalecendo a sociedade.*
-
-O **Open Data Day (ODD)** é uma iniciativa que visa reunir diferentes setores da sociedade para discutir a abertura e o uso de dados governamentais. Com o apoio da [Open Knowledge Brasil (OKBR)](https://ok.org.br/), o evento busca fortalecer temas como **controle social**, **transparência pública** e **tecnologias cívicas**, promovendo **governos mais abertos**, **participativos** e **democráticos**.
-
-Após quatro anos, **Natal volta a celebrar o Dia Dos Dados Abertos**, reunindo em uma manhã de sábado pouco mais de 60 pessoas presentes e engajadas em dados abertos. O evento ocorreu no Campus Natal-Central – IFRN, sob a organização das comunidades [Dados Livres](https://dadoslivres.org/), da qual sou uma das mantenedoras, e pelo [PyData Natal](https://www.meetup.com/pydata-natal/).
+Na manhã de 22 de março de 2025, voltamos a reunir a comunidade de dados abertos em Natal depois de quatro anos sem uma edição local do Open Data Day. Foram **61 participantes** no IFRN Campus Natal-Central. Ajudei a organizar o encontro pelo [Dados Livres](/posts/dadoslivres/), junto com o [PyData Natal](https://www.meetup.com/pydata-natal/).
 
 ![Organizadores à mesa na abertura do Open Data Day Natal 2025](/images/artigos/como-foi-organizar-odd/abertura-open-data-day-natal.jpg "Fonte: https://live.staticflickr.com/65535/54402180937_2bc22e991b_z.jpg")
 
-### Em Natal, o ODD harmonizou o debate dos dados abertos entre as áreas da tecnologia, ciência, bioinformática e jurídica 
+## Como o encontro voltou a acontecer
 
-A primeira palestra tratou de alguns formatos de dados, suas qualificações e lugares para encontrar dados abertos. A segunda e a terceira palestra trouxeram áreas do conhecimento em que é possível integrar os dados abertos, a ciência e a bioinformática — áreas que chamaram atenção das pessoas participantes. A quarta, que falou sobre dados abertos e cidadania no âmbito digital e civil, foi a que teve mais participação do público presente. Foram muitas as dúvidas em relação aos dados abertos, como direito civil, leis de acesso e órgãos regulatórios.
+A edição anterior foi pouco antes da pandemia. Nos anos seguintes, alguns projetos ficaram inativos e pessoas se afastaram da comunidade. Retomar o evento significava reunir gente disposta a organizar, dar espaço para assuntos de áreas diferentes e voltar a conversar presencialmente sobre dados públicos.
 
-A maioria do público era da área de tecnologia, que sugeriu envolver parlamentares nas próximas edições. Assim, o debate se torna mais diverso e eficaz para alcançar melhorias e avanços na abertura dos dados de Natal.
+O Open Data Day é uma iniciativa internacional em torno dos [dados abertos](https://ok.org.br/dados-abertos/). Em Natal, a programação foi da busca por dados ao debate sobre cidadania. A volta do encontro contou com o trabalho voluntário das comunidades, a colaboração de servidores do IFRN e o apoio da [Open Knowledge Brasil](https://ok.org.br/). A edição brasileira de 2025 teve patrocínio de [Jusbrasil](https://www.jusbrasil.com.br/), [ASK](https://ask-ar.xyz/) e [Vena Consultoria em Gestão Pública](https://www.venaconsultoria.com.br/).
 
-Além disso, o evento contou com o apoio da **OKBR** e patrocínio do [Jusbrasil](https://www.jusbrasil.com.br/), [ASK - Associated Researchers](https://ask-ar.xyz/) e [Vena Consultoria em Gestão Pública](https://www.venaconsultoria.com.br/). 
+## Uma manhã de dados abertos, ciência e cidadania
 
-### O evento só é possível com a colaboração de toda a comunidade
-
-O último ODD em Natal aconteceu um pouco antes da pandemia se iniciar e, após momentos difíceis, a comunidade de dados abertos na cidade ficou desamparada, projetos ficaram inativos e alguns membros saíram da comunidade. Em 2025, juntamos forças novamente para reativar o movimento na capital potiguar.
-
-Graças à colaboração e voluntarismo de várias pessoas envolvidas, em especial, da comunidade **PyData Natal** e de **servidores do IFRN**, conseguimos fazer com que o evento voltasse à ativa, incentivando que mais pessoas ajudem a organizar o ODD na cidade nos próximos anos.
-
-Para [Marcel Ribeiro](https://mribeirodantas.xyz/), um dos palestrantes:
-
-> “Não é surpresa que os eventos presenciais tenham sofrido uma baixa desde a pandemia. Tornou-se muito mais difícil reunir pessoas presencialmente em um evento local, em um final de semana, para assistir palestras. É por isso que Carolina Soares e equipe estão de parabéns! O evento foi um sucesso, com uma grade de palestras de tirar o chapéu e uma audiência super participativa! Fico contente de ver eventos como o ODD tendo esse resultado aqui em Natal, assim como honrado em ter participado de mais uma edição compartilhando um pouco do que tenho trabalhado. Que tenhamos mais ODDs e mais eventos parecidos!”.
-
-Agradeço imensamente a todos que possibilitaram o **ODD Natal 2025**, participantes e palestrantes que se colocaram à disposição de aparecer em uma manhã de sábado de bastante aprendizado.
-
-![Foto de grupo dos participantes do Open Data Day Natal 2025](/images/artigos/como-foi-organizar-odd/participantes-open-data-day-natal.jpg "Fonte: https://live.staticflickr.com/65535/54402181572_225f44ed68_z.jpg")
-
-Espero que os dados abertos se tornem um assunto mais recorrente entre diferentes nichos e tragam mudanças significativas para a sociedade!
-
-- [Veja como foi o ODD 2025 no Brasil](https://ok.org.br/noticia/relatos-odd-2025-brasil/)
+A programação começou com formas de encontrar dados e reconhecer seus formatos. Na sequência, as palestras sobre ciência aberta e genômica mostraram o que pode ser feito com esses materiais em outras áreas. O debate sobre cidadania trouxe a discussão de volta à vida pública, com perguntas sobre onde buscar informações, quais órgãos podem responder e como exercer o direito de acesso.
 
 ### Programação
 
-- **O Panorama dos Dados na Internet:** o objetivo é apresentar diferentes fontes de dados online, com foco em dados não estruturados como imagens, vídeos, áudios e textos - [Mateus de Assis](https://github.com/mtxslv)
+| Palestra | Pessoa convidada |
+| --- | --- |
+| O Panorama dos Dados na Internet | [Mateus de Assis](https://github.com/mtxslv) |
+| Seqera: O Lar da Ciência Aberta | [Marcel Ribeiro](https://mribeirodantas.xyz/) |
+| A genômica e o futuro da medicina: como os dados abertos estão trazendo avanços para a medicina de precisão | [Júlia Apolonio](https://github.com/juliaapolonio) |
+| Dados Abertos: O Hack da Cidadania | [Mariana de Siqueira](https://www.instagram.com/marianadesiqueiraadv/) |
 
-- **Seqera: O Lar da Ciência Aberta:** se você quer entender como a Seqera está transformando a ciência aberta, essa palestra é para você! - [Marcel Ribeiro](https://mribeirodantas.xyz/)
+Essa última conversa foi a que teve mais participação do público. A maior parte das pessoas vinha da área de tecnologia, e uma das sugestões foi convidar parlamentares para uma próxima edição. Para mim, fica a pergunta de como reunir, na mesma conversa, quem usa dados públicos e quem toma decisões sobre sua publicação.
 
-- **A genômica e o futuro da medicina: como os dados abertos estão trazendo avanços para a medicina de precisão:** vamos explorar como os dados abertos em bioinformática estão transformando a medicina de precisão, desde a identificação de mutações genéticas associadas a uma doença até o desenvolvimento de terapias inovadoras - [Júlia Apolonio](https://github.com/juliaapolonio)
+![Foto de grupo dos participantes do Open Data Day Natal 2025](/images/artigos/como-foi-organizar-odd/participantes-open-data-day-natal.jpg "Fonte: https://live.staticflickr.com/65535/54402181572_225f44ed68_z.jpg")
 
-- **Dados Abertos: O Hack da Cidadania:** você conhece o Portal de Dados Abertos? Participe desse momento e conheça as suas múltiplas funcionalidades - [Mariana de Siqueira](https://www.instagram.com/marianadesiqueiraadv/)
+## O que levo dessa edição
+
+Depois de quatro anos, foi bom ver a discussão voltar ao IFRN e ouvir perguntas que atravessavam tecnologia, ciência e direito. O palestrante [Marcel Ribeiro](https://mribeirodantas.xyz/) também destacou a participação do público e o que aprendeu nas outras apresentações. Agradeço a quem ajudou a organizar, a quem palestrou e a quem passou a manhã de sábado com a gente. Que as próximas edições continuem trazendo mais gente para a discussão sobre abertura de dados em Natal.
+
+## Para continuar
+
+- [Cobertura da Open Knowledge Brasil sobre o ODD 2025](https://ok.org.br/noticia/relatos-odd-2025-brasil/)
+- [Slides de abertura do Open Data Day Natal](/slides/open-data-day/)
+- [História do Dados Livres](/posts/dadoslivres/)
+- [Governo aberto e uso de dados públicos](/posts/minitopicogovernoaberto/)
