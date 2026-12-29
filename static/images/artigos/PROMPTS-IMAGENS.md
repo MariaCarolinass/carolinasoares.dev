@@ -153,3 +153,11 @@ Create one original horizontal 3:2 cover illustration for a Brazilian technology
 ```text
 Create one original horizontal 3:2 cover illustration for a Brazilian technology blog article. Playful geometric paper sculpture in sunflower yellow, deep violet, green and ivory. A visibly open laptop becomes a shared workbench, with three human hands from different directions placing distinct blocks into an open continuous mosaic on its screen. Convey participation and freedom to adapt software. Composition is direct and high contrast, no readable lettering, branding, or text. The main subjects must remain recognizable at 90 px. Keep the composition uncluttered and avoid a decorative border or watermark.
 ```
+
+## git-worktree-llms
+
+[Capa em WebP](git-worktree-llms/capa.webp)
+
+```text
+Horizontal 3:2 editorial cover for a Brazilian technology article about Git worktree and parallel development with AI coding agents. Illustrate one shared source node splitting into two parallel paths, with each path leading to its own distinct workspace pictured as a slate with a few abstract code-like strokes, then the paths reach a shared review point. Make the path lines and separate workspaces unmistakable at thumbnail size. Use bold, flat, screen-printed editorial shapes and a limited palette of mint, vermilion, warm lavender and ink black, with an almost white lavender backdrop. Use a playful asymmetric composition, crisp edges and light paper texture. This is a conceptual illustration, not a UI mockup or literal Git diagram. No text, letters, numbers, corporate logos, robot faces, or watermark.
+```
