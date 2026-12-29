@@ -28,6 +28,17 @@
         {{ end }}
         <h1>{{ .Title }}</h1>
         {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        {{ if and (not $filtered) (eq $section.Section "tutorials") (eq $pager.PageNumber 1) }}
+            {{ with site.GetPage "/tutorials/introducao-python" }}
+            <a class="archive-course" href="{{ .RelPermalink }}">
+                <span class="archive-course-text">
+                    <strong>Python do zero</strong>
+                    <span>Exemplos, PDFs interativos e exercícios resolvidos.</span>
+                </span>
+                <span class="archive-course-link">Ver as 7 aulas <span aria-hidden="true">→</span></span>
+            </a>
+            {{ end }}
+        {{ end }}
     </header>
 
     {{ partial "archive-topics.html" (dict "filters" $filters "inline" (not $filtered)) }}
