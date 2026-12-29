@@ -1,5 +1,6 @@
 baseURL = "https://carolinasoares.dev/"
 defaultContentLanguage = "pt"
+disableHugoGeneratorInject = true
 enableRobotsTXT = true
 enableEmoji = true
 theme = "PaperMod"
@@ -48,6 +49,7 @@ title = "Carolina Soares"
   tema = "temas"
 
 [params]
+  googleTagManagerID = "GTM-THZ2BCH5"
   avatarAltText = "Foto de Carolina Soares"
   images = ["/images/avatar.jpg"]
   showPostNavLinks = true
