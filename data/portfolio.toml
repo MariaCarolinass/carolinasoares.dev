@@ -2,7 +2,8 @@
 [[projects]]
 title = "Urban Disaster Monitor"
 description = "Detecção de civis, socorristas e animais em imagens de desastres, com notebooks de avaliação e uma demonstração interativa."
-url = "https://github.com/MariaCarolinass/urban-disaster-monitor"
+url = "/projects/urban-disaster-monitor/"
+github = "MariaCarolinass/urban-disaster-monitor"
 tags = ["Visão computacional", "YOLO", "RF-DETR"]
 featured = true
 stars = 16
@@ -19,7 +20,8 @@ forks = 0
 [[projects]]
 title = "Dados Livres"
 description = "Plataforma colaborativa de código aberto para catalogar fontes de dados públicos e aplicações cívicas."
-url = "https://gitlab.com/dados-livres/dados-livres"
+url = "/projects/dados-livres/"
+gitlab = "dados-livres/dados-livres"
 tags = ["Dados abertos", "Software livre", "Flask"]
 featured = true
 stars = 11

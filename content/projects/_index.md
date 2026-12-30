@@ -1,5 +1,6 @@
 ---
 title: "Projetos"
+description: "Projetos de Carolina Soares em visão computacional, dados abertos, automação e educação, com links para código e materiais."
 type: page
 layout: portfolio
 aliases:

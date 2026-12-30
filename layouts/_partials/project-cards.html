@@ -11,7 +11,10 @@
             <p>{{ .description }}</p>
             {{ $repository := .github }}
             {{ $platform := "github" }}
-            {{ if findRE `^https://github\.com/[\w-]+/[\w.-]+/?$` .url }}
+            {{ if .gitlab }}
+                {{ $repository = .gitlab }}
+                {{ $platform = "gitlab" }}
+            {{ else if findRE `^https://github\.com/[\w-]+/[\w.-]+/?$` .url }}
                 {{ $repository = strings.TrimSuffix "/" (strings.TrimPrefix "https://github.com/" .url) }}
             {{ else if findRE `^https://gitlab\.com/[\w.-]+(/[\w.-]+)+/?$` .url }}
                 {{ $repository = strings.TrimSuffix "/" (strings.TrimPrefix "https://gitlab.com/" .url) }}
@@ -19,16 +22,18 @@
             {{ end }}
             {{ with $repository }}
             {{ $hasCounts := and (isset $project "stars") (isset $project "forks") }}
-            <p class="project-metrics" data-repository="{{ . }}" data-repository-platform="{{ $platform }}"{{ if $hasCounts }} data-stars="{{ $project.stars }}" title="Contagens da última consulta registrada"{{ else }} hidden{{ end }}>
-                <span class="project-metric"><span aria-hidden="true">★</span> <span data-project-stars>{{ if $hasCounts }}{{ $project.stars }} {{ cond (eq $project.stars 1) "estrela" "estrelas" }}{{ end }}</span></span>
-                <span class="project-metric">
+            {{ $showStars := and $hasCounts (gt $project.stars 0) }}
+            {{ $showForks := and $hasCounts (gt $project.forks 0) }}
+            <p class="project-metrics" data-repository="{{ . }}" data-repository-platform="{{ $platform }}"{{ if $hasCounts }} data-stars="{{ $project.stars }}" title="Contagens da última consulta registrada"{{ end }}{{ if not (or $showStars $showForks) }} hidden{{ end }}>
+                <span class="project-metric"{{ if not $showStars }} hidden{{ end }}><span aria-hidden="true">★</span> <span data-project-stars>{{ if $showStars }}{{ $project.stars }} {{ cond (eq $project.stars 1) "estrela" "estrelas" }}{{ end }}</span></span>
+                <span class="project-metric"{{ if not $showForks }} hidden{{ end }}>
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
                         <circle cx="4" cy="3.5" r="1.75" />
                         <circle cx="12" cy="3.5" r="1.75" />
                         <circle cx="8" cy="12.5" r="1.75" />
                         <path d="M4 5.25v.5A2.25 2.25 0 0 0 6.25 8h3.5A2.25 2.25 0 0 0 12 5.75v-.5M8 8v2.75" />
                     </svg>
-                    <span data-project-forks>{{ if $hasCounts }}{{ $project.forks }} {{ cond (eq $project.forks 1) "fork" "forks" }}{{ end }}</span>
+                    <span data-project-forks>{{ if $showForks }}{{ $project.forks }} {{ cond (eq $project.forks 1) "fork" "forks" }}{{ end }}</span>
                 </span>
             </p>
             {{ end }}

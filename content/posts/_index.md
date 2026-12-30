@@ -1,6 +1,8 @@
 ---
 title: Blog
+description: "Artigos de Carolina Soares sobre desenvolvimento de software, inteligência artificial, dados abertos e experiências com comunidades de tecnologia."
 layout: archive
+hideArchiveDescription: true
 cascade:
   - layout: article-with-tags
     params:

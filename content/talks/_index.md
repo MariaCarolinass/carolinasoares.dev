@@ -1,5 +1,6 @@
 ---
 title: "Palestras"
+description: "Palestras de Carolina Soares sobre inteligência artificial, dados abertos e desenvolvimento de software, com slides e gravações."
 type: page
 layout: talks
 aliases:

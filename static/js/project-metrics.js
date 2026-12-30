@@ -21,10 +21,14 @@ async function showProjectMetrics(element) {
 
     const starLabel = stars === 1 ? "estrela" : "estrelas";
     const forkLabel = forks === 1 ? "fork" : "forks";
-    element.querySelector("[data-project-stars]").textContent = `${repositoryCountFormat.format(stars)} ${starLabel}`;
-    element.querySelector("[data-project-forks]").textContent = `${repositoryCountFormat.format(forks)} ${forkLabel}`;
+    const starCount = element.querySelector("[data-project-stars]");
+    const forkCount = element.querySelector("[data-project-forks]");
+    starCount.textContent = stars > 0 ? `${repositoryCountFormat.format(stars)} ${starLabel}` : "";
+    forkCount.textContent = forks > 0 ? `${repositoryCountFormat.format(forks)} ${forkLabel}` : "";
+    starCount.parentElement.hidden = stars <= 0;
+    forkCount.parentElement.hidden = forks <= 0;
     element.removeAttribute("title");
-    element.hidden = false;
+    element.hidden = stars <= 0 && forks <= 0;
     return stars;
   } catch {
     // The project card remains usable when metrics are unavailable.

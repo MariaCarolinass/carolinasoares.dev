@@ -187,12 +187,11 @@
     gap: 4px 12px;
 }
 
-.project-metric {
+.project-metric:not([hidden]) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    color: var(--accent);
-    font-weight: 700;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
 
