@@ -1,413 +1,198 @@
 ---
+temas: ["desenvolvimento-web"]
 date: 2025-04-10T00:06:26-03:00
-description: "Criando e publicando um site estático com Hugo Framework"
-lastmod: 2025-04-10
-showTableOfContents: true
+description: "Crie um blog com Hugo e o tema Devise, confira seu primeiro post localmente e publique com GitHub Pages."
+lastmod: 2026-12-29
+previewImageContain: true
+showToc: true
 tags: ["hugo", "web", "blog", "markdown", "portfolio"]
 title: "Como criar seu blog com Hugo"
 type: "post"
 ---
 
-![Banner Hugo](https://gohugo.io/images/hugo-logo-wide.svg)
+![Logotipo do Hugo](/images/artigos/criando-blog-com-hugo/logo-hugo.svg "Fonte: https://gohugo.io/images/hugo-logo-wide.svg")
 
-## Hugo Framework
+Vamos criar um blog, escrever um primeiro post e publicá-lo no GitHub Pages. O Hugo transforma arquivos Markdown em páginas HTML. O tema cuida da apresentação, e o resultado é um diretório de arquivos que pode ser servido como site estático.
 
-Hugo é um rápido framework de código aberto e gratuito para a contrução de sites estáticos.  É distribuído sob [Licença Apache 2.0](https://en.wikipedia.org/wiki/Apache_License), possuí uma comunidade grande e ativa, além de ser mantido constantemente com novos recursos adicionados regularmente. 
+{{< anchor "instalando-o-hugo" >}}
 
-O código aberto do Hugo é escrito em [Go](https://go.dev/) e está disponível no [GitHub](https://github.com/gohugoio/hugo). Pela sua velocidade e flexibilidade Hugo torna a construção de sites divertida.
+## Prepare o ambiente
 
-Acesse a [página oficial do Hugo](https://gohugo.io/) para saber mais.
+Instale o [Git](https://git-scm.com/install/) e o [Hugo Extended](https://gohugo.io/installation/). A edição Extended inclui o processamento de Sass que o tema deste tutorial usa. O exemplo foi conferido com Hugo Extended 0.158.0.
 
-### O que é um site estático?
+```bash
+git --version
+hugo version
+```
 
-Um site estático é um site cujo o seu conteúdo é fixo para todos os usuários, ideal para o desenvolvimento de blogs e portfolios. A grande vantagem de um site estático com Hugo, é o desenvolvimento de sites rápidos e simples, com fácil manutenção no código e no gerenciamento do conteúdo. 
+Em `hugo version`, procure a indicação `extended`. No Windows, você pode usar o Git Bash para seguir os mesmos comandos deste tutorial.
 
-### Instalando o Hugo
+{{< anchor "criando-o-site" >}}
+{{< anchor "tema-do-site" >}}
 
-#### Mac OS
+## Crie o blog com o tema Devise
 
-    $ brew install hugo
+No terminal, entre no diretório onde quer guardar o projeto. Crie o site e adicione o tema como submódulo Git.
 
-#### Linux
+```bash
+hugo new site blog
+cd blog
+git init -b main
+git submodule add https://github.com/austingebauer/devise.git themes/devise
+```
 
-**Via Snap:**
+O submódulo registra a versão do tema usada no blog. Quando o GitHub Actions baixar o projeto, ele também precisará buscar esse submódulo para encontrar as páginas e os estilos do Devise.
 
-Gerenciador de pacotes gratuito e de código aberto para Linux.
+Edite o arquivo `hugo.toml` na raiz. Neste exemplo, o repositório do GitHub se chamará `blog`. Troque `usuario` pelo seu nome de usuário no GitHub.
 
-    $ sudo snap install hugo 
+```toml
+baseURL = 'https://usuario.github.io/blog/'
+locale = 'pt-BR'
+title = 'Meu blog'
+theme = 'devise'
 
-**Arch Linux:**
+[params]
+  header_title = 'Meu blog'
+  header_subtitle = 'Anotações de estudo e projetos'
+  recent_posts = 5
+  mainSections = ['posts']
+```
 
-Para distribuições derivadas do Arch Linux como o EndeavourOS, Garuda Linux, Manjaro e outros.
+Com esse `baseURL`, o site de projeto fica em `https://usuario.github.io/blog/`. Para um site pessoal no endereço raiz, use um repositório chamado `usuario.github.io` e configure `https://usuario.github.io/`. A barra final e o caminho do projeto são importantes para que os links e os arquivos de estilo apontem para o lugar certo.
 
-    $ sudo pacman -S hugo
+![Página inicial de demonstração do tema Devise para Hugo](/images/artigos/criando-blog-com-hugo/tema-devise.webp "Fonte: https://raw.githubusercontent.com/austingebauer/devise/master/images/screenshot.png")
 
-**Debian:**
+{{< anchor "publicando-uma-postagem-no-site" >}}
 
-Para distribuições derivadas do Debian como o elementary OS, KDE neon, Linux Lite, Linux Mint, MX Linux, Pop!_OS, Ubuntu, Zorin OS e outros.
+## Escreva e confira o primeiro post
 
-    $ sudo apt install hugo
+```bash
+hugo new content posts/primeiro-post.md
+```
 
-#### Windows
+Abra `content/posts/primeiro-post.md`. O bloco inicial entre `+++` é o *front matter* em TOML. Ele contém o título, a data e o estado de rascunho. Preserve a data que o Hugo preencheu e escreva o conteúdo em Markdown depois do segundo `+++`. Você pode usar este texto.
 
-    $ choco install hugo -confirm 
+```markdown
+Esta é a primeira publicação do meu blog.
 
-#### Outras formas de instalar na página oficial do Hugo
+## O que estou estudando
 
-[Consulte o guia de instalação do Hugo](https://gohugo.io/installation/).
+Estou aprendendo a publicar um site com **Hugo**.
+```
 
-#### Outra opção é usar o GitHub Codespaces
+Rode `hugo server --buildDrafts` e abra a URL informada no terminal. Entre em `/posts/primeiro-post/` para conferir o texto. Use o título do *front matter* como título da página. Dentro do Markdown, use `##` para os subtítulos.
 
-Uma opção é criar o blog no [GitHub Codespaces](https://docs.github.com/pt/codespaces/about-codespaces/what-are-codespaces), caso não queira instalar o projeto localmente. O codespace é um ambiente de desenvolvimento na nuvem. 
+Quando estiver pronto, altere `draft = true` para `draft = false`. Encerre o servidor com `Ctrl+C` e gere o site com `hugo --minify`. Você deve encontrar `public/index.html` e `public/posts/primeiro-post/index.html`. O diretório `content/` guarda o que você edita e `public/` guarda o resultado do build.
 
-### Criando o site
+## Entenda onde cada arquivo entra
 
-Crie um site com Hugo em minutos.
+Quando quiser mudar uma frase do post, edite o Markdown em `content/`. Quando quiser mudar o nome do blog ou o tema, edite `hugo.toml`. Arquivos que devem ser copiados como estão, como um PDF para download, podem ficar em `static/`. O Hugo copia o conteúdo de `static/` para a raiz da saída. Por exemplo, `static/downloads/guia.pdf` vira `public/downloads/guia.pdf` e, neste site de projeto, fica disponível em `/blog/downloads/guia.pdf`.
 
-#### Pré-requisitos
+O Devise fornece modelos para renderizar a página inicial, a lista de posts e o post individual. Se um dia você quiser mudar o HTML de um desses modelos, use `layouts/` para as personalizações do projeto. Já `archetypes/` guarda os modelos de *front matter* usados por `hugo new content` ao criar um arquivo novo. Essa distinção ajuda a localizar a mudança antes de abrir os arquivos do tema.
 
-- [Instalação do Hugo](#instalação-do-hugo)
-- [Instalação do Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
+## Adicione uma página Sobre
 
-#### Tema do site
+Crie a página na raiz de `content/`, ao lado da pasta `posts/`. Ela será uma página independente, com endereço `/sobre/` a partir da raiz do blog.
 
-O Hugo possuí diversos temas bonitos e prontos para serem usados que foram criados previamente por outros desenvolvedores. [Confira todos os temas disponíveis para o Hugo](https://themes.gohugo.io/).
+```bash
+hugo new content sobre.md
+```
 
-Vamos usar o tema [devise](https://themes.gohugo.io/themes/devise/) como exemplo.
+Em `content/sobre.md`, mantenha o *front matter* e ajuste o título para `title = 'Sobre'` e o estado para `draft = false`. Depois do segundo `+++`, escreva um parágrafo sobre você e os assuntos do blog. Para mostrar a página no menu do Devise, acrescente este bloco ao `hugo.toml`.
 
-![Tela inicial do tema](https://themes.gohugo.io/themes/devise/screenshot_hu_2202bd4739427240.webp)
+```toml
+[[menus.main]]
+  name = 'Sobre'
+  pageRef = '/sobre'
+  weight = 10
+```
 
-Criando o projeto... Use o comando a seguir para criar os arquivos básicos do projeto:
+`pageRef` aponta para a página do Hugo. Ao renderizar o menu, o tema usa o endereço dessa página no site, incluindo o prefixo `/blog/` da publicação. `weight` ajuda a ordenar o item quando você acrescentar outros links ao menu.
 
-    $ hugo new site myblog
+## Organize as postagens por categoria
 
-Entre na pasta `myblog` pelo terminal com:
-
-    $ cd myblog
-
-Inicialize as configurações Git no projeto:
-
-    $ git init
-
-Adicione o tema **devise** ao projeto:
-
-    $ git submodule add https://github.com/austingebauer/devise.git themes/devise
-
-Em seguida configure o arquivo `config.toml`. Abra o arquivo de configurações e na última linha adicione o tema do projeto:
-
-    theme = 'devise'
-
-Para visualizar o site digite o seguinte comando:
-
-    hugo server
-
-E acesse o endereço [http://localhost:1313/](http://localhost:1313/).
-
-#### Erro na versão do Hugo ao instalar tema
-
-Caso esbarre em possíveis erros de versão do Hugo para carregar alguma tema, [confira uma possível soluação](https://github.com/MariaCarolinass/minicurso-hugo/blob/main/README.md#erro-na-vers%C3%A3o-do-hugo).
-
-#### Estrutura do site 
-
-A estrutura do site deve ser parecida com essa:
-
-    myblog/
-    ├── archetypes/
-    │   └── default.md
-    ├── content/
-    ├── data/
-    ├── layouts/
-    ├── resources/
-    ├── static/
-    ├── themes/
-    │   └── devise
-    └── config.toml         <-- configuração do site
-
-##### Diretórios
-
-- **archetypes:** modelos para a criação de novos conteúdos.
-
-- **content:** conteúdos do site.
-
-- **data:** arquivos dinâmicos (JSON, TOML, YAML ou XML) para aprimorar o conteúdo, configuração, localização e navegação.
-
-- **layouts:** modelos a parte para aprimorar o conteúdo, dados e recursos do site.
-
-- **resources:** caches gerados com o comando `hugo` ou `hugo server`.
-
-- **static:** arquivos estáticos como imagens, CSS, JavaScript, favicon.ico, robots.txt.
-
-- **themes:** temas que serão utilizados no site.
-
-Saiba mais sobre a [estrutura de diretórios do Hugo](https://gohugo.io/getting-started/directory-structure/).
-
-#### Configurações do site
-
-Todos os recursos de configurações do tema que podem ser adicionados no arquivo `config.toml`: 
-
-    baseURL = "https://example.com"
-    title = "Your Website Title"
-    languageCode = "en-us"
-    theme = "devise"
-    relativeURLs = true
-    enableEmoji = true
-    googleAnalytics = ""
-    enableRobotsTXT = true
-    copyright = "&copy; Copyright Year, Your Name"
-
-    # Main menu items
-    [menu]
-    [[menu.main]]
-        identifier = "about"
-        name = "About"
-        title = "About"
-        url = "/about/"
-        weight = -110
-    [[menu.main]]
-        identifier = "posts"
-        name = "Posts"
-        title = "Posts"
-        url = "/post/"
-        weight = -100
-    [[menu.main]]
-        identifier = "categories"
-        name = "Categories"
-        title = "Categories"
-        url = "/categories/"
-        weight = -90
-
-    # Configuration Features
-    [params]
-    description = "Your meta description"      # Your meta description of the site
-    header_title = "Your Name"                 # Your header title
-    header_subtitle = "Your Creative Subtitle" # Your header subtitle
-    home_image = "/images/avatar.png"          # Path to header image starting from the static directory (optional)
-    recent_posts = 5                           # Max amount of recent posts to show
-    mainSections = ["posts", "post", "blog"]   # Main sections to include in recent posts
-    [params.style]                             # CSS style overrides
-        backgroundColor = "#f8f9fa"
-        homeImageBorderColor = "#ffffff"
-        fontFamilyBase = "Helvetica Neue"        # First-choice font
-        fontColor = "#212529"
-    [[params.social]]
-        fa_icon = "fab fa-github fa-1x"          # Font Awesome icon class
-        href = "http://github.com/youruser"      # Link to associate with icon (http://, https://, mailto:)
-    [[params.social]]
-        fa_icon = "fab fa-linkedin-in fa-1x"
-        href = ""
-    [[params.social]]
-        fa_icon = "fab fa-twitter fa-1x"
-        href = ""
-    [[params.social]]
-        fa_icon = "fas fa-at fa-1x"
-        href = ""
-
-Cada tema possuí as suas configurações que podem ser encontradas na sua documentação, que normalmente pode ser encontrada ao clicar no botão de **Download** da página oficial do tema. 
-
-[Documentação do tema Device](https://github.com/austingebauer/devise/blob/main/README.md).
-
-Caso ainda tenha dúvidas de como configurar o seu site, geralmente na pasta de `themes` que foi criada para guardar os temas do site, dentro dela e dentro da pasta com o nome do tema, existe uma pasta chamada `exampleSite`, essa pasta possuí arquivos de exemplo de como o seu site deve ficar com os recursos disponíveis pelo tema escolhido.
-
-### Publicando uma postagem no site
-
-Uma postagem pode ser criada com o seguinte comando:
-
-    $ hugo new post/first_post.md
-
-Todas as postagens serão salvas dentro do diretório `content`.
-
-O arquivo criado `first_post.md` é um arquivo com formatação de texto do tipo [Markdown](https://pt.wikipedia.org/wiki/Markdown). Ele possuí a seguinte estrutura:
-
-    ---
-    title: "First_post"
-    date: 2025-04-21T23:20:13-03:00
-    draft: true
-    ---
-
-O que está entre os três tracinhos é o cabeçalho da página da postagem que possuí:
-
-- Título da postagem (também usado no nome da url)
-- Data da postagem (data e horário que foi criado a publicação)
-- Se a postagem é um rascunho (para a postagem ficar visível no site editamos a linha draft para false, não é necessário que exista a linha `draft: false` para deixar a publicação visível, essa linha pode ser apagada).
-
-Outras variáveis que podem ser definidas no cabeçalho de `first_post.md`:
-
-    ---
-    author: "Hugo Authors"
-    title: "First_post"
-    date: 2025-04-21T23:31:15-03:00
-    description: "primeira postagem no site"
-    tags: ["hugo", "site", "blog", "post"]
-    ---
-
-Após o cabeçalho, tudo o que estiver abaixo será o conteúdo da publicação escrito no formato **Markdown**. Exemplo de conteúdo do arquivo `first_post.md`:
-
-    ---
-    author: "Hugo Authors"
-    title: "First_post"
-    date: 2025-04-21T23:31:15-03:00
-    description: "primeira postagem no site"
-    tags: ["hugo", "site", "blog", "post"]
-    ---
-
-    # Minha primeira postagem
-
-    Escrevendo **meu primeiro post** em um site criado com [Hugo](https://gohugo.io/).
-
-    ## Tema do site
-
-    O tema usado no site foi o [devise](https://themes.gohugo.io/themes/devise/).
-
-##### Sintaxe básica do formato Markdown
-
-**Títulos**
-
-    # H1
-    ## H2
-    ### H3
-    #### H4
-    ##### H5 
-
-**Paragráfos**
-
-    Um paragráfo separado do outro por uma linha.
-
-    Segundo paragráfo.
-
-**Formatação de texto**
-
-    **Negrito**
-    
-    *Itálico* 
-
-    ***Negrito e Itálico***
-
-**Citações**
-
-    > Texto de uma citação!
-    > 
-    > Mais texto.
-
-**Listas**
-
-Ordenada:
-
-    1. Item 1
-    2. Item 2
-    3. Item 3
-
-Não ordenada:
-
-    - Primeiro
-    - Segundo
-    - Terceiro
-
-**Código**
-
-Palavra ou frase de código:
-
-    `Linha de código`
-
-Várias palavras de código:
-
-    ```
-    Várias 
-    linhas 
-    de 
-    código
-    ```
-
-Bloco de código (basta indentar uma vez todas as linhas):
-
-    <!doctype html>
-    <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Example HTML5 Document</title>
-    </head>
-    <body>
-        <p>Test</p>
-    </body>
-    </html>
-
-**Tabela**
-
-    Exemplo   | Valor do exemplo
-    --------- | ------
-    Exemplo 1 | R$ 10
-    Exemplo 2 | R$ 8
-    Exemplo 3 | R$ 7
-    Exemplo 4 | R$ 8
-
-**Imagens**
-
-    ![Alt ou título da imagem](/caminho/para/imagem)
-
-**Links**
-
-    [Título do Link](link)
-
-[Sintaxe completa para Markdown](https://www.markdownguide.org/basic-syntax/).
-
-### Configurando páginas extras do tema
-
-Criando a **página sobre** no site e adicionando **categorias nas postagens**.
-
-#### Página sobre
-
-Para criar uma página sobre no site, basta criar o arquivo `about.md` dentro da pasta `content`.
-
-Exemplo do arquivo `about.md`:
-
-    ---
-    author: "Hugo Authors"
-    title: "About"
-    date: 2025-04-21T23:31:15-03:00
-    description: "Hugo, the world’s fastest framework for building websites"
-    tags: ["about-us","about-hugo","contact"]
-    ---
-
-    Written in Go, Hugo is an open source static site generator available under the [Apache Licence 2.0.](https://github.com/gohugoio/hugo/blob/master/LICENSE) Hugo supports TOML, YAML and JSON data file types, Markdown and HTML content files and uses shortcodes to add rich content. Other notable features are taxonomies, multilingual mode, image processing, custom output formats, HTML/CSS/JS minification and support for Sass SCSS workflows.
-
-#### Postagens por categorias
-
-Para indexar as postagens por categorias, basta adicionar a seguinte linha no cabeçalho das postagens:
-
-    categories: ["hugo", "blog", "web"]
-
-Essa linha vai vai organizar as postagens por categorias na página `categories`, por exemplo, se a postagem se tratar sobre *"como escrever no formato Markdown"*, umas das categorias a ser indexada será a palavra `Markdown` e assim sempre que tiver uma postagem sobre esse mesmo tema, todas as postagens com essa mesma categoria relacionada, estarão organizadas dentro dessa palavra.
-
-### Hospedando o código no GitHub e fazendo o deploy com o GitHub Pages
-
-1. Primeiro crie uma conta no [GitHub](https://github.com/), caso ainda não tenha.
-
-2. Crie um novo repositório público clicando no ícone de **+** e em **"New repository"**.
-
-3. O nome do repositório precisa ser: `username.github.io`, onde **username** é o seu nome de usuário no GitHub. Por exemplo:
-
-    ![Exemplo de como criar o repositório](https://pages.github.com/images/user-repo@2x.png)
-
-    É importante que o nome do repositório seja como no exemplo, para que o deploy do site funcione.
-
-4. Crie um fluxo de trabalho (workflow) para que o Hugo seja reconhecido pelo GitHub Pages:
-
-    [Hospede seu site no GitHub Pages](https://gohugo.io/host-and-deploy/host-on-github-pages/).
-
-5. Dentro do seu projeto, não esqueça de adicionar todos os arquivos modificados e de fazer os commits necessários com o Git. Isso pode ser feito com os seguintes comandos:
-
-        $ git add .
-        $ git commit -m "Subindo o site para o GitHub"
-
-6. Adicione o repositório remoto e envie todo o conteúdo para o GitHub:
-
-        $ git remote add origin https://github.com/username/username.github.io.git
-        $ git branch -M main
-        $ git push -u origin main
-
-7. Com o projeto no GitHub, confira se o deploy funcionou acessando:
-
-    [https://username.github.io](https://username.github.io)
-
-Saiba mais sobre o [GitHub Pages](https://pages.github.com/).
-
-##### Repositório do [minicurso](https://github.com/MariaCarolinass/minicurso-hugo).
+Volte ao primeiro post e acrescente `categories = ['Hugo']` ao *front matter*. Quando publicar um segundo post sobre o mesmo tema, use a mesma categoria. O Hugo gera a página `categories/hugo/`, que reúne as publicações marcadas com esse termo. No exemplo publicado como site de projeto, o caminho completo fica `/blog/categories/hugo/`.
+
+Gere o site novamente e abra o menu **Sobre** e a página da categoria. Você deve conseguir distinguir um post individual, uma página independente e uma lista de posts gerada a partir dos metadados.
+
+{{< anchor "hospedando-o-código-no-github-e-fazendo-o-deploy-com-o-github-pages" >}}
+
+## Publique com GitHub Pages
+
+Crie um repositório público vazio chamado `blog` na sua conta do GitHub. Nas configurações desse repositório, abra **Settings → Pages** e escolha **GitHub Actions** em **Source**.
+
+Crie `.github/workflows/hugo.yml` no projeto local. Este workflow baixa o tema junto com o projeto, instala o Hugo Extended, gera os arquivos estáticos e publica o resultado.
+
+```yaml
+name: Publicar blog com Hugo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: actions/configure-pages@v6
+        id: pages
+
+      - name: Instalar Hugo Extended
+        env:
+          HUGO_VERSION: "0.158.0"
+        run: |
+          curl --fail --silent --show-error --location \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb" \
+            --output "$RUNNER_TEMP/hugo.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+
+      - name: Gerar site
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: hugo --minify --baseURL "${PAGES_BASE_URL%/}/"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+      - uses: actions/deploy-pages@v5
+        id: deploy
+```
+
+Inclua `public/`, `resources/_gen/` e `.hugo_build.lock` no `.gitignore`. O workflow gera `public/` a partir do código a cada publicação. Na raiz do projeto, faça o primeiro commit e o envio, substituindo `usuario` pela sua conta.
+
+```bash
+git add .
+git commit -m "Cria o blog com Hugo"
+git remote add origin https://github.com/usuario/blog.git
+git push -u origin main
+```
+
+Acompanhe a execução pela aba **Actions**. Se você só conseguir habilitar o Pages depois do primeiro push, selecione **GitHub Actions** nas configurações e rode o workflow pela opção **Run workflow**. Quando o deploy terminar, abra o endereço mostrado na etapa de publicação, confira os estilos e clique no primeiro post. Se a página inicial carregar e o post estiver ausente, confira `draft` e a data do conteúdo. Se o CSS retornar 404, confira o `baseURL` no build e o caminho do site.
+
+## Para continuar
+
+- [Repositório do minicurso de Hugo](https://github.com/MariaCarolinass/minicurso-hugo)
+- [Primeiros passos na documentação do Hugo](https://gohugo.io/getting-started/quick-start/)
+- [Documentação do tema Devise](https://github.com/austingebauer/devise)
+- [Menus na documentação do Hugo](https://gohugo.io/content-management/menus/)
+- [Categorias e taxonomias no Hugo](https://gohugo.io/content-management/taxonomies/)
+- [Guia de deploy do Hugo no GitHub Pages](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)
+- [Sintaxe básica do Markdown](https://www.markdownguide.org/basic-syntax/)

@@ -1,0 +1,55 @@
+<article class="talk-card"{{ with .Get "anchor" }} id="{{ . }}"{{ end }} data-topics="{{ .Get "topic" }}">
+  <header class="talk-heading">
+    <h2>{{ .Get "title" }}</h2>
+    {{ with .Get "presentations" }}
+    {{ range $presentation := transform.Unmarshal . }}
+    <p class="talk-meta">
+      {{- with .event }}{{ . }}{{ end -}}
+      {{- with .location }}{{ if $presentation.event }} · {{ end }}{{ . }}{{ end -}}
+      {{- with .date -}}
+        {{- if or $presentation.event $presentation.location }} · {{ end -}}
+        <time datetime="{{ . }}">{{ if eq (len .) 4 }}{{ . }}{{ else }}{{ time.Format ":date_long" . }}{{ end }}</time>
+      {{- end -}}
+    </p>
+    {{ end }}
+    {{ end }}
+    {{ with .Get "tags" }}
+    <ul class="post-tags talk-tags" role="list" aria-label="Marcadores">
+      {{ range split . "|" }}
+        <li><span class="post-tag-label">{{ . }}</span></li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </header>
+
+  {{ with .Get "image" }}
+    {{ with resources.Get . }}
+      {{ $photo := .Fill "520x390 Center webp q82" }}
+      <img class="talk-photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" loading="lazy" decoding="async" alt="{{ $.Get "image_alt" }}">
+    {{ end }}
+  {{ end }}
+
+  <div class="talk-content">
+    <div class="talk-body">
+      {{ .Inner | markdownify }}
+    </div>
+
+    {{ $slides := .Get "slides" }}
+    {{ $video := .Get "video_url" }}
+    {{ if or $slides $video }}
+      <p class="talk-actions">
+        {{ with $slides }}
+          {{ with site.GetPage . }}
+          <a class="talk-link" href="{{ .RelPermalink }}" aria-label="Abrir slides de {{ .Title }}">Slides</a>
+          {{ else }}
+          {{ errorf "%s: página de slides %q não encontrada" $.Position . }}
+          {{ end }}
+        {{ end }}
+        {{ with $video }}
+          <a class="talk-link" href="{{ . }}" aria-label="Assistir ao vídeo de {{ $.Get "title" }}" target="_blank" rel="noopener noreferrer">Vídeo</a>
+        {{ end }}
+      </p>
+    {{ end }}
+
+  </div>
+</article>

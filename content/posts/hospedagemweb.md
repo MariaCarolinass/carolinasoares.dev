@@ -1,523 +1,115 @@
 ---
+temas: ["engenharia-de-software"]
 
 date: 2024-07-11T00:15:06-03:00
-lastmod: 2026-05-12
-showTableOfContents: true
+lastmod: 2026-12-29
+showToc: true
 tags: ["web", "servidores", "hospedagem", "deploy", "cloud"]
 title: "Como funciona a hospedagem de aplicações web"
 type: "post"
-------------
-
-## Como funciona a hospedagem de aplicações web
-
-Depois que uma aplicação web é desenvolvida, ela precisa ser disponibilizada na internet para que usuários consigam acessá-la.
-
-Esse processo envolve muito mais do que apenas “subir um site”.
-
-Por trás de aplicações modernas existem vários componentes trabalhando juntos:
-
-* servidores;
-* redes;
-* containers;
-* bancos de dados;
-* proxies;
-* serviços em nuvem;
-* pipelines de deploy.
-
-Neste artigo vamos imaginar o seguinte cenário:
-
-> Desenvolvemos uma aplicação backend utilizando Flask e agora precisamos colocá-la online de forma segura, escalável e organizada.
-
-A partir desse exemplo vamos entender como diferentes tecnologias se conectam durante o processo de hospedagem de aplicações web.
-
+description: "Acompanhe uma aplicação Flask do domínio ao deploy para entender DNS, proxy reverso, servidores, containers e operação."
+cover:
+  image: images/artigos/hospedagemweb/capa.webp
+  alt: "Desenho isométrico de um navegador ligado a dois servidores por um cabo laranja."
 ---
+
+{{< anchor "como-funciona-a-hospedagem-de-aplicações-web" >}}
+
+Uma aplicação Flask já roda no seu computador e responde em `http://127.0.0.1:5000`. O próximo passo é fazer com que outra pessoa consiga acessá-la pelo navegador. Para entender o que muda, vamos acompanhar uma requisição a essa mesma aplicação desde o domínio até a resposta e, depois, ver como publicar novas versões.
 
 ## O que acontece quando acessamos um site?
 
-Quando um usuário acessa uma aplicação no navegador, uma sequência de processos acontece até que a página seja carregada.
-
-### Fluxo básico de uma aplicação web
+Imagine que a aplicação mostra uma lista de tarefas. Quando alguém abre a página, o navegador precisa encontrar o servidor, estabelecer uma conexão e enviar a requisição. O DNS resolve o nome do domínio em um endereço. De posse desse endereço, o navegador envia a requisição ao servidor, que encaminha o pedido à aplicação.
 
 ```mermaid
 flowchart LR
-    Usuario[Usuário no navegador]
-    DNS[DNS / Domínio]
-    Nginx[Nginx ou Apache]
-    Backend[Aplicação Backend]
-    Banco[(Banco de Dados)]
+    Navegador[Navegador]
+    DNS[DNS]
+    Proxy[Nginx]
+    WSGI[Gunicorn]
+    Flask[Aplicação Flask]
+    Banco[(Banco de dados)]
 
-    Usuario --> DNS
-    DNS --> Nginx
-    Nginx --> Backend
-    Backend --> Banco
+    Navegador -->|Resolve o domínio| DNS
+    Navegador -->|Envia a requisição HTTPS| Proxy
+    Proxy --> WSGI
+    WSGI --> Flask
+    Flask -->|Consulta as tarefas| Banco
 ```
 
-Nesse fluxo:
+O DNS participa da resolução do domínio. O tráfego HTTP segue do navegador para o endereço resolvido. No exemplo, o Nginx recebe a conexão pública e repassa a requisição ao Gunicorn. A aplicação Flask executa a lógica, consulta o banco quando necessário e devolve HTML ou JSON. O navegador usa a resposta para exibir a lista.
 
-1. o usuário acessa um domínio;
-2. o DNS localiza o servidor;
-3. o servidor web recebe a requisição;
-4. o backend processa os dados;
-5. o banco de dados retorna as informações.
+### Nginx e proxy reverso
 
-Esse é o funcionamento básico de grande parte das aplicações modernas.
+Nginx e Apache são exemplos de servidores HTTP que podem receber tráfego na frente da aplicação. Nessa posição, o servidor atua como **proxy reverso**. Ele pode cuidar da conexão HTTPS, servir arquivos estáticos e encaminhar as demais requisições à aplicação.
 
----
+O Gunicorn tem outro papel nesse exemplo: é o servidor WSGI que executa a aplicação Flask. O servidor iniciado com `flask run` é para desenvolvimento. A [documentação de implantação do Flask](https://flask.palletsprojects.com/en/stable/deploying/) apresenta alternativas para produção e plataformas que já cuidam de parte dessa configuração.
 
-## Infraestrutura
+## Onde a aplicação vai rodar?
 
-Para que tudo isso funcione, precisamos de infraestrutura.
+Você precisa de um ambiente para executar o código e manter os dados disponíveis. Antes de escolher uma máquina, estime o tráfego, o volume de dados e quanto tempo você pode dedicar à operação.
 
-Toda aplicação web depende de recursos computacionais para:
+| Opção | O que significa para a aplicação Flask |
+| --- | --- |
+| Servidor físico próprio | Você controla o hardware e também assume a manutenção da máquina e da rede. |
+| VPS ou máquina virtual | Você administra um sistema Linux provisionado por um provedor, sem gerenciar o equipamento físico. |
+| Plataforma gerenciada | Você publica o código ou uma imagem, e o provedor assume parte da operação, conforme o serviço escolhido. |
 
-* executar código;
-* armazenar arquivos;
-* processar requisições;
-* atender usuários.
+Na nossa VPS, o **frontend** é a interface que o navegador exibe, o **backend** é a aplicação Flask e o **banco de dados** guarda as tarefas. Eles podem começar no mesmo ambiente ou usar serviços separados. Se você optar por uma plataforma gerenciada, parte dessas peças fica atrás da interface de publicação do provedor.
 
-Dependendo do tamanho do sistema, fatores como desempenho e escalabilidade se tornam extremamente importantes.
+### SSH e acesso ao servidor
 
-### Recursos importantes
-
-* memória RAM;
-* processador;
-* armazenamento;
-* velocidade da rede;
-* segurança;
-* disponibilidade.
-
-Essa infraestrutura pode ser construída utilizando:
-
-* servidores físicos;
-* máquinas virtuais;
-* containers;
-* serviços cloud.
-
----
-
-## Servidores físicos vs máquinas virtuais
-
-Historicamente, aplicações eram hospedadas diretamente em servidores físicos.
-
-Com o avanço da virtualização, máquinas virtuais passaram a ser amplamente utilizadas.
-
-Uma máquina virtual (VM) cria ambientes independentes dentro de um mesmo hardware físico.
-
-### Comparação
-
-| Servidor físico         | Máquina virtual           |
-| ----------------------- | ------------------------- |
-| Hardware dedicado       | Compartilha hardware      |
-| Maior controle          | Maior flexibilidade       |
-| Configuração manual     | Provisionamento rápido    |
-| Custo mais alto         | Menor custo               |
-| Escalabilidade limitada | Escalabilidade facilitada |
-
----
-
-## Virtualização
-
-Ferramentas de virtualização ajudam bastante no aprendizado de infraestrutura.
-
-### Ferramentas populares
-
-* [VirtualBox](https://www.virtualbox.org/)
-* [VMware](https://www.vmware.com/)
-
-Essas ferramentas permitem simular servidores localmente.
-
----
-
-## Computação em nuvem
-
-Depois da virtualização, o próximo passo da evolução da infraestrutura foi a computação em nuvem.
-
-Em vez de comprar servidores físicos, empresas passaram a alugar recursos sob demanda.
-
-Hoje, grande parte das aplicações modernas roda em cloud.
-
-### Principais provedores
-
-* [AWS](https://aws.amazon.com/pt/)
-* [Microsoft Azure](https://azure.microsoft.com/pt-br/)
-* [Google Cloud Platform](https://cloud.google.com/)
-* [DigitalOcean](https://www.digitalocean.com/)
-
----
-
-## Vantagens da cloud
-
-A computação em nuvem trouxe várias vantagens:
-
-* escalabilidade;
-* alta disponibilidade;
-* automação;
-* backup;
-* segurança;
-* provisionamento rápido.
-
-Isso tornou a hospedagem muito mais acessível.
-
----
-
-## Provisionando um servidor
-
-Agora imagine que criamos uma VPS Linux em um provedor cloud.
-
-Depois da criação do servidor, precisamos administrá-lo remotamente.
-
-É aqui que entra o SSH.
-
----
-
-## SSH
-
-O SSH (*Secure Shell*) permite acessar servidores remotamente de forma segura.
-
-A maior parte da administração de servidores Linux é realizada através da linha de comando.
-
-### Clientes SSH
-
-* Linux e macOS: [OpenSSH](https://www.openssh.com/)
-* Windows: [PuTTY](https://www.putty.org/)
-
-### Exemplo de acesso
-
-```bash
-ssh usuario@ip-do-servidor
-```
-
----
-
-## Segurança do servidor
-
-Depois de acessar o servidor, precisamos garantir que ele esteja protegido.
-
-Aplicações em produção precisam de:
-
-* controle de permissões;
-* autenticação segura;
-* firewall;
-* HTTPS;
-* atualizações constantes.
-
----
-
-## Firewall UFW
-
-O UFW (*Uncomplicated Firewall*) ajuda a controlar o tráfego do servidor.
-
-### Exemplo
-
-```bash
-sudo ufw allow 80
-sudo ufw allow 443
-sudo ufw enable
-```
-
-Nesse caso:
-
-* porta 80 → HTTP;
-* porta 443 → HTTPS.
-
----
-
-## Aplicações web
-
-Com o servidor configurado, precisamos executar nossa aplicação.
-
-Uma aplicação web normalmente é dividida em frontend e backend.
-
----
-
-## Frontend
-
-O frontend representa a interface visual acessada pelo usuário.
-
-### Tecnologias frontend
-
-* HTML;
-* CSS;
-* JavaScript;
-* React;
-* Vue;
-* Angular.
-
----
-
-## Backend
-
-O backend é responsável por:
-
-* regras de negócio;
-* autenticação;
-* APIs;
-* processamento;
-* comunicação com banco de dados.
-
-### Linguagens backend
-
-* Python;
-* JavaScript;
-* PHP.
-
-### Frameworks backend
-
-* Flask;
-* Django;
-* Laravel;
-* Express.
-
-No nosso exemplo, vamos imaginar uma aplicação Flask.
-
----
-
-## Banco de dados
-
-Grande parte das aplicações precisa armazenar informações.
-
-### Bancos relacionais populares
-
-* PostgreSQL;
-* MySQL;
-* MariaDB.
-
-O backend é responsável por se comunicar com esses bancos.
-
----
-
-## Servidores web
-
-Agora surge outro componente importante.
-
-O Flask sozinho não costuma ficar exposto diretamente na internet.
-
-Normalmente utilizamos um servidor web intermediário.
-
-### Servidores HTTP populares
-
-* [Apache](https://httpd.apache.org/)
-* [Nginx](https://nginx.org/)
-* [Gunicorn](https://gunicorn.org/)
-
-Aprenda a configurar um servidor Apache 2 em máquina virtual: [tutorials/apache](/tutorials/apache)
-
----
-
-## Nginx e proxy reverso
-
-O Nginx frequentemente atua como proxy reverso.
-
-Ele recebe requisições dos usuários e encaminha para a aplicação backend.
-
-### Fluxo utilizando proxy reverso
-
-```mermaid
-flowchart LR
-    Usuario --> Nginx
-    Nginx --> Flask
-    Flask --> Banco
-```
-
-Essa abordagem melhora:
-
-* segurança;
-* desempenho;
-* gerenciamento de conexões.
-
----
-
-## Containers e Docker
-
-Depois de configurar servidor e backend, surge outro desafio:
-
-> Como garantir que a aplicação funcione da mesma forma em qualquer ambiente?
-
-É aqui que containers entram.
-
-Docker permite empacotar aplicações junto com todas as suas dependências.
-
----
-
-## Vantagens do Docker
-
-* isolamento;
-* portabilidade;
-* padronização;
-* facilidade de deploy;
-* escalabilidade.
-
----
-
-## Fluxo simplificado com Docker
-
-```mermaid
-flowchart LR
-    Dev[Desenvolvedor] --> Docker[Container Docker]
-    Docker --> Registry[Docker Hub]
-    Registry --> Server[Servidor]
-```
-
-Com containers, a aplicação pode ser executada praticamente da mesma forma em:
-
-* desenvolvimento;
-* testes;
-* produção.
-
----
-
-## Kubernetes e orquestração
-
-Em aplicações maiores, múltiplos containers precisam ser gerenciados.
-
-Ferramentas como Kubernetes ajudam na:
-
-* escalabilidade;
-* distribuição;
-* alta disponibilidade;
-* automação.
-
----
-
-## Git e GitHub
-
-Antes do deploy, o código normalmente é armazenado em repositórios Git.
-
-### Funções do Git
-
-* versionamento;
-* colaboração;
-* histórico;
-* rollback.
-
-### Plataformas populares
-
-* GitHub;
-* GitLab.
-
----
+Ao operar uma VPS, o SSH é um dos meios de administração remota. Um comando típico é `ssh usuario@ip-do-servidor`, com o usuário e o endereço fornecidos pelo provedor. Em uma instalação própria, planeje como vai manter o acesso administrativo, aplicar atualizações, configurar HTTPS e restringir os serviços que precisam ficar acessíveis pela rede. O banco da lista de tarefas, por exemplo, geralmente precisa aceitar conexões da aplicação.
 
 ## Deploy da aplicação
 
-Agora finalmente podemos publicar nossa aplicação.
+Deploy é colocar uma versão da aplicação em execução no ambiente que atende os usuários. Para a lista de tarefas, o percurso começa com o código versionado e termina quando a versão nova responde a uma requisição real.
 
-Deploy é o processo de disponibilizar o sistema em produção.
+1. Identifique a versão a publicar e rode os testes.
+2. Instale as dependências ou gere uma imagem do container.
+3. Configure o ambiente e a conexão com o banco.
+4. Coloque a aplicação em execução e confirme que o proxy consegue alcançá-la.
+5. Abra a página pelo domínio e confirme que a lista carrega com os dados esperados.
 
-Esse processo geralmente envolve:
+### Containers e Docker
 
-1. envio do código;
-2. instalação de dependências;
-3. configuração do ambiente;
-4. execução da aplicação;
-5. configuração do servidor web;
-6. monitoramento.
-
----
-
-## Fluxo moderno de deploy
+O Docker permite empacotar o código e suas dependências em uma imagem. Se a aplicação rodar em container, a imagem pode ser criada no pipeline, enviada a um registro e executada na VPS ou na plataforma escolhida. Configurações específicas do ambiente, como o endereço do banco, continuam separadas da imagem. Planeje onde os dados persistem quando um container é substituído.
 
 ```mermaid
 flowchart LR
-    GitHub[GitHub] --> CI[CI/CD]
-    CI --> Docker[Docker]
-    Docker --> VPS[Servidor VPS]
-    VPS --> Usuarios[Usuários]
+    Codigo[Versão no Git] --> Testes[Testes]
+    Testes --> Imagem[Imagem da aplicação]
+    Imagem --> Registro[Registro de imagens]
+    Registro --> Servidor[Ambiente de produção]
+    Servidor --> Checagem[Checagem após o deploy]
 ```
 
-Nesse fluxo:
+Não é preciso usar containers para publicar uma aplicação Flask. Nesse caso, o pipeline instala as dependências na máquina e atualiza o serviço de outra forma. O conceito de deploy é o mesmo.
 
-* o código é enviado para o GitHub;
-* pipelines automatizados executam testes;
-* containers são gerados;
-* a aplicação é implantada automaticamente.
+### CI/CD
 
----
+A integração contínua pode rodar os testes a cada mudança. Um pipeline de entrega também pode preparar o pacote ou a imagem e promover a versão para o ambiente adequado. GitHub Actions, GitLab CI e Jenkins são exemplos de ferramentas que ajudam a automatizar essas etapas.
 
-## CI/CD
+## O que muda quando a aplicação cresce?
 
-Ferramentas de CI/CD ajudam a automatizar:
+Depois de publicar, acompanhe erros, tempo de resposta e uso de recursos antes de escolher uma ferramenta nova. Para a lista de tarefas, a medida depende de onde está o gargalo:
 
-* testes;
-* build;
-* deploy;
-* validações.
+- **Arquivos estáticos:** uma CDN pode atender imagens, CSS e JavaScript mais perto do público.
+- **Processamento das requisições:** pode fazer sentido rodar várias instâncias e distribuir o tráfego. Confira se os dados de cada usuário continuam acessíveis ao trocar de instância.
+- **Consultas lentas:** investigue o acesso ao banco antes de aumentar o número de instâncias da aplicação.
+- **Muitos serviços e containers:** a orquestração com ferramentas como Kubernetes pode ajudar a coordenar as implantações e a operação.
 
-### Exemplos
+Acompanhe uma requisição do navegador até a aplicação e confira o que acontece quando uma versão muda. Esses dois caminhos ajudam a localizar o próximo problema, seja no domínio, no proxy, no código ou no banco.
 
-* GitHub Actions;
-* GitLab CI;
-* Jenkins.
+{{< anchor "links-úteis" >}}
 
----
+## Para continuar
 
-## CDN e escalabilidade
-
-À medida que aplicações crescem, surge a necessidade de melhorar desempenho global.
-
-É aqui que entram CDNs.
-
-CDNs (*Content Delivery Networks*) distribuem arquivos em servidores espalhados pelo mundo.
-
----
-
-## Benefícios de CDN
-
-* cache;
-* menor latência;
-* alta disponibilidade;
-* redução de carga no servidor.
-
----
-
-## Escalabilidade
-
-Aplicações modernas precisam suportar crescimento.
-
-Escalabilidade significa conseguir atender mais usuários sem comprometer desempenho.
-
-### Estratégias comuns
-
-* load balancing;
-* containers;
-* múltiplos servidores;
-* cache;
-* CDN.
-
----
-
-## Conclusão
-
-Hospedar uma aplicação web envolve muito mais do que apenas colocar um sistema online.
-
-Infraestrutura moderna conecta várias tecnologias trabalhando juntas:
-
-* cloud;
-* Linux;
-* SSH;
-* servidores web;
-* backend;
-* bancos de dados;
-* Docker;
-* CI/CD;
-* escalabilidade.
-
-Com o avanço da computação em nuvem e das ferramentas modernas de deploy, aplicações se tornaram mais acessíveis, automatizadas e escaláveis.
-
-Entender como essas peças se conectam é fundamental para qualquer desenvolvedor que deseja trabalhar com aplicações modernas em produção.
-
----
-
-## Links úteis
-
-* [https://nginx.org/](https://nginx.org/)
-* [https://httpd.apache.org/](https://httpd.apache.org/)
-* [https://gunicorn.org/](https://gunicorn.org/)
-* [https://docs.docker.com/](https://docs.docker.com/)
-* [https://aws.amazon.com/pt/](https://aws.amazon.com/pt/)
-* [https://azure.microsoft.com/pt-br/](https://azure.microsoft.com/pt-br/)
-* [https://cloud.google.com/](https://cloud.google.com/)
-* [https://www.digitalocean.com/](https://www.digitalocean.com/)
-* [https://www.openssh.com/](https://www.openssh.com/)
-* [https://git-scm.com/](https://git-scm.com/)
-* [https://github.com/](https://github.com/)
-* [https://developer.mozilla.org/pt-BR/](https://developer.mozilla.org/pt-BR/)
+- [Configuração de um servidor Apache em máquina virtual](/tutorials/apache/)
+- [Docker na prática](/tutorials/docker/) · [Documentação do Docker](https://docs.docker.com/)
+- [Deploy em produção na documentação do Flask](https://flask.palletsprojects.com/en/stable/deploying/)
+- [Nginx](https://nginx.org/) · [Apache HTTP Server](https://httpd.apache.org/) · [Gunicorn](https://gunicorn.org/)
+- [Introdução à web na MDN](https://developer.mozilla.org/pt-BR/)
+- [OpenSSH](https://www.openssh.com/) · [PuTTY](https://www.putty.org/)
+- [Git](https://git-scm.com/) · [GitHub](https://github.com/)
+- Provedores de nuvem: [AWS](https://aws.amazon.com/pt/), [Azure](https://learn.microsoft.com/pt-br/azure/), [Google Cloud](https://cloud.google.com/) e [DigitalOcean](https://www.digitalocean.com/).

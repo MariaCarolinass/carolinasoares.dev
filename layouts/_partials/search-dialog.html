@@ -1,0 +1,18 @@
+{{- $index := site.Home.OutputFormats.Get "JSON" -}}
+{{- $search := resources.Get "js/fastsearch.js" -}}
+{{- /* PaperMod resolves the index from /busca/. The dialog also opens on nested pages. */ -}}
+{{- $fetch := "fetch('../index.json')" -}}
+{{- if not (strings.Contains $search.Content $fetch) -}}
+    {{- errorf "Review the search dialog integration after updating PaperMod: index fetch not found." -}}
+{{- end -}}
+{{- $url := $index.RelPermalink | jsonify -}}
+{{- $source := replace $search.Content $fetch (printf "fetch(%s)" $url) -}}
+{{- $script := resources.FromString "assets/js/search-dialog.js" (print (resources.Get "js/license.js").Content "\n" $source) | js.Build (dict "params" (dict "search" site.Params.search "fuseOpts" site.Params.fuseOpts)) | resources.Minify | fingerprint -}}
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-dialog-title"
+    data-script="{{ $script.RelPermalink }}" data-integrity="{{ $script.Data.Integrity }}">
+    <header class="search-dialog-header">
+        <h2 id="search-dialog-title">Busca</h2>
+        <form method="dialog"><button type="submit">Fechar</button></form>
+    </header>
+    {{ partial "search-box.html" . }}
+</dialog>

@@ -1,0 +1,121 @@
+.talks-page .talk-card {
+  background: transparent;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 1.2rem;
+}
+
+.talks-page .talk-card + .talk-card {
+  margin-top: var(--content-gap);
+}
+
+.talks-page .talk-card h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+
+.talks-page .talk-heading:has(.talk-meta) h2 {
+  margin-bottom: .35rem;
+}
+
+.talks-page .talk-heading .talk-meta {
+  margin: 0;
+  color: var(--secondary);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.talks-page .talk-photo {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 0 .85rem;
+}
+
+@media (min-width: 700px) {
+  .talks-page .talk-card:has(> .talk-photo) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 31%);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "heading photo"
+      "body    photo";
+    column-gap: var(--gap);
+  }
+
+  .talks-page .talk-heading {
+    grid-area: heading;
+  }
+
+  .talks-page .talk-content {
+    grid-area: body;
+  }
+
+  .talks-page .talk-photo {
+    grid-area: photo;
+    justify-self: end;
+    margin: 0;
+  }
+}
+
+.talks-page .talk-body > * + * {
+  margin-top: 0.95rem;
+}
+
+.talks-page .talk-body a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.talks-page .talk-tags {
+  margin-block: .65rem .9rem;
+  padding-inline-start: 0;
+}
+
+.talks-page .talk-tags li {
+  margin-top: 0;
+}
+
+.talks-page .talk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.talks-page .talk-actions .talk-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: .3rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--accent);
+  background: var(--entry);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.talks-page .talk-actions .talk-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+html[data-theme="dark"] .talks-page .talk-card {
+  background: transparent;
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .talks-page .talk-card {
+    padding-bottom: 1rem;
+  }
+
+  .talks-page .talk-actions {
+    gap: 0.75rem;
+  }
+}

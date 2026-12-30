@@ -1,0 +1,29 @@
+{{ define "main" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+</header>
+{{ with hugo.Data.portfolio.projects }}
+<section class="project-collection" aria-label="Portfólio de projetos">
+    {{ partial "project-cards.html" (dict "projects" .) }}
+</section>
+{{ end }}
+{{ with .Params.repositories }}
+<section class="project-collection" aria-labelledby="project-repositories-title">
+    <h2 id="project-repositories-title">{{ .title }}</h2>
+    <a class="project-repositories-link" href="{{ .url }}">
+        {{ .label }}
+        {{ with .image }}
+            {{ with resources.Get . }}
+                {{ $photo := .Resize "136x webp q85" }}
+                {{ $retina := .Resize "272x webp q85" }}
+                <span class="project-repositories-egg" aria-hidden="true">
+                    <img src="{{ $photo.RelPermalink }}" srcset="{{ $retina.RelPermalink }} 2x"
+                        width="{{ $photo.Width }}" height="{{ $photo.Height }}" decoding="async" alt="">
+                </span>
+            {{ end }}
+        {{ end }}
+    </a>
+</section>
+{{ end }}
+<script defer src="{{ "js/project-metrics.js" | relURL }}"></script>
+{{ end }}

@@ -1,0 +1,16 @@
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-skip-link" href="#site-content">Pular para o conteúdo</a>
+        <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}, início">{{ site.Title }}</a>
+
+        {{ partial "header-menu.html" (dict "page" . "menu" "main" "label" "Navegação principal") }}
+
+        <div class="site-header-tools">
+            {{ partial "header-menu.html" (dict "page" . "menu" "utility" "label" "Atalhos") }}
+        </div>
+    </div>
+</header>
+<div id="site-content" tabindex="-1"></div>
+{{ if ne .Layout "search" }}
+    {{ partialCached "search-dialog.html" . site.Language.Name }}
+{{ end }}

@@ -1,417 +1,91 @@
 ---
+temas: ["engenharia-de-software"]
 date: 2026-02-06
-lastmod: 2026-02-06
-showTableOfContents: true
+lastmod: 2026-12-29
+showToc: true
 tags: ["Python", "random", "programação", "bibliotecas"]
 title: "Trabalhando com números aleatórios em Python usando a biblioteca random"
-description: "Aprenda como funciona a biblioteca random do Python e explore funções úteis para jogos, simulações e automação."
+description: "Use o módulo random para sortear números, embaralhar cartas e reproduzir uma partida nos testes."
 type: "post"
-------------
-
-## Trabalhando com números aleatórios em Python usando a biblioteca random
-
-A geração de números aleatórios é extremamente utilizada em programação.
-
-Ela aparece em:
-
-* jogos;
-* simulações;
-* sorteios;
-* inteligência artificial;
-* testes;
-* criptografia;
-* automação.
-
-No Python, uma das formas mais simples de trabalhar com aleatoriedade é utilizando a biblioteca `random`.
-
-Neste artigo vamos explorar:
-
-* como funciona o módulo `random`;
-* principais funções;
-* exemplos práticos;
-* aplicações comuns.
-
+cover:
+  image: images/artigos/random-python/capa.webp
+  alt: "Três dados em pixel art sobre fundo amarelo, com um deles no ar durante o lançamento."
 ---
 
-## O que é a biblioteca random?
+{{< anchor "trabalhando-com-números-aleatórios-em-python-usando-a-biblioteca-random" >}}
 
-A biblioteca `random` é um módulo nativo do Python responsável por gerar valores pseudoaleatórios.
+Em um [jogo de adivinhação](/tutorials/jogo-adivinhacao-python/), precisamos escolher um número secreto antes de começar a rodada. Se o jogo falhar, pode ser útil repetir a rodada para descobrir o que aconteceu. O módulo `random` do Python permite gerar os valores da partida e controlar essa repetição.
 
-Ela já vem instalada por padrão.
+## Gerando números para uma partida
 
----
-
-## Importando o módulo
-
-### Exemplo
-
-```python
-import random
-```
-
----
-
-## O que são números pseudoaleatórios?
-
-Computadores normalmente não geram números verdadeiramente aleatórios.
-
-Os valores são produzidos através de algoritmos matemáticos.
-
-Por isso, o termo correto costuma ser:
-
-```text
-Pseudoaleatório
-```
-
----
-
-## Fluxo simplificado
-
-```mermaid
-flowchart LR
-    Seed[Seed]
-    Algoritmo[Algoritmo]
-    Numero[Numero Gerado]
-
-    Seed --> Algoritmo
-    Algoritmo --> Numero
-```
-
----
-
-## Gerando números inteiros
-
-Uma das funções mais utilizadas é `randint()`.
-
-### Exemplo
+O módulo `random` faz parte da biblioteca padrão. Para escolher um inteiro de 1 a 100, use `randint(1, 100)`. Os dois extremos fazem parte do intervalo.
 
 ```python
 import random
 
-numero = random.randint(1, 10)
-
-print(numero)
-```
-
----
-
-## Como funciona randint?
-
-A função gera um número inteiro dentro de um intervalo.
-
-### Estrutura
-
-```python
-random.randint(inicio, fim)
-```
-
----
-
-## Exemplo prático
-
-```python
-random.randint(1, 100)
-```
-
-Pode gerar:
-
-```text
-15
-82
-47
-```
-
----
-
-## Gerando números decimais
-
-Também podemos gerar números de ponto flutuante.
-
-### Exemplo
-
-```python
-random.random()
-```
-
----
-
-## Resultado esperado
-
-```text
-0.73452
-```
-
-A função retorna um número entre:
-
-```text
-0.0 e 1.0
-```
-
----
-
-## Trabalhando com intervalos decimais
-
-### Exemplo
-
-```python
-random.uniform(1, 10)
-```
-
----
-
-## Escolhendo elementos aleatórios
-
-Outra funcionalidade muito útil é selecionar elementos de listas.
-
-### Exemplo
-
-```python
-nomes = ['Ana', 'Carlos', 'Maria']
-
-print(random.choice(nomes))
-```
-
----
-
-## Fluxo de escolha aleatória
-
-```mermaid
-flowchart LR
-    Lista[Lista]
-    Choice[random.choice]
-    Resultado[Elemento Escolhido]
-
-    Lista --> Choice
-    Choice --> Resultado
-```
-
----
-
-## Embaralhando listas
-
-Também podemos embaralhar elementos.
-
-### Exemplo
-
-```python
-cartas = [1,2,3,4,5]
-
-random.shuffle(cartas)
-```
-
----
-
-## Antes e depois
-
-| Antes       | Depois      |
-| ----------- | ----------- |
-| [1,2,3,4,5] | [3,1,5,2,4] |
-
----
-
-## Selecionando múltiplos valores
-
-### Exemplo
-
-```python
-numeros = [1,2,3,4,5]
-
-random.sample(numeros, 2)
-```
-
----
-
-## Resultado esperado
-
-```text
-[2,5]
-```
-
----
-
-## Sorteios simples
-
-A biblioteca `random` é muito utilizada em sorteios.
-
-### Exemplo
-
-```python
-participantes = ['Ana', 'Carlos', 'João']
-
-vencedor = random.choice(participantes)
-
-print(vencedor)
-```
-
----
-
-## Simulações
-
-Números aleatórios também são utilizados em simulações.
-
-### Exemplo de dado
-
-```python
-dado = random.randint(1, 6)
-```
-
----
-
-## Fluxo de simulação
-
-```mermaid
-flowchart TD
-    Evento[Evento]
-    Random[Aleatoriedade]
-    Resultado[Resultado]
-
-    Evento --> Random
-    Random --> Resultado
-```
-
----
-
-## Jogos e aleatoriedade
-
-Grande parte dos jogos depende de números aleatórios.
-
-### Exemplos
-
-* cartas;
-* inimigos;
-* mapas;
-* loot;
-* eventos;
-* posições.
-
----
-
-## Exemplo: jogo da adivinhação
-
-Um uso clássico é em jogos da adivinhação.
-
-### Exemplo
-
-```python
 numero_secreto = random.randint(1, 100)
+dado = random.randint(1, 6)
+
+print(numero_secreto)
+print(dado)
 ```
 
-Nesse caso, o jogador precisa descobrir o valor gerado.
+O primeiro número pode ser usado na adivinhação. O segundo simula um dado de seis faces. Execute o trecho mais de uma vez e compare as saídas. Os valores podem mudar a cada execução, mas cada um deve respeitar seu intervalo.
 
----
+Se o jogo também usa valores decimais, `random.random()` gera um número a partir de zero e abaixo de um. Para um intervalo de valores como a duração de uma pausa, use `random.uniform(1.5, 3.0)`.
 
-## Seeds
+## Escolhendo e embaralhando elementos
 
-A função `seed()` permite controlar a geração pseudoaleatória.
+Para distribuir cartas ou sortear quem começa a partida, a entrada já é uma lista. A função que você escolhe depende de quantos elementos quer obter e se a lista original pode mudar.
 
-### Exemplo
+| Objetivo | Função | Efeito |
+| --- | --- | --- |
+| Sortear quem começa | `random.choice(jogadores)` | Retorna um elemento. |
+| Retirar duas cartas distintas de um baralho sem cartas repetidas | `random.sample(baralho, 2)` | Retorna uma nova lista, sem selecionar a mesma posição duas vezes. |
+| Embaralhar todo o baralho | `random.shuffle(baralho)` | Altera a ordem da lista original. |
 
 ```python
-random.seed(10)
+import random
+
+jogadores = ["Ana", "Carlos", "Maria"]
+baralho = ["ás", "rei", "dama", "valete"]
+
+print("Começa:", random.choice(jogadores))
+print("Cartas para a rodada:", random.sample(baralho, 2))
+random.shuffle(baralho)
+print("Ordem do baralho:", baralho)
 ```
 
----
+`sample` seleciona sem reposição dentro da chamada e mantém o baralho original intacto. Se for necessário retirar as cartas também nas próximas rodadas, remova da coleção as que foram distribuídas.
 
-## Por que usar seed?
+## Seeds e resultados reproduzíveis
 
-Seeds ajudam a reproduzir resultados.
-
-Isso é útil em:
-
-* testes;
-* simulações;
-* debugging;
-* machine learning.
-
----
-
-## Exemplo reproduzível
+O módulo gera valores **pseudoaleatórios**. Ele produz uma sequência a partir de um estado inicial, que pode ser definido com uma *seed*. Ao testar, crie um gerador local com `random.Random(seed)`. Isso evita mudar o estado do gerador que outras partes do programa possam estar usando.
 
 ```python
-random.seed(1)
+import random
 
-print(random.randint(1, 10))
+
+def lancar_dados(seed, quantidade):
+    gerador = random.Random(seed)
+    return [gerador.randint(1, 6) for _ in range(quantidade)]
+
+
+rodada = lancar_dados(42, 5)
+
+print(rodada)
+assert rodada == lancar_dados(42, 5)
+assert all(1 <= valor <= 6 for valor in rodada)
 ```
 
-Executando novamente, o resultado será o mesmo.
+Os testes conferem se a mesma inicialização reproduz a rodada e se todos os valores ficam entre 1 e 6. Para reproduzir o teste, mantenha a versão do ambiente e a ordem das chamadas ao gerador.
 
----
+Use `random` para jogos, sorteios simples e simulações. Para valores que precisam ser imprevisíveis, como tokens de segurança, a biblioteca padrão oferece o módulo [`secrets`](https://docs.python.org/3/library/secrets.html).
 
-## Segurança e random
+{{< anchor "referências" >}}
 
-A biblioteca `random` não é recomendada para aplicações criptográficas.
+## Para continuar
 
-Para segurança, Python possui o módulo:
-
-```python
-secrets
-```
-
----
-
-## random vs secrets
-
-| Biblioteca | Objetivo                 |
-| ---------- | ------------------------ |
-| random     | Jogos e simulações       |
-| secrets    | Segurança e criptografia |
-
----
-
-## Exemplo com secrets
-
-```python
-import secrets
-
-numero = secrets.randbelow(10)
-```
-
----
-
-## Aplicações práticas
-
-A biblioteca `random` pode ser utilizada em:
-
-* jogos;
-* sistemas de sorteio;
-* testes automatizados;
-* IA;
-* simulações;
-* embaralhamento de dados.
-
----
-
-## Conceitos importantes aprendidos
-
-Mesmo uma biblioteca simples ajuda bastante no aprendizado de:
-
-* geração de dados;
-* lógica de programação;
-* manipulação de listas;
-* estruturas de controle;
-* simulações.
-
----
-
-## Conclusão
-
-A biblioteca `random` é uma das ferramentas mais simples e úteis do Python.
-
-Mesmo sendo pequena, ela possui aplicações extremamente importantes em:
-
-* jogos;
-* automação;
-* testes;
-* simulações.
-
-Além disso, é uma ótima biblioteca para iniciantes praticarem lógica de programação e experimentarem conceitos de aleatoriedade.
-
-Com o tempo, conceitos simples como geração de números aleatórios podem evoluir para aplicações muito mais complexas envolvendo inteligência artificial, estatística e ciência de dados.
-
----
-
-## Referências
-
-* [https://docs.python.org/3/library/random.html](https://docs.python.org/3/library/random.html)
-* [https://docs.python.org/3/library/secrets.html](https://docs.python.org/3/library/secrets.html)
-* [https://realpython.com/python-random/](https://realpython.com/python-random/)
+- [Documentação do módulo `random`](https://docs.python.org/3/library/random.html)
+- [Documentação do módulo `secrets`](https://docs.python.org/3/library/secrets.html)
+- [Exemplos de números aleatórios em Python](https://realpython.com/python-random/)

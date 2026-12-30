@@ -1,0 +1,5 @@
+{{- if .IsSingle -}}
+    {{- partial "papermod-cover.html" . -}}
+{{- else if not .isHidden -}}
+    {{- partialCached "content-preview.html" .cxt .cxt.RelPermalink -}}
+{{- end -}}

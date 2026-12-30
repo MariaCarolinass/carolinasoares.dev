@@ -1,357 +1,112 @@
 ---
+temas: ["engenharia-de-software"]
 date: 2025-03-16
-lastmod: 2026-05-12
-showTableOfContents: true
+lastmod: 2026-12-29
+showToc: true
 tags: ["C", "ponteiros", "memória", "programação"]
 title: "Entendendo ponteiros em C"
 type: "post"
-------------
-
-Os ponteiros são um dos conceitos mais importantes — e também mais temidos — da linguagem C.
-
-Embora possam parecer complexos no início, ponteiros são fundamentais para manipulação de memória, criação de estruturas dinâmicas, otimização de desempenho e desenvolvimento de sistemas de baixo nível.
-
-Grande parte do poder da linguagem C vem justamente da possibilidade de acessar diretamente endereços de memória.
-
-Neste artigo vamos entender o que são ponteiros, como funcionam e como utilizá-los corretamente.
-
+description: "Acompanhe um inteiro em C para entender endereços, dereferência, passagem para funções e arrays."
+cover:
+  image: images/artigos/ponteiros/capa.webp
+  alt: "Uma seta amarela aponta para a célula central de uma grade que representa a memória."
 ---
+
+Como uma função pode alterar uma variável declarada em outra parte do programa? Em C, uma maneira é passar o endereço da variável. A função recebe uma cópia desse endereço e pode acessar a variável original usando um **ponteiro**.
+
+Vamos acompanhar um mesmo número desde a declaração do ponteiro até a chamada de uma função que o altera.
 
 ## O que são ponteiros?
 
-Um ponteiro é uma variável capaz de armazenar o endereço de memória de outra variável.
-
-Enquanto variáveis comuns armazenam valores, ponteiros armazenam referências para locais da memória.
-
-### Relação entre variável e ponteiro
-
-```mermaid
-flowchart LR
-    X[Variável x = 10]
-    MEM[(Endereço de memória)]
-    PTR[Ponteiro y]
-
-    X --> MEM
-    PTR --> MEM
-```
-
-Isso permite acessar e modificar valores indiretamente através do endereço armazenado.
-
----
-
-## Endereços de memória
-
-Toda variável criada em um programa ocupa um espaço na memória.
-
-Esse espaço possui um endereço único.
-
-Na linguagem C, utilizamos o operador `&` para obter o endereço de memória de uma variável.
-
-### Exemplo
-
-```c
-int x = 10;
-printf("%p", &x);
-```
-
-A saída será algo semelhante a:
-
-```text
-0x7fffffffda04
-```
-
-O valor exato varia dependendo da execução do programa e do sistema operacional.
-
----
-
-## Declarando ponteiros
-
-Para declarar um ponteiro utilizamos o operador `*`.
-
-### Estrutura básica
-
-```c
-int *ponteiro;
-```
-
-Nesse caso:
-
-* `int` indica o tipo armazenado;
-* `*` indica que a variável é um ponteiro;
-* `ponteiro` é o nome da variável.
-
----
-
-## Primeiro exemplo com ponteiros
+Um ponteiro armazena um endereço. Se `idade` é um `int`, a expressão `&idade` obtém seu endereço e `int *ponteiro` declara um ponteiro para `int`. Depois de inicializá-lo, `*ponteiro` acessa o valor que está naquele endereço.
 
 ```c
 #include <stdio.h>
 
 int main(void) {
-    int x = 10;
-    int *y;
+    int idade = 20;
+    int *ponteiro = &idade;
 
-    y = &x;
+    printf("Endereço de idade: %p\n", (void *)&idade);
+    printf("Endereço guardado: %p\n", (void *)ponteiro);
+    printf("Valor antes: %d\n", *ponteiro);
 
-    printf("x = %d\n", x);
-    printf("*y = %d\n", *y);
-    printf("y = %p\n", y);
+    *ponteiro = 21;
+    printf("Valor depois: %d\n", idade);
 
     return 0;
 }
 ```
 
----
+As duas primeiras linhas exibem o mesmo endereço naquela execução. A terceira mostra `20` e a última mostra `21`. O endereço concreto pode mudar entre execuções. Em uma chamada a `printf`, o formato `%p` espera um ponteiro convertido para `void *`.
 
-### O que acontece nesse código?
+O asterisco tem dois papéis no exemplo. Na declaração `int *ponteiro`, ele indica o tipo da variável. Na expressão `*ponteiro = 21`, ele acessa o objeto apontado. A atribuição muda `idade`, enquanto o ponteiro continua guardando o endereço dela.
 
-#### 1. Variável comum
+## Alterando uma variável dentro de uma função
 
-```c
-int x = 10;
-```
-
-A variável `x` é criada e recebe o valor `10`.
-
----
-
-#### 2. Criação do ponteiro
-
-```c
-int *y;
-```
-
-O ponteiro `y` é declarado.
-
-Ele será capaz de armazenar o endereço de uma variável do tipo `int`.
-
----
-
-#### 3. Associação do ponteiro
-
-```c
-y = &x;
-```
-
-Aqui utilizamos `&x` para obter o endereço de memória da variável `x`.
-
-Esse endereço é armazenado em `y`.
-
----
-
-### Visualização da memória
-
-```mermaid
-flowchart LR
-    X[x = 10]
-    END[(0x7fffffffda04)]
-    Y[y]
-
-    X --> END
-    Y --> END
-```
-
-O ponteiro `y` agora aponta para o mesmo endereço de memória de `x`.
-
----
-
-## Operador de dereferência
-
-O operador `*` também é utilizado para acessar o valor armazenado no endereço apontado pelo ponteiro.
-
-### Exemplo
-
-```c
-printf("%d", *y);
-```
-
-Nesse caso:
-
-* `y` contém o endereço de memória;
-* `*y` acessa o valor armazenado naquele endereço.
-
-Portanto, `*y` será igual a `10`.
-
----
-
-## Alterando valores através do ponteiro
-
-Uma das características mais importantes dos ponteiros é permitir modificar valores indiretamente.
-
-### Exemplo
+Agora extraímos a operação para uma função. Ao passar `&idade`, fornecemos o endereço que a função precisa para incrementar a variável original.
 
 ```c
 #include <stdio.h>
 
+void incrementar(int *valor) {
+    (*valor)++;
+}
+
 int main(void) {
-    int x = 10;
-    int *y;
+    int idade = 20;
 
-    y = &x;
-
-    x = 20;
-
-    printf("x = %d\n", x);
-    printf("*y = %d\n", *y);
-    printf("y = %p\n", y);
+    incrementar(&idade);
+    printf("%d\n", idade);  // 21
 
     return 0;
 }
 ```
 
----
-
-### Resultado esperado
-
-```text
-x = 20
-*y = 20
-y = 0x7fffffffda04
-```
-
-O endereço armazenado em `y` continua sendo o mesmo.
-
-Como `y` aponta para `x`, qualquer alteração em `x` também será refletida em `*y`.
-
----
-
-## Alterando a variável pelo ponteiro
-
-Também é possível alterar diretamente o valor da variável utilizando o ponteiro.
-
-### Exemplo
-
-```c
-#include <stdio.h>
-
-int main(void) {
-    int x = 10;
-    int *y = &x;
-
-    *y = 50;
-
-    printf("x = %d\n", x);
-
-    return 0;
-}
-```
-
-### Saída
-
-```text
-x = 50
-```
-
-Nesse caso:
-
-```c
-*y = 50;
-```
-
-modifica diretamente o valor armazenado no endereço de `x`.
-
----
-
-## Fluxo de funcionamento dos ponteiros
-
-```mermaid
-flowchart TD
-    Variavel[Variável x]
-    Endereco[Endereço de memória]
-    Ponteiro[Ponteiro y]
-    Deref[Operador *]
-    Valor[Valor armazenado]
-
-    Variavel --> Endereco
-    Ponteiro --> Endereco
-    Deref --> Valor
-```
-
----
-
-## Ponteiros e memória
-
-Ponteiros são muito utilizados para:
-
-* manipulação de memória;
-* alocação dinâmica;
-* arrays;
-* strings;
-* estruturas;
-* funções;
-* sistemas operacionais;
-* desenvolvimento embarcado.
-
-Grande parte da eficiência da linguagem C está relacionada ao controle direto da memória.
-
----
-
-## Cuidados importantes
-
-Apesar de poderosos, ponteiros exigem atenção.
-
-Problemas comuns incluem:
-
-| Problema                  | Descrição                    |
-| ------------------------- | ---------------------------- |
-| Ponteiro nulo             | Ponteiro sem endereço válido |
-| Ponteiro não inicializado | Endereço aleatório           |
-| Vazamento de memória      | Memória não liberada         |
-| Segmentation fault        | Acesso inválido à memória    |
-
-### Exemplo de ponteiro nulo
-
-```c
-int *p = NULL;
-```
-
-Inicializar ponteiros corretamente ajuda a evitar erros difíceis de identificar.
-
----
+A função recebe `valor` por valor, como qualquer argumento em C. A cópia guarda o mesmo endereço. Os parênteses em `(*valor)++` deixam claro que o incremento se aplica ao inteiro apontado.
 
 ## Ponteiros e arrays
 
-Arrays possuem forte relação com ponteiros.
-
-O nome de um array representa o endereço do primeiro elemento.
-
-### Exemplo
+Em muitas expressões, um array é convertido em ponteiro para o primeiro elemento. Isso permite passar o array a uma função que também recebe a quantidade de elementos disponíveis.
 
 ```c
-int numeros[3] = {1, 2, 3};
+#include <stddef.h>
+#include <stdio.h>
 
-printf("%d", *numeros);
+int somar(const int *numeros, size_t quantidade) {
+    int total = 0;
+
+    for (size_t i = 0; i < quantidade; ++i) {
+        total += numeros[i];
+    }
+
+    return total;
+}
+
+int main(void) {
+    int numeros[] = {10, 20, 30};
+    size_t quantidade = sizeof numeros / sizeof numeros[0];
+
+    printf("%d\n", somar(numeros, quantidade));  // 60
+    return 0;
+}
 ```
 
-Saída:
+Dentro de `somar`, `numeros[i]` acessa o elemento na posição `i`, assim como `*(numeros + i)`. O ponteiro não guarda o tamanho do array. Por isso calculamos a quantidade onde o array foi declarado e passamos esse valor junto.
 
-```text
-1
-```
+## Cuidados importantes
 
----
+- **Inicialize o ponteiro** antes de ler ou alterar o objeto apontado. `NULL` pode representar ausência de objeto, mas não pode ser dereferenciado.
+- **Respeite a vida útil do objeto.** O endereço de uma variável local deixa de ser válido depois que aquela variável sai de escopo. O mesmo vale para memória depois de liberada.
+- **Respeite os limites do array.** Para um array de três elementos, acesse apenas os índices de 0 a 2.
 
-## Conclusão
+Para praticar, crie uma função que use dois ponteiros para trocar os valores de dois inteiros. Confira os valores antes e depois no `main`.
 
-Ponteiros são um dos conceitos mais importantes da linguagem C.
+{{< anchor "exercícios-e-referências" >}}
 
-Eles permitem manipulação direta da memória e fornecem grande flexibilidade para criação de programas eficientes.
+## Para continuar
 
-Embora possam parecer difíceis inicialmente, compreender endereços de memória, dereferência e associação entre variáveis torna o funcionamento dos ponteiros muito mais intuitivo.
-
-Dominar ponteiros é essencial para trabalhar com estruturas avançadas, sistemas operacionais, programação embarcada e desenvolvimento de software de baixo nível.
-
----
-
-## Exercícios
-
-* [https://github.com/MariaCarolinass/c-cpp/tree/main/c/ponteiros/src](https://github.com/MariaCarolinass/c-cpp/tree/main/c/ponteiros/src)
-
----
-
-## Referências
-
-* [https://en.cppreference.com/w/c/language/pointer](https://en.cppreference.com/w/c/language/pointer)
-* [https://www.gnu.org/software/gnu-c-manual/](https://www.gnu.org/software/gnu-c-manual/)
-* [https://learn.microsoft.com/pt-br/cpp/c-language/](https://learn.microsoft.com/pt-br/cpp/c-language/)
-* [https://devdocs.io/c/](https://devdocs.io/c/)
+- [Exercícios de ponteiros em C](https://github.com/MariaCarolinass/c-cpp/tree/main/c/ponteiros/src)
+- [Referência de ponteiros em C](https://en.cppreference.com/w/c/language/pointer)
+- [Manual do GNU C](https://www.gnu.org/software/gnu-c-manual/)
+- [Documentação de C da Microsoft](https://learn.microsoft.com/pt-br/cpp/c-language/) e [DevDocs](https://devdocs.io/c/)

@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ $filters := slice (dict "title" "Todos" "href" .RelPermalink "topic" "" "current" true) }}
+{{ range .Params.topicGroups }}
+    {{ $filters = $filters | append (dict "title" .title "href" (printf "%s#%s" $.RelPermalink .id) "topic" .id) }}
+{{ end }}
+<div class="topic-archive talks-page" data-item-singular="palestra" data-item-plural="palestras">
+    <header class="page-header archive-header">
+        <h1 class="post-title">{{ .Title }}</h1>
+    </header>
+    {{ partial "archive-topics.html" (dict "filters" $filters "inline" true) }}
+    <div class="archive-entries">
+        <p class="archive-status" role="status"></p>
+        <div id="archive-cards" class="post-content md-content">{{ .Content }}</div>
+    </div>
+</div>
+<script defer src="{{ "js/archive-filters.js" | relURL }}"></script>
+{{ end }}

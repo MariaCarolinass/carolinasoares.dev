@@ -1,0 +1,19 @@
+{{- $lesson := . -}}
+{{- $base := printf "downloads/tutoriais/introducao-python/aula%d" $lesson -}}
+<section class="lesson-pdf" aria-labelledby="lesson-pdf-heading">
+  <h2 id="lesson-pdf-heading">Material da aula</h2>
+  <div class="lesson-pdf-page">
+    <img src="{{ printf "%s-previa.webp" $base | relURL }}" width="640" height="360" decoding="async" alt="Capa do PDF da aula {{ $lesson }}">
+  </div>
+  <div class="lesson-pdf-actions">
+    <div class="lesson-pdf-controls" role="group" aria-label="Navegar pelas páginas do PDF" hidden>
+      <button type="button" data-step="-1" aria-label="Página anterior" disabled>←</button>
+      <span class="lesson-pdf-counter" role="status">Página 1</span>
+      <button type="button" data-step="1" aria-label="Próxima página">→</button>
+    </div>
+    <a class="lesson-pdf-link" href="{{ printf "%s.pdf" $base | relURL }}">Abrir PDF</a>
+  </div>
+  <p class="lesson-pdf-message" role="status" hidden></p>
+  <div id="lesson-pdf-text" class="lesson-pdf-text"></div>
+</section>
+<script type="module" src="{{ "js/python-lesson-pdf.js" | relURL }}"></script>

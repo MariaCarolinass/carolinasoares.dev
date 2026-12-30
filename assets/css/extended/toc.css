@@ -1,0 +1,95 @@
+.post-single > details.toc {
+    margin-block-end: 1rem;
+}
+
+.post-single > .toc .inner {
+    max-block-size: min(40dvh, 18rem);
+    overflow-y: auto;
+}
+
+@media (max-width: 767px) {
+    .post-single > .toc .inner {
+        margin-inline: 2rem 1rem;
+        font-size: .9rem;
+    }
+}
+
+@media (min-width: 1050px) {
+    .main:has(> .post-single > details.toc) {
+        max-width: calc(var(--portfolio-width) + 2 * var(--gap));
+    }
+
+    .post-single:has(> details.toc) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "header toc"
+            "cover  toc"
+            "body   toc"
+            "footer toc";
+        column-gap: var(--gap);
+    }
+
+    .post-single:has(> details.toc) > .post-header {
+        grid-area: header;
+        margin-inline: 0;
+    }
+
+    .post-single:has(> details.toc) > .entry-cover {
+        grid-area: cover;
+    }
+
+    .post-single:has(> details.toc) > .post-content {
+        grid-area: body;
+    }
+
+    .post-single:has(> details.toc) > .post-footer {
+        grid-area: footer;
+    }
+
+    .post-single > details.toc {
+        grid-area: toc;
+        position: sticky;
+        inset-block-start: calc(var(--header-height) + var(--gap));
+        align-self: start;
+        margin-block-start: var(--gap);
+        border: 0;
+        border-inline-start: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        font-size: 14px;
+    }
+
+    .post-single > .toc summary {
+        padding: .4rem .85rem;
+    }
+
+    .post-single > .toc .inner {
+        max-block-size: calc(100dvh - var(--header-height) - 5.5rem);
+        margin: 0;
+        padding: 0 .85rem .6rem;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+
+    .post-single > .toc nav ul {
+        list-style: none;
+    }
+
+    .post-single > .toc nav li ul {
+        margin-inline-start: .8rem;
+    }
+
+    .post-single > .toc nav a {
+        display: block;
+        padding-block: .2rem;
+        color: var(--secondary);
+        overflow-wrap: anywhere;
+    }
+
+    .post-single > .toc nav a:is(:hover, :focus-visible) {
+        color: var(--accent);
+    }
+}

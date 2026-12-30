@@ -1,213 +1,153 @@
 ---
+temas: ["python"]
 title: "Aula 3 - Estruturas Condicionais"
 type: page
-showTableOfContents: true
+showToc: true
+lessonPdf: 3
+lastmod: 2024-11-13
+description: "Use if, elif e else para escolher a resposta do programa em cada caso."
+cover:
+  hiddenInSingle: true
+  image: images/artigos/python/aula3/capa.webp
+  alt: "Diagrama de decisão com três caminhos que levam a resultados diferentes"
 ---
 
-## Estrutura Condicional `if`
+Na aula anterior, combinamos comparações para saber se uma inscrição seria possível. Agora vamos usar essas condições para decidir se o programa confirma a vaga, oferece um lugar na lista de espera ou explica a idade mínima.
 
-O comando `if` é usado para executar um bloco de código somente quando uma condição é verdadeira.
+## Estrutura condicional `if`
 
-```python
-if <condicao>:
-    # código a ser executado se a condição for verdadeira
-```
-
-**Exemplo 1:**
+`if` executa um bloco quando a condição é verdadeira. A indentação indica quais linhas pertencem ao bloco.
 
 ```python
-if 5 > 3:
-	print("5 é maior que 3")
+vagas = 2
 
-if 3 == 5:
-	print("5 é igual 3")
+if vagas > 0:
+    print("Há vagas na oficina.")
 
-print("Fim do programa")
+print("Consulta encerrada.")
 ```
 
-**Saída:**
+Com `vagas = 2`, as duas mensagens aparecem. Mude para `vagas = 0`. A mensagem dentro do `if` deixa de aparecer, mas o programa ainda exibe `Consulta encerrada.` porque essa linha está fora do bloco.
 
-```bash
-5 é maior que 3
-Fim do programa
-```
+## Estrutura condicional `else`
 
-**Exemplo 2:**
+Use `else` para definir o que fazer quando a condição do `if` é falsa. Neste exemplo, a resposta sempre indica se há lugar.
 
 ```python
-num = int(input("Digite um número: "))
+vagas = 0
 
-if num != 0:
-	print("Número é diferente de zero")
-
-if num == 0:
-	print("Número é igual a 0")
-
-if num >= 1 and num <= 10:
-	print("Número está entre 1 e 10")
-```
-
-Entrada:
-
-```bash
-5
-```
-
-Saída:
-
-```bash
-Número é diferente de zero
-Número está entre 1 e 10
-```
-
-## Estrutura Condicional `else`
-
-O `else` é executado quando o if correspondente for falso.
-
-```python
-if <condicao>:
-    # se a condição for verdadeira
+if vagas > 0:
+    print("Inscrição confirmada.")
 else:
-    # caso contrário
+    print("Você entrou na lista de espera.")
 ```
 
-**Exemplo 1:**
+## Estrutura condicional `elif`
+
+Acrescente `elif` quando houver outra condição a testar. Neste exemplo, a idade mínima é uma regra fictícia da oficina.
 
 ```python
-num = int(input("Digite um número: "))
+idade = int(input("Idade: "))
+vagas = int(input("Vagas disponíveis: "))
 
-if num == 0:
-	print("Número é igual a 0")
+if idade < 16:
+    print("Esta oficina é para pessoas a partir de 16 anos.")
+elif vagas > 0:
+    print("Inscrição confirmada.")
 else:
-    print("Número é diferente de zero")
+    print("Você entrou na lista de espera.")
 ```
 
-Entrada:
+Python avalia as condições de cima para baixo e executa o primeiro bloco que corresponde ao caso. A idade vem primeiro porque receber uma vaga depende de atender à regra de participação. Se a pessoa tem 15 anos e há uma vaga, o primeiro bloco resolve a resposta.
 
-```bash
-1
-```
+| Idade | Vagas disponíveis | Resultado esperado |
+| ---: | ---: | --- |
+| 15 | 1 | A pessoa ainda não pode participar |
+| 16 | 0 | Lista de espera |
+| 16 | 1 | Inscrição confirmada |
 
-Saída:
-
-```bash
-Número é diferente de zero
-```
-
-**Exemplo 2:**
-
-```python
-linguagem = "Python"
-
-if linguagem == "Python":
-	print("A linguagem é Python.")
-else:
-	print("Linguagem não identificada!")
-```
-
-**Saída:**
-
-```bash
-A linguagem é Python.
-```
-
-## Estrutura Condicional `elif`
-
-O `elif` permite testar várias condições em sequência.
-Ele só é executado caso todos os `if` e `elif` anteriores sejam falsos.
-
-```python
-if <condicao1>:
-    # executa se condicao1 for verdadeira
-elif <condicao2>:
-    # executa se condicao1 for falsa e condicao2 verdadeira
-elif <condicao3>:
-    # executa se todas as anteriores forem falsas
-else:
-    # executa se nenhuma condição anterior for atendida
-```
-
-**Exemplo:**
-
-```python
-linguagem = "PHP"
-
-if linguagem == "Python":
-	print("A linguagem é Python.")
-elif linguagem == "C#":
-    print("A linguagem é C#.")
-elif linguagem == "Java":
-    print("A linguagem é Java.")
-else:
-	print("Linguagem não identificada!")
-```
-
-**Saída:**
-
-```bash
-Linguagem não identificada!
-```
+Para tomar duas decisões independentes, use dois blocos `if`. Por exemplo, você pode avisar que há vagas e, em uma checagem separada, informar que existe uma lista de materiais para a oficina.
 
 ## Exercícios
 
-1. Média e Situação do Aluno
+1. Calcule a média de três notas. Exiba **reprovação** abaixo de 4, **recuperação** de 4 até menos de 6 e **aprovação** a partir de 6. Confira as duas fronteiras com médias exatamente 4 e 6.
+2. Peça um inteiro e informe se ele é par ou ímpar. Teste com `0`, `-3` e `4`.
+3. Faça uma calculadora com soma, subtração, multiplicação e divisão. Antes da divisão, verifique se o segundo valor é zero. Informe quando a operação digitada não fizer parte das opções.
+4. Pergunte qual conversão de temperatura a pessoa quer fazer. Use `9 / 5 * celsius + 32` para converter a Fahrenheit e `5 / 9 * (fahrenheit - 32)` para voltar a Celsius. Teste `0 °C` e `32 °F`.
 
-    Receba três notas (0 a 10), calcule a média e exiba:
+{{< exercise-solutions >}}
+**1. Classificação pela média**
 
-    - **média < 4**: “Reprovado por média”
-    - **4 ≤ média < 6**: “Em recuperação”
-    - **média ≥ 6**: “Aprovado por média”
+```python
+nota1 = float(input("Primeira nota: "))
+nota2 = float(input("Segunda nota: "))
+nota3 = float(input("Terceira nota: "))
+media = (nota1 + nota2 + nota3) / 3
 
-2. Par ou Ímpar
+if media < 4:
+    print("Reprovação")
+elif media < 6:
+    print("Recuperação")
+else:
+    print("Aprovação")
+```
 
-    Peça um número e verifique:
+**2. Par ou ímpar**
 
-    - Se for divisível por 2: “É par”
-    - Caso contrário: “É ímpar”
+```python
+numero = int(input("Digite um inteiro: "))
 
-3. Habilitação
+if numero % 2 == 0:
+    print("Par")
+else:
+    print("Ímpar")
+```
 
-    Solicite:
+**3. Calculadora**
 
-    - idade
-    - possui CNH? (Sim/Não)
+```python
+a = float(input("Primeiro número: "))
+operacao = input("Operação (+, -, *, /): ").strip()
+b = float(input("Segundo número: "))
 
-    Regras:
+if operacao == "+":
+    print(a + b)
+elif operacao == "-":
+    print(a - b)
+elif operacao == "*":
+    print(a * b)
+elif operacao == "/":
+    if b == 0:
+        print("Divisão por zero.")
+    else:
+        print(a / b)
+else:
+    print("Operação inválida.")
+```
 
-    - se idade ≥ 18 **e** resposta = “Sim” → “Hábil para dirigir”
-    - se resposta = “Não”, **independente da idade**, exibir “NÃO hábil para dirigir”
+**4. Conversão de temperatura**
 
-4. Calculadora Simples
+```python
+origem = input("Unidade de origem (C ou F): ").strip().upper()
 
-    Peça dois números e a operação desejada:
+if origem == "C":
+    celsius = float(input("Temperatura em Celsius: "))
+    print(9 / 5 * celsius + 32, "°F")
+elif origem == "F":
+    fahrenheit = float(input("Temperatura em Fahrenheit: "))
+    print(5 / 9 * (fahrenheit - 32), "°C")
+else:
+    print("Unidade inválida.")
+```
+{{< /exercise-solutions >}}
 
-    - soma
-    - subtração
-    - multiplicação
-    - divisão
+[Exercícios e scripts da versão original da aula 3](https://github.com/MariaCarolinass/aulas-python/tree/main/exerc%C3%ADcios/aula3)
 
-    Execute a operação correspondente e exiba o resultado.
+{{< anchor "aulas" >}}
 
-5. Conversor de Temperatura
+## Para continuar
 
-    Pergunte o tipo de conversão:
-
-    - Celsius → Fahrenheit
-    - Fahrenheit → Celsius
-
-    Fórmulas:
-
-    - **C → F:** `9 / 5 * C + 32`
-    - **F → C:** `5 / 9 * (F - 32)`
-
-    Exiba o resultado convertido.
-
-## Aulas
-
-- [Aula 1 - Introdução à Linguagem de Programação Python](/tutorials/python/aula1)
-- [Aula 2 - Operadores e Expressões](/tutorials/python/aula2)
-- [Aula 3 - Estruturas Condicionais](/tutorials/python/aula3)
-- [Aula 4 - Laços de Repetição](/tutorials/python/aula4)
-- [Aula 5 - Estruturas de Dados](/tutorials/python/aula5)
-- [Aula 6 - Funções](/tutorials/python/aula6)
-- [Aula 7 - Strings](/tutorials/python/aula7)
+- [Próxima aula · Laços de repetição](/tutorials/python/aula4/)
+- [Aula anterior · Operadores e expressões](/tutorials/python/aula2/)
+- [Sumário da trilha de Python](/tutorials/introducao-python/)
+- [Estruturas condicionais no tutorial oficial](https://docs.python.org/pt-br/3/tutorial/controlflow.html#if-statements)

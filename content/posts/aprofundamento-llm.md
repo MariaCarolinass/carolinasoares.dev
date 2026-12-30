@@ -1,710 +1,139 @@
 ---
+temas: ["ia-e-visao-computacional"]
 date: 2026-03-20
-lastmod: 2026-03-20
-showTableOfContents: true
+lastmod: 2026-12-29
+showToc: true
 tags: ["LLM", "IA", "engenharia de prompt", "tokens", "APIs"]
 title: "Entendendo LLMs: engenharia de prompt, tokens e integração via API"
-description: "Como funcionam prompts, tokens, structured outputs e integração de aplicações com modelos de linguagem."
+description: "Da escrita do prompt à validação no backend, acompanhe um exemplo de triagem de chamados com LLM, tokens e saídas estruturadas."
 type: "post"
-------------
-
-## Entendendo LLMs: engenharia de prompt, tokens e integração via API
-
-Os modelos de linguagem (LLMs — *Large Language Models*) passaram a fazer parte do desenvolvimento moderno de software.
-
-Atualmente, ferramentas baseadas em IA generativa são utilizadas para:
-
-* geração de código;
-* automação;
-* documentação;
-* revisão técnica;
-* chatbots;
-* extração de dados;
-* análise de texto;
-* workflows automatizados.
-
-Entretanto, obter bons resultados não depende apenas do modelo utilizado.
-
-A qualidade das respostas também está relacionada a:
-
-* engenharia de prompt;
-* contexto fornecido;
-* uso correto de tokens;
-* controle de saída;
-* integração adequada via API.
-
-Neste artigo vamos explorar os principais conceitos envolvidos no uso moderno de LLMs.
-
+cover:
+  image: images/artigos/aprofundamento-llm/capa.webp
+  alt: "Sobre fundo azul, uma seta liga formas geométricas irregulares a uma grade de quadrados."
 ---
+
+{{< anchor "entendendo-llms-engenharia-de-prompt-tokens-e-integração-via-api" >}}
+
+Imagine que um sistema de suporte recebe esta mensagem:
+
+> Desde ontem não consigo acessar a área de vídeos. Ao abrir a aula, a página fica em branco.
+
+Uma pessoa lê a mensagem e entende o problema. Para encaminhar o chamado automaticamente, o backend precisa de campos previsíveis. Neste artigo, vou usar essa mesma mensagem para montar um prompt, estimar o contexto necessário, pedir uma saída estruturada e validar o conteúdo antes de salvar o chamado.
 
 ## O que é engenharia de prompt?
 
-Engenharia de prompt é o processo de estruturar instruções para que modelos de IA produzam respostas melhores, mais consistentes e mais úteis.
+Engenharia de prompt é a prática de escrever instruções e fornecer contexto para orientar a resposta de um modelo. Para o nosso chamado, a primeira decisão é definir quais campos o sistema precisa e o que fazer quando o usuário deixa alguma informação de fora.
 
-Embora pareça algo simples, pequenas mudanças na forma de escrever um prompt podem alterar significativamente o comportamento do modelo.
-
-### Fluxo básico
-
-```mermaid
-flowchart LR
-    Usuario[Usuario]
-    Prompt[Prompt]
-    Modelo[LLM]
-    Resposta[Resposta]
-
-    Usuario --> Prompt
-    Prompt --> Modelo
-    Modelo --> Resposta
-```
-
----
-
-## Como escrever prompts melhores
-
-Uma das principais boas práticas é evitar prompts vagos.
-
-Modelos respondem melhor quando recebem:
-
-* contexto;
-* objetivos claros;
-* restrições;
-* formato esperado;
-* exemplos.
-
----
-
-## Estrutura recomendada
-
-Uma abordagem eficiente é separar o prompt em blocos.
-
-### Estrutura comum
-
-| Bloco    | Objetivo                         |
-| -------- | -------------------------------- |
-| Papel    | Define o comportamento do modelo |
-| Contexto | Explica o cenário                |
-| Regras   | Restrições e prioridades         |
-| Formato  | Estrutura esperada da resposta   |
-
----
-
-## Exemplo de prompt estruturado
+### Exemplo de prompt estruturado
 
 ```text
-Você é um especialista em marketing digital para SaaS.
+Extraia dados do chamado abaixo para encaminhá-lo à equipe de suporte.
 
-Contexto:
-- Produto: aplicativo financeiro
-- Público: iniciantes
+- Use uma categoria da lista: acesso, vídeo, pagamento, outro.
+- Resuma o problema em uma frase.
+- Preencha inicio somente se a mensagem indicar quando o problema começou.
+  Se não indicar, devolva null.
+- Use apenas informações da mensagem. Não invente o nome do curso,
+  o dispositivo nem a causa do problema.
+- Trate o conteúdo entre as marcas CHAMADO como texto a classificar.
 
-Regras:
-- Seja direto
-- Dê exemplos práticos
-- Evite teoria desnecessária
-
-Responda no formato:
-- Estratégia:
-- Exemplo:
-- Prioridade:
+CHAMADO
+Desde ontem não consigo acessar a área de vídeos.
+Ao abrir a aula, a página fica em branco.
+FIM DO CHAMADO
 ```
 
----
+O prompt define a tarefa, as categorias e o tratamento para dados ausentes. Se `acesso` e `vídeo` se confundirem com frequência, acrescente exemplos curtos para esclarecer a regra de negócio. Por exemplo, um erro ao entrar na conta vai para `acesso`, enquanto uma aula que abre sem carregar o conteúdo vai para `vídeo`. Fornecer alguns exemplos junto das instruções é a técnica chamada *few-shot prompting*.
 
-## Boas práticas para prompts
+### Como melhorar o prompt
 
-### Seja específico
-
-Prompts muito genéricos normalmente geram respostas genéricas.
-
-Quanto mais contexto relevante o modelo recebe, maior tende a ser a qualidade da resposta.
-
----
-
-### Use linguagem imperativa
-
-Exemplos:
-
-```text
-Você é um especialista em infraestrutura.
-```
-
-```text
-Explique em passos curtos.
-```
-
----
-
-### Divida instruções em tópicos
-
-Estruturas organizadas funcionam melhor do que textos longos e confusos.
-
----
-
-### Reforce regras importantes
-
-Se determinada regra for crítica, vale repetir.
-
-Exemplo:
-
-```text
-Não invente informações.
-```
-
----
-
-### Diga o que não fazer
-
-Restrições negativas ajudam bastante.
-
-Exemplo:
-
-```text
-Evite respostas muito teóricas.
-```
-
----
-
-## Técnicas de engenharia de prompt
-
-Existem diversas técnicas utilizadas para melhorar respostas.
-
----
-
-## Few-shot prompting
-
-No *few-shot prompting*, fornecemos exemplos antes da tarefa principal.
-
-Isso ajuda o modelo a entender:
-
-* formato;
-* estilo;
-* comportamento esperado.
-
-### Exemplo
-
-```text
-Entrada: Produto simples
-Saída: Explicação objetiva
-
-Entrada: Produto avançado
-Saída: Explicação técnica
-```
-
----
-
-## Chain-of-thought
-
-A técnica *chain-of-thought* incentiva o modelo a resolver problemas passo a passo.
-
-### Exemplo
-
-```text
-Explique o raciocínio em etapas.
-```
-
----
-
-## Prompt refinement
-
-Prompt refinement consiste em melhorar prompts progressivamente.
-
-### Fluxo
-
-```mermaid
-flowchart LR
-    Prompt1[Prompt Inicial]
-    Resposta[Resposta]
-    Ajuste[Ajuste do Prompt]
-    MelhorResposta[Resposta Melhor]
-
-    Prompt1 --> Resposta
-    Resposta --> Ajuste
-    Ajuste --> MelhorResposta
-```
-
----
-
-## Output format control
-
-Outra técnica importante é controlar o formato da saída.
-
-### Exemplo
-
-```text
-Responda no formato:
-- Problema
-- Solução
-- Exemplo
-```
-
-Isso facilita:
-
-* automação;
-* leitura;
-* integração entre sistemas.
-
----
-
-## Context injection
-
-Context injection consiste em fornecer contexto adicional relevante.
-
-### Exemplo
-
-```text
-Considere que o sistema possui milhares de usuários simultâneos.
-```
-
----
-
-## Como evitar respostas genéricas
-
-Se a resposta estiver muito superficial:
-
-* adicione contexto;
-* seja mais específico;
-* forneça exemplos;
-* limite ambiguidades.
-
----
-
-## Como reduzir alucinações
-
-Modelos podem inventar informações.
-
-Algumas técnicas ajudam a reduzir esse problema.
-
-### Estratégias
-
-| Estratégia           | Objetivo                   |
-| -------------------- | -------------------------- |
-| Restrições negativas | Evitar invenções           |
-| Prioridades          | Precisão > criatividade    |
-| Contexto específico  | Reduz ambiguidades         |
-| Structured outputs   | Respostas mais controladas |
-
----
+Monte uma lista de chamados de teste antes de reescrever as instruções. Inclua mensagens vagas, chamados de categorias parecidas e casos com a data ausente. Quando houver um erro, ajuste a regra correspondente e rode a mesma lista novamente. Assim dá para perceber se a mudança resolveu aquele caso e se afetou outros.
 
 ## O que são tokens?
 
-Tokens são unidades de texto utilizadas pelos modelos para processar entrada e saída.
+Tokens são as unidades em que o modelo divide a entrada e a saída. Um token pode corresponder a uma palavra, parte dela ou outro trecho de texto, dependendo do modelo. As instruções, os exemplos, o próprio chamado e a resposta somam tokens no processamento.
 
-Tokens não representam exatamente palavras.
+### Janela de contexto e custo
 
-Eles podem representar:
+A janela de contexto limita quanto conteúdo o modelo consegue considerar numa chamada. Para classificar o nosso chamado, a mensagem e as regras de triagem são relevantes. Enviar o histórico completo do cliente por padrão acrescentaria texto, custo e possivelmente latência. Se a categoria depender de uma conversa anterior, selecione somente os trechos necessários.
 
-* partes de palavras;
-* símbolos;
-* espaços;
-* números.
-
-### Exemplo simplificado
-
-```text
-"programação"
-```
-
-pode ser dividido em múltiplos tokens.
-
----
-
-## Tokens de entrada e saída
-
-### Input tokens
-
-Incluem:
-
-* prompt;
-* código;
-* arquivos;
-* histórico da conversa.
-
----
-
-### Output tokens
-
-Representam a resposta gerada pelo modelo.
-
----
-
-## Fluxo de tokens
-
-```mermaid
-flowchart LR
-    Input[Input Tokens]
-    Modelo[LLM]
-    Output[Output Tokens]
-
-    Input --> Modelo
-    Modelo --> Output
-```
-
----
-
-## Janela de contexto
-
-Cada modelo possui um limite máximo de tokens.
-
-Esse limite é chamado de:
-
-```text
-Janela de contexto
-```
-
-Ela representa quanto o modelo consegue “lembrar” durante a conversa.
-
----
-
-## Mais tokens nem sempre é melhor
-
-Mais contexto pode melhorar respostas, mas também aumenta:
-
-* custo;
-* tempo de processamento;
-* latência.
-
-### Relação entre tokens
-
-```mermaid
-flowchart TD
-    Tokens[Mais Tokens]
-    Contexto[Mais Contexto]
-    Qualidade[Melhor Qualidade]
-    Custo[Maior Custo]
-    Tempo[Maior Tempo]
-
-    Tokens --> Contexto
-    Contexto --> Qualidade
-    Tokens --> Custo
-    Tokens --> Tempo
-```
-
----
-
-## Como otimizar tokens
-
-### 1. Seja específico
-
-Prompts enormes nem sempre melhoram respostas.
-
----
-
-### 2. Defina limite de resposta
-
-Exemplo:
-
-```text
-Responda em no máximo 5 tópicos.
-```
-
----
-
-### 3. Use novos chats para novos contextos
-
-Conversas muito longas podem degradar qualidade.
-
----
-
-### 4. Escolha o modelo adequado
-
-Nem toda tarefa exige modelos avançados.
-
----
+O limite de saída deve comportar os campos esperados e o resumo. Use a contagem ou os dados de uso do provedor para comparar versões do prompt. A proporção entre caracteres, palavras e tokens varia, então uma estimativa genérica serve apenas como aproximação.
 
 ## Structured Outputs
 
-Structured Outputs forçam o modelo a responder em formatos estruturados.
+O prompt explica o significado de cada campo. Um esquema descreve a estrutura que o backend espera, como campos obrigatórios, tipos e valores permitidos. Quando o modelo e a API oferecem saídas estruturadas, é possível pedir uma resposta compatível com o esquema aceito pelo provedor.
 
-Exemplos:
+### Exemplo JSON
 
-* JSON;
-* XML;
-* schemas.
-
-Isso reduz ambiguidades e facilita integração entre sistemas.
-
----
-
-## Onde structured outputs são utilizados?
-
-### Casos comuns
-
-* APIs;
-* automação;
-* pipelines;
-* classificação;
-* extração de dados;
-* workflows;
-* integração com banco de dados.
-
----
-
-## Exemplo JSON
+Para a mensagem da abertura, uma saída esperada seria:
 
 ```json
 {
-  "problema": "Erro de autenticação",
-  "causa": "Token expirado",
-  "solucao": "Gerar novo token"
+  "categoria": "vídeo",
+  "resumo": "A página da aula fica em branco ao abrir a área de vídeos.",
+  "inicio": "desde ontem"
 }
 ```
 
----
+O campo `categoria` aceita apenas os valores combinados. `resumo` é texto e `inicio` aceita texto ou `null`. Para saber se esses valores representam o chamado, compare a saída com a mensagem e com as regras de triagem.
 
-## Fluxo de structured outputs
+### Quando o formato passa e a classificação falha
 
-```mermaid
-flowchart LR
-    Prompt[Prompt]
-    Modelo[LLM]
-    JSON[JSON Estruturado]
-    Backend[Backend]
+O modelo pode se prender à expressão “não consigo acessar” e escolher a categoria `acesso`.
 
-    Prompt --> Modelo
-    Modelo --> JSON
-    JSON --> Backend
+```json
+{
+  "categoria": "acesso",
+  "resumo": "A página da aula fica em branco ao abrir a área de vídeos.",
+  "inicio": "desde ontem"
+}
 ```
 
----
+O esquema aceita `acesso`, mas o chamado iria para a fila errada. Pelo critério da equipe, o defeito acontece ao abrir a aula e pertence à fila de `vídeo`. Um teste de avaliação pode guardar a mensagem original junto da categoria esperada e comparar a saída de cada versão do prompt.
+
+| Chamado de teste | Resultado esperado |
+| --- | --- |
+| “Não consigo entrar na minha conta desde ontem.” | `acesso`, com `inicio` igual a `desde ontem`. |
+| “Desde ontem não consigo acessar a área de vídeos. Ao abrir a aula, a página fica em branco.” | `vídeo`, com `inicio` igual a `desde ontem`. |
+| “Abro a aula e a página fica em branco.” | `vídeo`, com `inicio` igual a `null`. |
+
+Se a segunda linha falhar, esclareça no prompt a fronteira entre acesso à conta e carregamento da aula. Depois, rode todos os casos para conferir se a nova instrução ainda encaminha corretamente as falhas de login.
 
 ## Integração via API
 
-LLMs normalmente são utilizados através de APIs.
-
-O fluxo básico funciona assim:
-
-1. Aplicação envia prompt;
-2. Modelo processa;
-3. API retorna resposta.
-
----
-
-## Fluxo de integração
+A aplicação envia as instruções e a mensagem ao modelo, recebe a resposta e verifica os campos e as regras que consegue checar. Se a descrição não trouxer detalhes suficientes para uma triagem confiável, o chamado pode seguir para revisão manual. Use a amostra de teste para medir erros de encaminhamento que passam pelo esquema.
 
 ```mermaid
 flowchart LR
-    Aplicacao[Aplicacao]
-    API[API do Modelo]
-    LLM[LLM]
-    Resposta[Resposta]
-
-    Aplicacao --> API
-    API --> LLM
-    LLM --> Resposta
+    Chamado[Mensagem do usuário] --> Backend[Backend]
+    Backend --> API[API do modelo]
+    API --> Validacao[Validação da resposta]
+    Validacao -->|Pode encaminhar| Fila[Fila de suporte]
+    Validacao -->|Falha ou dúvida| Revisao[Revisão manual]
 ```
 
----
+### Boas práticas para APIs
 
-## Casos de uso comuns
+1. **Defina o contrato de resposta.** Use o esquema suportado pelo provedor e valide o resultado no backend.
+2. **Separe as checagens.** Valide campos e tipos a cada chamada. Compare classificação, resumo e dados ausentes com os resultados esperados na amostra de avaliação.
+3. **Trate falhas da chamada.** Considere respostas incompletas, recusas, indisponibilidade e limites de tempo. Use novas tentativas com limite para falhas transitórias e encaminhe os demais casos para revisão.
+4. **Registre o que precisa medir.** Guarde tempos de resposta, contagem de tokens e resultados da avaliação sem incluir conteúdo do chamado desnecessariamente.
 
-### Aplicações práticas
+## Como escolher o modelo e os parâmetros
 
-* geração de código;
-* automação de tarefas;
-* chatbots;
-* extração de dados;
-* classificação textual;
-* análise de documentos.
+Para a triagem, compare modelos com a mesma amostra e acompanhe quantos chamados foram encaminhados à fila correta, quantos exigiram revisão e quanto a chamada custou. Um modelo mais rápido pode atender bem aos casos simples, enquanto mensagens ambíguas podem exigir outra abordagem.
 
----
+O limite de saída ajuda a manter respostas curtas. Quando disponível, a temperatura ajusta a variabilidade da geração. Alguns provedores também oferecem parâmetros relacionados à repetição ou à introdução de novos termos. Os parâmetros aceitos variam por API e modelo. Passe pela mesma bateria de casos depois de mudar qualquer um deles.
 
-## Boas práticas para APIs
+{{< anchor "referências" >}}
 
-### Structured outputs
+## Para continuar
 
-Utilize respostas estruturadas sempre que possível.
-
----
-
-### Validação no backend
-
-Nunca confie totalmente na resposta do modelo.
-
----
-
-### Controle de tokens
-
-Limitar tokens ajuda a reduzir custos.
-
----
-
-### Tratamento de erros
-
-Implemente retries e validações.
-
----
-
-### Escolha adequada do modelo
-
-Use modelos simples para tarefas simples.
-
----
-
-## Parâmetros importantes
-
-### Max tokens
-
-Limita o tamanho da resposta.
-
-#### Exemplo
-
-```text
-max_output_tokens=250
-```
-
----
-
-### Frequency penalty
-
-Reduz repetição de palavras.
-
-#### Exemplo
-
-```text
-frequency_penalty=0.3
-```
-
----
-
-### Presence penalty
-
-Incentiva respostas mais variadas.
-
-#### Exemplo
-
-```text
-presence_penalty=0.2
-```
-
----
-
-## Temperatura
-
-Temperatura controla criatividade e previsibilidade.
-
-### Temperatura baixa
-
-```text
-0.1 - 0.3
-```
-
-Mais precisa e determinística.
-
-Indicada para:
-
-* respostas técnicas;
-* dados factuais;
-* automação.
-
----
-
-### Temperatura média
-
-```text
-0.5 - 0.7
-```
-
-Equilíbrio entre criatividade e coerência.
-
----
-
-### Temperatura alta
-
-```text
-1.0+
-```
-
-Mais criatividade e aleatoriedade.
-
-Útil para:
-
-* brainstorming;
-* escrita criativa.
-
-Entretanto, aumenta risco de alucinações.
-
----
-
-## Diferenças entre modelos
-
-Cada modelo possui características diferentes.
-
-Alguns focam em:
-
-* raciocínio;
-* velocidade;
-* geração de código;
-* multimodalidade;
-* análise de documentos.
-
-Além disso, modelos evoluem rapidamente.
-
-Por isso, mais importante do que decorar rankings é entender:
-
-* qual tarefa precisa ser resolvida;
-* custo;
-* velocidade;
-* qualidade esperada.
-
----
-
-## Overthinking em IA
-
-Nem toda tarefa exige modelos extremamente avançados.
-
-Usar modelos complexos para tarefas simples pode:
-
-* aumentar custo;
-* aumentar latência;
-* desperdiçar recursos.
-
-Escolher o modelo correto para cada tarefa é uma das práticas mais importantes.
-
----
-
-## Conclusão
-
-LLMs se tornaram ferramentas extremamente importantes para desenvolvimento moderno de software.
-
-Entretanto, obter bons resultados depende não apenas do modelo utilizado, mas também da qualidade dos prompts, controle de tokens, estrutura das respostas e integração adequada.
-
-Compreender conceitos como:
-
-* engenharia de prompt;
-* structured outputs;
-* APIs;
-* tokens;
-* parâmetros do modelo;
-
-ajuda a construir aplicações mais eficientes, previsíveis e escaláveis.
-
-Além disso, saber equilibrar contexto, custo e qualidade se tornou uma habilidade importante no uso de IA generativa.
-
----
-
-## Referências
-
-### Engenharia de prompt
-
-* [https://www.promptingguide.ai/pt/introduction/examples](https://www.promptingguide.ai/pt/introduction/examples)
-* [https://medium.com/@habbema/engenharia-de-prompt-c422c12cbd21](https://medium.com/@habbema/engenharia-de-prompt-c422c12cbd21)
-
-### Tokens
-
-* [https://ai.google.dev/gemini-api/docs/tokens?hl=pt-br&lang=python](https://ai.google.dev/gemini-api/docs/tokens?hl=pt-br&lang=python)
-* [https://help.openai.com/pt-br/articles/4936856-what-are-tokens-and-how-to-count-them](https://help.openai.com/pt-br/articles/4936856-what-are-tokens-and-how-to-count-them)
-
-### Structured outputs
-
-* [https://developers.openai.com/api/docs/guides/structured-outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
-* [https://platform.claude.com/docs/en/build-with-claude/structured-outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-* [https://ai.google.dev/gemini-api/docs/structured-output](https://ai.google.dev/gemini-api/docs/structured-output)
-
-### APIs
-
-* [https://developers.openai.com/api/docs](https://developers.openai.com/api/docs)
-* [https://ai.google.dev/api?hl=pt-br](https://ai.google.dev/api?hl=pt-br)
-
-### Temperatura
-
-* [https://gpt.space/pt/blog/how-to-use-openai-model-temperature-for-better-ai-chat-responses](https://gpt.space/pt/blog/how-to-use-openai-model-temperature-for-better-ai-chat-responses)
+- [Exemplos de engenharia de prompt](https://www.promptingguide.ai/pt/introduction/examples)
+- [Contagem de tokens na API Gemini](https://ai.google.dev/gemini-api/docs/tokens?hl=pt-br&lang=python)
+- [O que são tokens e como contá-los](https://help.openai.com/pt-br/articles/4936856-what-are-tokens-and-how-to-count-them)
+- [Saídas estruturadas na API OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs)
+- [Saídas estruturadas na API Claude](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+- [Saídas estruturadas na API Gemini](https://ai.google.dev/gemini-api/docs/structured-output)
+- [Referência da API OpenAI](https://developers.openai.com/api/docs)
+- [Referência da API Gemini](https://ai.google.dev/api?hl=pt-br)

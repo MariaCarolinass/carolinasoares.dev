@@ -1,0 +1,31 @@
+<nav class="site-nav site-nav-{{ .menu }}" aria-label="{{ .label }}">
+    <ul>
+        {{ $archive := .page.Params.archiveSection }}
+        {{ range index site.Menus .menu }}
+        {{ $current := $.page.IsMenuCurrent $.menu . }}
+        {{ $search := eq .PageRef "/busca" }}
+        {{ $activeSection := and $archive (eq .PageRef (printf "/%s" $archive)) }}
+        <li>
+            <a href="{{ .URL | relLangURL }}"{{ if $current }} aria-current="page"{{ end }}{{ if $search }} class="site-search-icon" aria-label="{{ .Name }}" title="{{ .Name }}"{{ else if and (not $current) (or $activeSection ($.page.HasMenuCurrent $.menu .)) }} class="site-nav-current"{{ end }}{{ if and $search (ne $.page.Layout "search") }} data-open-search{{ end }}>
+                {{ if $search }}
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5"/>
+                    <path d="m16 16 4 4"/>
+                </svg>
+                {{ else }}
+                {{ .Name }}
+                {{ end }}
+            </a>
+        </li>
+        {{ end }}
+        {{ if eq .menu "utility" }}
+            {{ range where site.Params.socialIcons "name" "in" (slice "linkedin" "github") }}
+            <li>
+                <a class="site-social-icon" href="{{ .url }}" aria-label="{{ .title }}" title="{{ .title }}">
+                    <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+                </a>
+            </li>
+            {{ end }}
+        {{ end }}
+    </ul>
+</nav>

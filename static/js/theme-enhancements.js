@@ -1,205 +1,168 @@
-var mermaidDarkMode = null;
+(function() {
+  function mermaidThemeVariables(isDarkMode) {
+    const styles = getComputedStyle(root);
+    const color = name => styles.getPropertyValue(name).trim();
+    const background = color('--entry');
+    const text = color('--content');
+    const accent = color('--accent');
+    const accentBackground = color('--accent-bg');
+    const neutral = color('--code-bg');
+    const line = color('--secondary');
 
-function mermaidThemeVariables(isDarkMode) {
-  if (isDarkMode) {
-    return {
-      background: "#1f2937",
-      primaryColor: "#111827",
-      primaryBorderColor: "rgba(248, 113, 113, 0.72)",
-      primaryTextColor: "#e5e7eb",
-      secondaryColor: "#475569",
-      secondaryBorderColor: "#94a3b8",
-      secondaryTextColor: "#e5e7eb",
-      tertiaryColor: "#475569",
-      tertiaryBorderColor: "#94a3b8",
-      tertiaryTextColor: "#e5e7eb",
-      lineColor: "#cbd5e1",
-      textColor: "#e5e7eb",
-      mainBkg: "#111827",
-      secondBkg: "#475569",
-      tertiaryBkg: "#475569",
-      fontFamily: "Lato, sans-serif"
+    const variables = {
+      darkMode: isDarkMode,
+      background,
+      fontFamily: getComputedStyle(document.body).fontFamily,
+      fontSize: '14px',
+      primaryColor: accentBackground,
+      primaryBorderColor: accent,
+      primaryTextColor: text,
+      secondaryColor: neutral,
+      secondaryBorderColor: line,
+      secondaryTextColor: text,
+      tertiaryColor: neutral,
+      tertiaryBorderColor: line,
+      tertiaryTextColor: text,
+      lineColor: line,
+      textColor: text,
+      clusterBkg: neutral,
+      clusterBorder: line,
+      edgeLabelBackground: background,
+      nodeBorder: accent,
+      titleColor: text,
+      git0: accentBackground,
+      gitBranchLabel0: text
     };
+
+    // Mind maps use their own indexed palette for the root and branches.
+    for (let index = 0; index < 12; index++) {
+      variables['cScale' + index] = neutral;
+      variables['cScaleLabel' + index] = text;
+      variables['cScaleInv' + index] = line;
+    }
+    return variables;
   }
 
-  return {
-    background: "#ffffff",
-    primaryColor: "#f8fafc",
-    primaryBorderColor: "#64748b",
-    primaryTextColor: "#0f172a",
-    secondaryColor: "#e2e8f0",
-    secondaryBorderColor: "#94a3b8",
-    secondaryTextColor: "#0f172a",
-    tertiaryColor: "#cbd5e1",
-    tertiaryBorderColor: "#cbd5e1",
-    tertiaryTextColor: "#0f172a",
-    lineColor: "#64748b",
-    textColor: "#0f172a",
-    mainBkg: "#ffffff",
-    secondBkg: "#f8fafc",
-    tertiaryBkg: "#e2e8f0",
-    fontFamily: "Lato, sans-serif"
-  };
-}
-
-function initializeMermaid(isDarkMode) {
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: "base",
-    themeVariables: mermaidThemeVariables(isDarkMode)
-  });
-}
-
-function rerenderMermaidDiagrams() {
-  document.querySelectorAll('div.mermaid[data-mermaid-source]').forEach(function(node) {
-    node.textContent = node.dataset.mermaidSource;
-    node.removeAttribute("data-processed");
-  });
-
-  return mermaid.run({ querySelector: 'div.mermaid[data-mermaid-source]' });
-}
-
-function applyMindmapBackground() {
-  if (!isDarkMode) {
-    return;
-  }
-
-  document.querySelectorAll('div.mermaid.mermaid-mindmap').forEach(function(node) {
-    var rootLabelMatch = node.dataset.mermaidSource && node.dataset.mermaidSource.match(/^\s*mindmap[\s\S]*?root\(\((.+?)\)\)/m);
-    var rootLabel = rootLabelMatch ? rootLabelMatch[1].trim() : '';
-    var shapeSelectors = 'circle, rect, ellipse, polygon, path';
-    var childFillColor = '#334155';
-    var childStrokeColor = 'rgba(148, 163, 184, 0.5)';
-
-    Array.from(node.querySelectorAll('svg g')).forEach(function(group) {
-      if (!group.querySelector(shapeSelectors)) {
-        return;
-      }
-
-      var label = group.querySelector('text');
-      var labelText = label ? label.textContent.trim() : '';
-
-      if (rootLabel && labelText === rootLabel) {
-        return;
-      }
-
-      group.querySelectorAll(shapeSelectors).forEach(function(shape) {
-        shape.style.setProperty('fill', childFillColor, 'important');
-        shape.style.setProperty('stroke', childStrokeColor, 'important');
-      });
-    });
-  });
-}
-
-function ensureMermaidZoomControls() {
-  document.querySelectorAll('div.mermaid[data-mermaid-source]').forEach(function(node) {
-    var wrapper = node.parentElement;
-    if (!wrapper) {
-      return;
-    }
-
-    if (!wrapper.classList.contains('mermaid-frame')) {
-      wrapper.classList.add('mermaid-frame');
-    }
-
-    if (wrapper.querySelector('.mermaid-zoom-button')) {
-      return;
-    }
-
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'mermaid-zoom-button';
-    button.setAttribute('aria-label', 'Aproximar diagrama');
-    button.setAttribute('title', 'Aproximar diagrama');
-    button.setAttribute('aria-pressed', node.classList.contains('mermaid-zoomed') ? 'true' : 'false');
-    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><line x1="16.65" y1="16.65" x2="21" y2="21"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>';
-
-    button.addEventListener('click', function() {
-      var isZoomed = node.classList.toggle('mermaid-zoomed');
-      button.setAttribute('aria-pressed', isZoomed ? 'true' : 'false');
-      button.setAttribute('title', isZoomed ? 'Voltar ao tamanho normal' : 'Aproximar diagrama');
-      button.classList.toggle('is-zoomed', isZoomed);
+  async function renderMermaidDiagrams(themeVariables) {
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables,
+      themeCSS: `
+        .mindmap-edges .edge { stroke: var(--secondary); stroke-width: 2px; }
+        .mindmap-node .node-bkg { stroke: var(--border); }
+        .mindmap-node line[class^="node-line-"] { display: none; }
+        .section-root .node-bkg { stroke: var(--accent); }
+      `
     });
 
-    wrapper.insertBefore(button, node);
-  });
-}
-
-function syncDarkBackground() {
-  var darkThemeLink = document.getElementById("dark-theme");
-  var isDarkMode = darkThemeLink && !darkThemeLink.disabled;
-
-  document.documentElement.classList.toggle("carol-dark-background", isDarkMode);
-  syncFavicons(isDarkMode);
-  return isDarkMode;
-}
-
-function syncFavicons(isDarkMode) {
-  var theme = isDarkMode ? "dark" : "light";
-  var icons = [
-    ["favicon-32", "/favicon-" + theme + "-32x32.png"],
-    ["favicon-16", "/favicon-" + theme + "-16x16.png"],
-    ["apple-touch-icon", "/apple-touch-icon-" + theme + ".png"]
-  ];
-
-  icons.forEach(function(iconData) {
-    var icon = document.getElementById(iconData[0]);
-    if (icon) {
-      var updatedIcon = icon.cloneNode();
-      updatedIcon.href = iconData[1] + "?theme=" + theme;
-      icon.parentNode.replaceChild(updatedIcon, icon);
+    for (const { pre, source, diagram } of diagrams) {
+      const id = 'mermaid-diagram-' + nextDiagramId++;
+      try {
+        const result = await mermaid.render(id, source);
+        diagram.innerHTML = result.svg;
+        const svg = diagram.firstElementChild;
+        // Keep labels at their rendered size and let wide diagrams scroll.
+        svg.setAttribute('width', svg.viewBox.baseVal.width);
+        svg.style.removeProperty('max-width');
+        if (pre.isConnected) {
+          scrollObserver.unobserve(pre);
+          scrollObserver.unobserve(pre.firstElementChild);
+          pre.replaceWith(diagram);
+          scrollObserver.observe(diagram);
+        }
+        syncKeyboardScroll(diagram);
+        result.bindFunctions?.(diagram);
+      } catch (error) {
+        // Keep the source available if Mermaid cannot render it.
+        document.getElementById('d' + id)?.remove();
+        console.error('Erro ao renderizar diagrama Mermaid.', error);
+      }
     }
-  });
-}
-
-var isDarkMode = syncDarkBackground();
-
-document.querySelectorAll('pre code.language-mermaid').forEach(function(codeBlock) {
-  var parent = codeBlock.parentElement;
-  var mermaidText = codeBlock.textContent;
-  var mermaidDiv = document.createElement('div');
-  mermaidDiv.className = 'mermaid';
-  if (/^\s*mindmap\b/.test(mermaidText)) {
-    mermaidDiv.classList.add('mermaid-mindmap');
   }
-  mermaidDiv.dataset.mermaidSource = mermaidText;
-  mermaidDiv.textContent = mermaidText;
-  var mermaidFrame = document.createElement('div');
-  mermaidFrame.className = 'mermaid-frame';
-  mermaidFrame.appendChild(mermaidDiv);
-  parent.parentNode.replaceChild(mermaidFrame, parent);
-});
 
-initializeMermaid(isDarkMode);
-rerenderMermaidDiagrams().then(function() {
-  ensureMermaidZoomControls();
-  applyMindmapBackground();
-});
-mermaidDarkMode = isDarkMode;
+  function syncFavicons(theme) {
+    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(function(icon) {
+      var url = new URL(icon.href);
+      url.pathname = url.pathname.replace(/(favicon|apple-touch-icon)-(light|dark)(?=[.-])/, '$1-' + theme);
+      if (url.href !== icon.href) {
+        icon.href = url.href;
+      }
+    });
+  }
 
-var darkThemeLink = document.getElementById("dark-theme");
-if (darkThemeLink) {
-  new MutationObserver(function() {
-    var nextDarkMode = syncDarkBackground();
-
-    if (nextDarkMode !== mermaidDarkMode) {
-      initializeMermaid(nextDarkMode);
-      rerenderMermaidDiagrams().then(function() {
-        ensureMermaidZoomControls();
-        applyMindmapBackground();
-      });
-      mermaidDarkMode = nextDarkMode;
+  const root = document.documentElement;
+  const diagrams = window.mermaid ? Array.from(
+    document.querySelectorAll('pre > code.language-mermaid'),
+    code => {
+      const diagram = document.createElement('div');
+      diagram.className = 'mermaid';
+      diagram.setAttribute('role', 'group');
+      diagram.setAttribute('aria-label', 'Diagrama Mermaid');
+      return { pre: code.parentElement, source: code.textContent, diagram };
     }
-  }).observe(darkThemeLink, {
+  ) : [];
+  let nextDiagramId = 0;
+  let renderQueue = Promise.resolve();
+
+  function syncTheme() {
+    const theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(theme === 'dark'));
+    syncFavicons(theme);
+    if (diagrams.length) {
+      const themeVariables = mermaidThemeVariables(theme === 'dark');
+      renderQueue = renderQueue.then(() => renderMermaidDiagrams(themeVariables)).catch(error => {
+        console.error('Erro ao inicializar Mermaid.', error);
+      });
+    }
+  }
+
+  for (const [selector, minWidth] of [['.archive-topics', 960], ['.post-single > details.toc', 1050]]) {
+    const details = document.querySelector(selector);
+    if (!details) continue;
+    const desktop = window.matchMedia(`(min-width: ${minWidth}px)`);
+    const syncDetails = ({ matches }) => { details.open = matches; };
+    syncDetails(desktop);
+    desktop.addEventListener('change', syncDetails);
+  }
+
+  if (typeof renderMathInElement === 'function') {
+    document.querySelectorAll('.post-content').forEach(function(content) {
+      renderMathInElement(content, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });
+    });
+  }
+
+  // Only add tab stops where an article actually needs sideways scrolling.
+  function syncKeyboardScroll(target) {
+    const overflow = getComputedStyle(target).overflowX;
+    const scrollable = (overflow === 'auto' || overflow === 'scroll') && target.scrollWidth > target.clientWidth;
+    if (scrollable && !target.hasAttribute('tabindex')) {
+      target.tabIndex = 0;
+      target.dataset.keyboardScroll = '';
+    } else if (!scrollable && target.hasAttribute('data-keyboard-scroll')) {
+      target.removeAttribute('tabindex');
+      delete target.dataset.keyboardScroll;
+    }
+  }
+
+  const scrollObserver = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      syncKeyboardScroll(target);
+    }
+  });
+  document.querySelectorAll('.post-content :is(pre, pre > code, table, .katex-display)').forEach(
+    region => scrollObserver.observe(region)
+  );
+
+  syncTheme();
+  new MutationObserver(syncTheme).observe(root, {
     attributes: true,
-    attributeFilter: ["disabled"]
+    attributeFilter: ['data-theme']
   });
-}
-
-renderMathInElement(document.body, {
-  delimiters: [
-    {left: '$$', right: '$$', display: true},
-    {left: '$', right: '$', display: false},
-  ],
-  throwOnError : false
-});
+})();

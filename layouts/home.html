@@ -1,0 +1,111 @@
+{{ define "main" }}
+<div class="portfolio-home">
+    <section class="home-hero" aria-labelledby="olá-sou-a-carol-">
+        <div>
+            <h1 id="olá-sou-a-carol-">{{ site.Params.home.title }}<span class="brand-accent">.</span></h1>
+            <div class="home-intro">{{ site.Params.home.introduction | markdownify }}</div>
+            {{ $cv := site.GetPage "/cv" }}
+            {{ $orcid := site.Params.home.orcidURL }}
+            {{ if and site.Params.home.showProfileLinks (or $cv $orcid) }}
+            <div class="home-cv-links">
+                {{ with $cv }}<a href="{{ .RelPermalink }}">Ver currículo</a>{{ end }}
+                {{ with $orcid }}<a href="{{ . }}">ORCID</a>{{ end }}
+            </div>
+            {{ end }}
+            <nav class="home-socials" aria-label="Redes sociais e contato">
+                {{ range site.Params.socialIcons }}
+                {{ $label := .title | default (.name | title) }}
+                <a href="{{ .url }}" aria-label="{{ $label }}" title="{{ $label }}">
+                    <span aria-hidden="true">{{ partial "svg.html" . }}</span>
+                </a>
+                {{ end }}
+            </nav>
+        </div>
+        {{ with resources.Get "portrait.jpg" }}
+        {{ $small := .Resize "400x webp q83" }}
+        {{ $photo := .Resize "600x webp q83" }}
+        <div class="home-portrait">
+            <img src="{{ $photo.RelPermalink }}"
+                srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $photo.RelPermalink }} {{ $photo.Width }}w"
+                sizes="(max-width: 480px) 180px, (max-width: 700px) 196px, 284px"
+                width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ site.Params.avatarAltText }}" fetchpriority="high">
+        </div>
+        {{ end }}
+    </section>
+
+    {{ with site.GetPage "/posts" }}
+    {{ $posts := first site.Params.home.recentPosts .RegularPages.ByDate.Reverse }}
+    {{ if $posts }}
+    <section class="home-section" id="blog" aria-labelledby="recent-posts">
+        <header class="home-section-head">
+            <h2 id="recent-posts">Últimas publicações</h2>
+            <a href="{{ .RelPermalink }}">Ver todos os posts <span aria-hidden="true">→</span></a>
+        </header>
+        <ul class="home-posts">
+            {{ range $posts }}
+            {{ partial "home-post.html" (dict "page" .) }}
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}
+    {{ end }}
+
+    {{ with site.GetPage "/tutorials" }}
+    {{ $tutorials := first 3 .RegularPages.ByDate.Reverse }}
+    {{ if $tutorials }}
+    <section class="home-section" id="tutoriais" aria-labelledby="home-tutoriais">
+        <header class="home-section-head">
+            <h2 id="home-tutoriais">Últimos tutoriais</h2>
+            <a href="{{ .RelPermalink }}">Ver todos os tutoriais <span aria-hidden="true">→</span></a>
+        </header>
+        <ul class="home-posts">
+            {{ range $tutorials }}
+            {{ partial "home-post.html" (dict "page" .) }}
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}
+    {{ end }}
+
+    {{ $talks := site.GetPage "/talks" }}
+    {{ $slides := site.GetPage "/slides/ia-no-caos" }}
+    {{ if and $talks $slides }}
+    <section class="home-section" id="palestras" aria-labelledby="home-palestras">
+        <header class="home-section-head">
+            <h2 id="home-palestras">{{ $talks.Title }}</h2>
+            <a href="{{ $talks.RelPermalink }}">Ver todas as palestras <span aria-hidden="true">→</span></a>
+        </header>
+        <ul class="portfolio-grid">
+            <li>
+                <a class="portfolio-project" href="{{ $slides.RelPermalink }}">
+                    <h3 class="project-title">IA no Caos <span aria-hidden="true">→</span></h3>
+                    <p>Slides da Python Brasil 2026 sobre visão computacional aplicada à resposta a desastres urbanos.</p>
+                </a>
+            </li>
+            {{ with site.GetPage "/slides/importancia-dados-abertos" }}
+            <li>
+                <a class="portfolio-project" href="{{ .RelPermalink }}">
+                    <h3 class="project-title">{{ .Title }} <span aria-hidden="true">→</span></h3>
+                    <p>Slides sobre o uso de dados públicos e como a plataforma Dados Livres ajuda a encontrá-los.</p>
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}
+
+    {{ with where hugo.Data.portfolio.projects "featured" true }}
+    <section class="home-section" id="projetos" aria-labelledby="featured-projects">
+        <header class="home-section-head">
+            <h2 id="featured-projects">Projetos em destaque</h2>
+            {{ with site.GetPage "/projects" }}
+            <a href="{{ .RelPermalink }}">Ver todos os projetos <span aria-hidden="true">→</span></a>
+            {{ end }}
+        </header>
+        {{ partial "project-cards.html" (dict "projects" . "home" true) }}
+    </section>
+    <script defer src="{{ "js/project-metrics.js" | relURL }}"></script>
+    {{ end }}
+
+</div>
+{{ end }}

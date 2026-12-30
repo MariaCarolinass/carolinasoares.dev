@@ -1,0 +1,88 @@
+.lesson-pdf {
+    max-width: 36rem;
+    margin-block-end: var(--content-gap);
+}
+
+.post-content .lesson-pdf h2 {
+    margin: 0 0 .65rem;
+    font-size: 1.35rem;
+}
+
+.lesson-pdf-page {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+}
+
+.post-content .lesson-pdf-page :is(img, canvas) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+}
+
+.lesson-pdf-actions,
+.lesson-pdf-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.lesson-pdf-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-block-start: .55rem;
+    font-size: .9rem;
+}
+
+.lesson-pdf-controls button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.lesson-pdf-controls button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+.lesson-pdf-controls button:enabled:hover {
+    background: var(--accent-bg);
+}
+
+.lesson-pdf-message {
+    margin-top: .45rem;
+    color: var(--secondary);
+    font-size: .9rem;
+}
+
+.lesson-pdf-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.exercise-solutions {
+    margin-block: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+}
+
+.exercise-solutions > summary {
+    padding: .65rem .85rem;
+    font-weight: 600;
+}
+
+.exercise-solutions-body {
+    min-width: 0;
+    padding: 0 .85rem .85rem;
+}

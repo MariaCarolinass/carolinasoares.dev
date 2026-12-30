@@ -1,0 +1,90 @@
+{{ define "main" }}
+{{ $section := . }}
+{{ $posts := .RegularPages }}
+{{ $filtered := eq .Kind "term" }}
+{{ if $filtered }}
+    {{ $section = site.GetPage .Params.archiveSection }}
+    {{ $posts = where .RegularPages "Section" $section.Section }}
+{{ end }}
+{{ $pager := .Paginate $posts }}
+{{ $order := dict }}
+{{ if not $filtered }}
+    {{ range $index, $post := $posts }}
+        {{ $order = merge (dict $post.RelPermalink $index) $order }}
+    {{ end }}
+{{ end }}
+{{ $filters := slice (dict "title" "Todos" "href" $section.RelPermalink "topic" "" "current" (not $filtered)) }}
+{{ range $section.Params.topicGroups }}
+    {{ $topic := . }}
+    {{ with site.GetPage (printf "/temas/%s" $topic) }}
+        {{ $filters = $filters | append (dict "title" .Title "href" .RelPermalink "topic" $topic "current" (eq .RelPermalink $.RelPermalink)) }}
+    {{ end }}
+{{ end }}
+
+<div class="topic-archive">
+    <header class="page-header archive-header">
+        {{ if $filtered }}
+        <a class="archive-parent" href="{{ $section.RelPermalink }}">{{ $section.Title }}</a>
+        {{ end }}
+        <h1>{{ .Title }}</h1>
+        {{ if not .Params.hideArchiveDescription }}
+            {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        {{ end }}
+        {{ if and (not $filtered) (eq $section.Section "tutorials") (eq $pager.PageNumber 1) }}
+            {{ with site.GetPage "/tutorials/introducao-python" }}
+            <a class="archive-course" href="{{ .RelPermalink }}">
+                <span class="archive-course-text">
+                    <strong>Python do zero</strong>
+                    <span>Exemplos, PDFs interativos e exercícios resolvidos.</span>
+                </span>
+                <span class="archive-course-link">Ver as 7 aulas <span aria-hidden="true">→</span></span>
+            </a>
+            {{ end }}
+        {{ end }}
+    </header>
+
+    {{ partial "archive-topics.html" (dict "filters" $filters "inline" (not $filtered)) }}
+
+    <div class="archive-entries">
+        {{ with .Content }}
+        <div class="post-content md-content">{{ . }}</div>
+        {{ end }}
+        {{ if not $filtered }}
+        <p class="archive-status" role="status"></p>
+        {{ end }}
+        <div id="archive-cards">
+            {{ $previousDay := "" }}
+            {{ range $index, $post := $pager.Pages }}
+                {{ $day := "" }}
+                {{ if and (not ($post.Param "hideMeta")) (not $post.Date.IsZero) }}
+                    {{ $day = $post.Date.Format "2006-01-02" }}
+                {{ end }}
+                {{ partial "archive-entry.html" (dict "page" $post "isFirst" (eq $index 0) "order" (index $order $post.RelPermalink) "hideDate" (eq $day $previousDay)) }}
+                {{ $previousDay = $day }}
+            {{ end }}
+        </div>
+        {{ if not $filtered }}
+        <template id="archive-extra-cards">
+            {{ range complement $pager.Pages $posts }}
+                {{ partial "archive-entry.html" (dict "page" . "isFirst" false "order" (index $order .RelPermalink)) }}
+            {{ end }}
+        </template>
+        {{ end }}
+        {{ if gt $pager.TotalPages 1 }}
+        <footer class="page-footer">
+            <nav class="pagination" aria-label="Paginação">
+                {{ if $pager.HasPrev }}
+                <a class="prev" href="{{ $pager.Prev.URL | absURL }}">« {{ i18n "prev_page" }}</a>
+                {{ end }}
+                {{ if $pager.HasNext }}
+                <a class="next" href="{{ $pager.Next.URL | absURL }}">{{ i18n "next_page" }} »</a>
+                {{ end }}
+            </nav>
+        </footer>
+        {{ end }}
+    </div>
+</div>
+{{ if not $filtered }}
+<script defer src="{{ "js/archive-filters.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

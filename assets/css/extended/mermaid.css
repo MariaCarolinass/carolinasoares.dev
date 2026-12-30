@@ -1,0 +1,14 @@
+.mermaid {
+  margin-block: var(--content-gap);
+  padding: clamp(8px, 2vw, 16px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--entry);
+}
+
+.mermaid > svg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}

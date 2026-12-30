@@ -1,0 +1,28 @@
+{{- if not .Params.hidePreviewImage -}}
+    {{- $preview := .Params.previewImage -}}
+    {{- if not $preview -}}
+        {{- with .Param "cover.image" -}}
+            {{- $preview = . | relURL -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if not $preview -}}
+        {{- with findRESubmatch `<img\b[^>]*\ssrc="([^"]+)"` .Content 1 -}}
+            {{- $preview = htmlUnescape (index (index . 0) 1) -}}
+        {{- end -}}
+    {{- end -}}
+    {{- with $preview -}}
+        {{- $pageURL := urls.Parse $.Permalink -}}
+        {{- $source := urls.Parse . -}}
+        {{- $imageURL := $pageURL.ResolveReference $source -}}
+        {{- $src := $imageURL.String -}}
+        {{- if eq $pageURL.Host $imageURL.Host -}}
+            {{- $path := strings.TrimPrefix site.Home.RelPermalink $imageURL.Path -}}
+            {{- with resources.Get $path -}}
+                {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+                    {{- $src = (.Fit "360x240 webp q80").RelPermalink -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+        <img class="content-preview{{ if $.Params.previewImageContain }} content-preview--contain{{ end }}" src="{{ $src }}" width="144" height="96" loading="lazy" decoding="async" alt="">
+    {{- end -}}
+{{- end -}}

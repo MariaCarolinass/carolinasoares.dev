@@ -1,0 +1,14 @@
+{{ $page := .page }}
+<li>
+    <a class="home-post" href="{{ $page.RelPermalink }}">
+        <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date | time.Format "2 Jan 2006" }}</time>
+        <div>
+            <h3>{{ $page.Title }}</h3>
+            {{ with or $page.Description $page.Summary }}
+            <p>{{ . | plainify | htmlUnescape | truncate 155 }}</p>
+            {{ end }}
+        </div>
+        {{ partialCached "content-preview.html" $page $page.RelPermalink }}
+        <span class="home-arrow" aria-hidden="true">→</span>
+    </a>
+</li>

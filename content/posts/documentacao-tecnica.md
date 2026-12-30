@@ -1,431 +1,100 @@
 ---
+temas: ["engenharia-de-software", "ia-e-visao-computacional"]
 date: 2026-02-16
-lastmod: 2026-02-16
-showTableOfContents: true
+lastmod: 2026-12-29
+showToc: true
 tags: ["documentação", "IA", "APIs", "engenharia de software", "desenvolvimento"]
 title: "Documentação técnica, IA e padronização de APIs"
-description: "Como documentação de regras de negócio, IA generativa e padronização de APIs ajudam na manutenção de aplicações."
+description: "Acompanhe uma regra de cupom da documentação aos testes, ao contrato da API e à revisão assistida por IA."
 type: "post"
-------------
-
-## Documentação técnica, IA e padronização de APIs
-
-Aplicações maiores normalmente acumulam uma grande quantidade de regras de negócio, validações, fluxos internos e comportamentos específicos.
-
-Com o crescimento do sistema, muitas dessas regras acabam ficando distribuídas entre:
-
-* código-fonte;
-* comentários;
-* pull requests;
-* tickets;
-* documentação incompleta;
-* conhecimento informal da equipe.
-
-Esse cenário pode dificultar manutenção, onboarding e evolução da aplicação.
-
-Além disso, quando a documentação não acompanha o crescimento do sistema, parte do conhecimento técnico passa a depender apenas da memória das pessoas desenvolvedoras.
-
-Neste artigo vamos discutir:
-
-* documentação de regras de negócio;
-* rastreabilidade entre documentação e código;
-* uso de IA para documentação técnica;
-* ADRs e Design Docs;
-* padronização de APIs;
-* organização arquitetural.
-
+cover:
+  image: images/artigos/documentacao-tecnica/capa.webp
+  alt: "Colagem de duas folhas unidas por linhas verdes, com símbolos de documentação, IA e código."
 ---
 
-## O problema da documentação em aplicações reais
+{{< anchor "documentação-técnica-ia-e-padronização-de-apis" >}}
 
-Muitos sistemas possuem regras importantes implementadas diretamente na lógica da aplicação, mas sem documentação centralizada.
+Um checkout aceita cupons promocionais apenas em compras acima de R$ 100. Um cupom de frete grátis também não pode ser combinado com outro desconto. Quem chega ao projeto precisa descobrir três coisas: como interpretar o limite, onde a regra é aplicada e o que mudar se o produto redefinir a promoção.
 
-Isso pode gerar problemas como:
-
-* dificuldade de manutenção;
-* quebra de regras durante refatorações;
-* retrabalho;
-* onboarding mais lento;
-* inconsistência entre módulos;
-* dependência de conhecimento informal.
-
-Em aplicações maiores, regras de negócio frequentemente ficam espalhadas entre:
-
-* models;
-* services;
-* rotas;
-* validações;
-* middlewares;
-* testes.
-
-Sem uma documentação clara, entender o comportamento real do sistema pode exigir bastante leitura de código.
-
----
+Vou usar esse exemplo para mostrar como documentar uma regra de negócio, ligá-la ao código e revisar uma alteração que também aparece no contrato da API.
 
 ## Documentação de regras de negócio
 
-Uma alternativa interessante é criar uma documentação voltada especificamente para desenvolvedores.
+A regra precisa dizer o que acontece num caso de fronteira. “Acima de R$ 100” quer dizer que R$ 100,00 ainda recebe uma recusa. Se a documentação disser apenas “compra mínima de R$ 100”, duas pessoas podem implementar comportamentos diferentes.
 
-O objetivo não é substituir documentação de usuário, mas centralizar regras importantes do sistema.
-
-### Exemplo de regra
-
-> Um cupom de desconto só pode ser utilizado em compras acima de R$100. Caso o cupom seja do tipo frete grátis, ele não pode ser combinado com outros descontos.
-
-Essa regra pode impactar:
-
-* validações;
-* cálculo de preços;
-* checkout;
-* integração com pagamentos.
-
-Sem documentação centralizada, esse tipo de comportamento pode passar despercebido durante futuras alterações.
-
----
-
-## Rastreabilidade entre documentação e código
-
-Uma prática útil é criar rastreabilidade entre:
-
-* o que a regra faz;
-* onde ela é aplicada.
-
-Isso facilita localizar:
-
-* arquivos relacionados;
-* validações;
-* serviços;
-* regras críticas.
-
-### Estrutura proposta
-
-```mermaid
-flowchart LR
-    Regra[Regra de Negocio]
-    Doc[Documentacao]
-    Codigo[Codigo Fonte]
-    Validacoes[Validacoes]
-
-    Regra --> Doc
-    Doc --> Codigo
-    Codigo --> Validacoes
-```
-
----
-
-## Estrutura sugerida para documentação
-
-Uma possibilidade é:
-
-1. Criar uma pasta `docs/`;
-2. Criar arquivos Markdown específicos para regras de negócio;
-3. Manter documentação enxuta;
-4. Facilitar revisão;
-5. Evitar excesso de informações irrelevantes.
-
----
-
-## Modelo de documentação
-
-| Campo          | Objetivo              |
-| -------------- | --------------------- |
-| Nome           | Identificação rápida  |
-| Regra          | Explicação objetiva   |
-| Quando ocorre  | Contexto da regra     |
-| Onde no código | Arquivos relacionados |
-| Impactos       | Áreas afetadas        |
-
----
-
-## Exemplo prático
+Uma página curta no repositório pode registrar a condição, as exceções e onde encontrá-las no código. Os nomes abaixo são de um projeto ilustrativo:
 
 ```markdown
 ## Uso de cupom promocional
 
-### Regra
-Cupons promocionais só podem ser utilizados em compras acima de R$100.
+**Regra:** o total da compra precisa ser maior que R$ 100,00.
 
-### Exceções
-Cupons de frete grátis não podem ser combinados com outros descontos.
+**Exceção:** cupom de frete grátis não acumula com outro desconto.
 
-### Onde no código
-- services/payment_service.py
-- validators/coupon_validator.py
-- models/order.py
+**Onde é aplicada:**
+- validators/coupon_validator.py: valida o cupom e a combinação de descontos.
+- services/payment_service.py: usa a validação durante o checkout.
+- tests/test_coupon_validator.py: cobre os limites e as exceções.
 ```
 
----
+### Rastreabilidade entre documentação e código
 
-## Benefícios da documentação técnica
+Vincular a regra ao validador ajuda a encontrar a implementação. Vincular a regra aos testes ajuda a descobrir o que a equipe decidiu para situações que geram dúvidas.
 
-Documentação de regras de negócio pode trazer diversos benefícios.
+| Compra | Cupom | Resultado esperado |
+| --- | --- | --- |
+| R$ 99,99 | Promocional | Recusado pelo valor |
+| R$ 100,00 | Promocional | Recusado pelo valor |
+| R$ 100,01 | Promocional | Permitido se as demais condições forem atendidas |
+| R$ 150,00 | Frete grátis com outro desconto | Recusado pela combinação |
 
-### Principais vantagens
+Esses casos podem virar exemplos ao lado da regra ou ficar no teste, com um link na documentação. O importante é que uma pessoa revisando a mudança consiga percorrer o caminho nas duas direções.
 
-| Benefício    | Impacto                                |
-| ------------ | -------------------------------------- |
-| Onboarding   | Novos devs entendem regras rapidamente |
-| Refatoração  | Menor risco de quebrar regras          |
-| Manutenção   | Regras centralizadas                   |
-| Reutilização | Consultas rápidas                      |
-| Comunicação  | Melhor alinhamento técnico             |
+## Quando a regra muda
 
----
+Suponha que o time decida aceitar compras de **R$ 100 ou mais**. O caso de R$ 100,00 muda de resultado. A exceção de frete grátis continua valendo. Esse é um bom exemplo de revisão em que um detalhe pequeno no texto muda o comportamento do sistema.
 
-## IA generativa aplicada à documentação
+1. Atualize a validação para aceitar o novo limite.
+2. Altere o teste de R$ 100,00 e mantenha os casos logo abaixo e acima dele.
+3. Atualize a frase na documentação e verifique se material de suporte ou exemplos da API ainda dizem “acima de R$ 100”.
+4. Revise código, testes e documentação juntos, no mesmo pull request quando possível.
 
-Ferramentas de IA generativa podem ajudar bastante no processo de documentação técnica.
+### ADRs e design docs
 
-A IA pode auxiliar em:
-
-* geração de docstrings;
-* revisão de documentação;
-* criação de diagramas;
-* geração de fluxos;
-* atualização de arquivos Markdown;
-* estruturação de ADRs;
-* comparação entre documentação e código.
-
----
-
-## Exemplos de uso de IA
-
-### Docstrings automáticas
-
-Uma possibilidade é pedir para IA documentar módulos importantes.
-
-#### Exemplo
-
-```text
-Documenta a API pública de services/payment_service.py
-```
-
----
-
-### Diagramas e fluxos
-
-A IA também pode auxiliar na criação de diagramas Mermaid.
-
-#### Exemplo
-
-```text
-Descreva o fluxo de finalização de compra em Mermaid.
-```
-
----
-
-### Atualização de documentação durante refatoração
-
-Outro uso interessante:
-
-```text
-Refatora o módulo de pagamentos e atualiza README e docs/regras-de-negocio.md caso alguma regra seja alterada.
-```
-
----
-
-## Revisão automática de documentação
-
-Também é possível utilizar IA para comparar documentação com código.
-
-### Exemplo
-
-```text
-Compare docs/regras-de-negocio.md com services/ e validators/ e informe possíveis inconsistências.
-```
-
----
-
-## Fluxo de documentação com IA
-
-```mermaid
-flowchart TD
-    Codigo[Codigo Fonte]
-    IA[IA Generativa]
-    Docs[Documentacao]
-    Revisao[Revisao Tecnica]
-
-    Codigo --> IA
-    IA --> Docs
-    Docs --> Revisao
-```
-
----
-
-## AGENTS.md e instruções para IA
-
-Alguns projetos utilizam arquivos como `AGENTS.md` para orientar ferramentas de IA sobre:
-
-* padrões do projeto;
-* convenções;
-* organização;
-* boas práticas;
-* regras importantes.
-
-Entretanto, existe um cuidado importante:
-
-⚠️ Quanto mais especificações forem adicionadas, maior tende a ser o consumo de tokens.
-
-Por isso, a recomendação é manter regras:
-
-* objetivas;
-* reutilizáveis;
-* enxutas;
-* relevantes.
-
----
-
-## ADRs e documentação arquitetural
-
-ADRs (*Architecture Decision Records*) ajudam a registrar decisões técnicas importantes.
-
-Eles documentam:
-
-* problema;
-* contexto;
-* decisão tomada;
-* consequências;
-* alternativas consideradas.
-
-### Estrutura de um ADR
-
-```mermaid
-flowchart LR
-    Problema[Problema]
-    Contexto[Contexto]
-    Decisao[Decisao]
-    Impacto[Consequencias]
-
-    Problema --> Contexto
-    Contexto --> Decisao
-    Decisao --> Impacto
-```
-
----
-
-## IA e Design Docs
-
-Design Docs também podem ser fortalecidos com IA.
-
-A IA pode:
-
-* estruturar documentos;
-* resumir discussões;
-* gerar diagramas;
-* explicar impactos arquiteturais;
-* transformar reuniões em documentação.
-
-Isso ajuda bastante em:
-
-* planejamento;
-* revisão técnica;
-* comunicação entre equipes.
-
----
+A ficha da regra descreve o comportamento atual. Para uma mudança mais ampla, um **design doc** pode reunir a proposta e seus impactos antes da implementação. Um **ADR** (*Architecture Decision Record*) pode registrar uma decisão técnica, como centralizar a validação de cupons em um serviço compartilhado entre checkout e outros canais. Inclua o contexto, as opções consideradas e as consequências que a equipe aceitou.
 
 ## Padronização de APIs
 
-Outro ponto importante é a padronização das APIs.
+Se um cliente chama `POST /checkout` e o cupom é recusado, ele precisa de um retorno previsível para saber o que mostrar. Quando o fornecedor do checkout usa um código de erro estável para o valor insuficiente, a aplicação cliente consegue reagir sem depender da mensagem exibida para a pessoa.
 
-Antes de uma boa documentação, é importante que o código possua consistência.
-
-Boas práticas comuns incluem:
-
-* modularização;
-* padronização de respostas;
-* organização de rotas;
-* tratamento consistente de erros;
-* nomenclaturas previsíveis.
-
----
-
-## Exemplo de modularização de rotas
-
-### Antes
-
-```mermaid
-flowchart TD
-    Routes[Arquivo unico de rotas]
-    Endpoints[Endpoints misturados]
-    Regras[Regras espalhadas]
-
-    Routes --> Endpoints
-    Endpoints --> Regras
-```
-
----
-
-### Depois
-
-```mermaid
-flowchart TD
-    Routes[Diretorio de rotas]
-    Modulos[Modulos separados]
-    Endpoints[Endpoints organizados]
-    Servicos[Servicos especializados]
-
-    Routes --> Modulos
-    Modulos --> Endpoints
-    Modulos --> Servicos
-```
-
-Outras melhorias comuns em APIs incluem:
-
-* versionamento;
-* padronização de endpoints;
-* nomenclaturas consistentes;
-* documentação Swagger/OpenAPI;
-* padronização de retornos;
-* automação CLI.
-
-Entretanto, alterações em APIs precisam ser realizadas com cautela, principalmente quando existem integrações externas.
-
----
-
-## Relação entre documentação e APIs
-
-Documentação e padronização caminham juntas.
-
-APIs inconsistentes dificultam:
-
-* manutenção;
-* onboarding;
-* automação;
-* geração de documentação;
-* integração entre sistemas.
-
-### Fluxo ideal
+Um exemplo de organização é deixar a rota receber a requisição, delegar a validação ao serviço e traduzir o resultado para o contrato HTTP. A revisão de R$ 100,00 muda **quando** a recusa acontece. Ela não precisa mudar o formato da resposta. Registre o formato, os códigos e exemplos no OpenAPI quando o projeto usar essa especificação.
 
 ```mermaid
 flowchart LR
-    Codigo[Codigo Consistente]
-    API[API Padronizada]
-    Docs[Documentacao]
-    IA[IA Generativa]
-
-    Codigo --> API
-    API --> Docs
-    Docs --> IA
+    Rota[Rota de checkout] --> Servico[Serviço de checkout]
+    Servico --> Regra[Validador de cupons]
+    Servico --> Resposta[Resposta da API]
+    Testes[Testes da regra] --> Regra
 ```
 
----
+## IA generativa aplicada à documentação
 
-## Conclusão
+Para revisar esse pull request, uma ferramenta de IA pode comparar a documentação, a implementação e os testes, sugerir quais trechos atualizar ou rascunhar um diagrama. O pedido fica mais útil se tiver um recorte verificável:
 
-Documentação técnica não deve ser vista apenas como complemento do projeto.
+```text
+Compare a documentação do cupom com a alteração do validador e dos testes.
+Confira o resultado para R$ 99,99, R$ 100,00 e R$ 100,01.
+Aponte frases desatualizadas, indicando o arquivo ou teste que sustenta
+cada observação. Se a mudança não estiver clara, sinalize a dúvida.
+```
 
-Em aplicações maiores, documentar regras de negócio, fluxos e decisões arquiteturais ajuda diretamente na manutenção e evolução do sistema.
+Confira as observações na implementação, nos testes e na decisão do time. Uma ferramenta que só recebeu parte do repositório pode deixar escapar outra validação ou uma mensagem usada por um cliente. Instruções em um arquivo como `AGENTS.md` podem indicar onde o projeto guarda regras, testes e contratos. A descrição da promoção continua no documento da regra, onde a equipe pode atualizá-la junto com o código.
 
-Além disso, ferramentas de IA generativa podem contribuir significativamente na criação, atualização e revisão de documentação.
+{{< anchor "links" >}}
 
-Entretanto, IA não substitui revisão técnica humana. O ideal é utilizar IA como ferramenta auxiliar para acelerar processos e melhorar consistência.
+## Para continuar
 
-Por fim, documentação, padronização de APIs e organização arquitetural formam uma base importante para projetos sustentáveis e de longo prazo.
-
----
-
-## Links
-
-* [https://medium.com/@jhonywalkeer/guia-completo-sobre-architecture-decision-records-adr-defini%C3%A7%C3%A3o-e-melhores-pr%C3%A1ticas-f63e66d33e6](https://medium.com/@jhonywalkeer/guia-completo-sobre-architecture-decision-records-adr-defini%C3%A7%C3%A3o-e-melhores-pr%C3%A1ticas-f63e66d33e6)
-* [https://medium.com/@zarantonello/padroniza%C3%A7%C3%A3o-de-api-18164ff980a7](https://medium.com/@zarantonello/padroniza%C3%A7%C3%A3o-de-api-18164ff980a7)
-* [https://dev.to/diegobrandao/padronizacao-de-respostas-de-erro-em-apis-com-rfc-9457-implementando-no-spring-framework-4kk0](https://dev.to/diegobrandao/padronizacao-de-respostas-de-erro-em-apis-com-rfc-9457-implementando-no-spring-framework-4kk0)
+- [Exemplo de respostas de erro com RFC 9457](https://dev.to/diegobrandao/padronizacao-de-respostas-de-erro-em-apis-com-rfc-9457-implementando-no-spring-framework-4kk0)
+- [Exemplos e modelos de registros de decisões arquiteturais](https://adr.github.io/)
+- [Especificação OpenAPI](https://spec.openapis.org/oas/latest.html)
+- [Engenharia de prompt, tokens e integração via API](/posts/aprofundamento-llm/)

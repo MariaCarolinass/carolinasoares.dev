@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function() {
     button.textContent = copied ? "Copiado" : "Copiar";
   }
 
-  document.querySelectorAll("pre").forEach(function(pre) {
+  document.querySelectorAll(".post-content pre").forEach(function(pre) {
     if (pre.dataset.copyEnhanced === "true") {
       return;
     }
@@ -47,8 +47,6 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     pre.dataset.copyEnhanced = "true";
-    pre.classList.add("has-copy-button");
-
     var button = document.createElement("button");
     button.type = "button";
     button.className = "code-copy-button";
@@ -77,6 +75,9 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     });
 
-    pre.insertBefore(button, pre.firstChild);
+    var block = document.createElement("div");
+    block.className = "code-block";
+    pre.before(block);
+    block.append(button, pre);
   });
 });

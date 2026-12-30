@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}">
+<head>
+  {{- partial "google-tag.html" . }}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }} | {{ site.Title }}</title>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="stylesheet" href="{{ "css/slides.css" | relURL }}">
+  {{ $typography := resources.Get "css/extended/typography.css" | resources.Copy "assets/css/slides-typography.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $typography.RelPermalink }}" integrity="{{ $typography.Data.Integrity }}">
+  <script type="module" src="{{ "js/slides.js" | relURL }}"></script>
+</head>
+<body class="presentation">
+  <header class="presentation-header">
+    <a href="{{ (site.GetPage "/talks").RelPermalink }}">← Palestras</a>
+    <h1>{{ .Title }}</h1>
+    <a id="slides-pdf" href="{{ .Params.pdf | relURL }}" download>Baixar PDF</a>
+  </header>
+
+  <main id="slides-stage" class="presentation-stage" aria-label="Apresentação">
+    <p id="slides-message" role="status" hidden></p>
+    <div id="slide-text" class="presentation-sr-only"></div>
+    <noscript><p>Ative o JavaScript para navegar pelos slides ou baixe o PDF.</p></noscript>
+  </main>
+
+  <footer id="slides-controls" class="presentation-controls" hidden>
+    <button type="button" id="slide-previous" aria-label="Slide anterior">←</button>
+    <span id="slide-number" role="status"></span>
+    <button type="button" id="slide-next" aria-label="Próximo slide">→</button>
+    <button type="button" id="slides-fullscreen" hidden>Tela cheia</button>
+  </footer>
+</body>
+</html>
